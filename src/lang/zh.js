@@ -1947,6 +1947,11 @@ export default {
     phaseBInverterReactivePower: "B相逆变无功功率",
     phaseCInverterReactivePower: "C相逆变无功功率",
 
+    HM_0X04_71: "能流图PV总功率",
+    HM_0X04_72: "能流图电池功率",
+    HM_0X04_73: "能流图电网功率",
+    HM_0X04_74: "能流图负载总功率",
+
     loadInformation: "负载信息",
     phaseBLoadVoltage: "B相负载电压",
     phaseCLoadVoltage: "C相负载电压",
@@ -4163,6 +4168,12 @@ export default {
     invertedReactivePowerA: "A相逆变无功功率",
     invertedReactivePowerB: "B相逆变无功功率",
     invertedReactivePowerC: "C相逆变无功功率",
+
+    HM_0X04_71: "能流图PV总功率",
+    HM_0X04_72: "能流图电池功率",
+    HM_0X04_73: "能流图电网功率",
+    HM_0X04_74: "能流图负载总功率",
+
     loadInformation: "负载信息",
     loadVoltageA: "A相负载电压",
     loadVoltageB: "B相负载电压",

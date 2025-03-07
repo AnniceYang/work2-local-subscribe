@@ -1934,6 +1934,11 @@ export default {
     phaseBInverterReactivePower: "PhaseB inverter reactive power",
     phaseCInverterReactivePower: "PhaseC inverter reactive power",
 
+    HM_0X04_71: "Energy Flow PV Total Power",
+    HM_0X04_72: "Energy Flow Battery Power",
+    HM_0X04_73: "Energy Flow Grid Power",
+    HM_0X04_74: "Energy Flow Load Total Power",
+
     loadInformation: "Load information",
     phaseBLoadVoltage: "PhaseB load voltage",
     phaseCLoadVoltage: "PhaseC load voltage",
@@ -3329,6 +3334,12 @@ export default {
     invertedActivePowerB: "B-phase inverter active power",
     invertedActivePowerC: "C-phase inverter active power",
     invertedReactivePowerA: "A-phase inverter reactive power",
+
+    HM_0X04_71: "Energy Flow PV Total Power",
+    HM_0X04_72: "Energy Flow Battery Power",
+    HM_0X04_73: "Energy Flow Grid Power",
+    HM_0X04_74: "Energy Flow Load Total Power",
+
     invertedReactivePowerB: "B-phase inverter reactive power",
     invertedReactivePowerC: "C-phase inverter reactive power",
     loadInformation: "Load information",

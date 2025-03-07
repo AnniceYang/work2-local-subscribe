@@ -797,6 +797,55 @@
                   .invertedReactivePowerAVal
               }}VAR</el-descriptions-item
             >
+
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X04_71')"
+              v-if="
+                operationInformationIsDisplay(
+                  'inverterInformationObj',
+                  'HM_0X04_71'
+                )
+              "
+              >{{
+                operationInformation.inverterInformationObj.HM_0X04_71Val
+              }}KW</el-descriptions-item
+            >
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X04_72')"
+              v-if="
+                operationInformationIsDisplay(
+                  'inverterInformationObj',
+                  'HM_0X04_72'
+                )
+              "
+              >{{
+                operationInformation.inverterInformationObj.HM_0X04_72Val
+              }}KW</el-descriptions-item
+            >
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X04_73')"
+              v-if="
+                operationInformationIsDisplay(
+                  'inverterInformationObj',
+                  'HM_0X04_73'
+                )
+              "
+              >{{
+                operationInformation.inverterInformationObj.HM_0X04_73Val
+              }}KW</el-descriptions-item
+            >
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X04_74')"
+              v-if="
+                operationInformationIsDisplay(
+                  'inverterInformationObj',
+                  'HM_0X04_74'
+                )
+              "
+              >{{
+                operationInformation.inverterInformationObj.HM_0X04_74Val
+              }}KW</el-descriptions-item
+            >
             <!-- <el-descriptions-item
               :label="$t('deviceManage.phaseBInverterReactivePower')"
               v-if="

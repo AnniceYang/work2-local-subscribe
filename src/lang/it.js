@@ -1936,6 +1936,11 @@ export default {
     phaseBInverterReactivePower: "Potenza reattiva dell'inverter fase B",
     phaseCInverterReactivePower: "Potenza reattiva dell'inverter fase C",
 
+    HM_0X04_71: "Flusso Energetico PV Potenza Totale",
+    HM_0X04_72: "Flusso Energetico Batteria Potenza",
+    HM_0X04_73: "Flusso Energetico Rete Potenza",
+    HM_0X04_74: "Flusso Energetico Carico Potenza Totale",
+
     loadInformation: "Informazioni sul carico",
     phaseBLoadVoltage: "Tensione del carico fase B",
     phaseCLoadVoltage: "Tensione del carico fase C",
@@ -3328,8 +3333,15 @@ export default {
     invertedActivePowerB: "Potenza attiva invertita B",
     invertedActivePowerC: "Potenza attiva invertita C",
     invertedReactivePowerA: "Potenza reattiva invertita A",
+
+    HM_0X04_71: "Flusso Energetico PV Potenza Totale",
+    HM_0X04_72: "Flusso Energetico Batteria Potenza",
+    HM_0X04_73: "Flusso Energetico Rete Potenza",
+    HM_0X04_74: "Flusso Energetico Carico Potenza Totale",
+
     invertedReactivePowerB: "Potenza reattiva invertita B",
     invertedReactivePowerC: "Potenza reattiva invertita C",
+
     loadInformation: "Informazioni sul carico",
     loadVoltageA: "Tensione del carico A",
     loadVoltageB: "Tensione del carico B",
