@@ -4617,20 +4617,24 @@
                 v-if="CCIsDisplay('48', 'TP_0X03_1029')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_1029Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">%</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-150%" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_1029Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">%</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
                     v-if="CCIsSetting('48', 'TP_0X03_1029')"
                     @click="
-                      handleSave2(
+                      validateAndSaveSpecific(
                         'TP_0X03_1029',
-                        settingList['TP_0X03_1029Val']
+                        settingList['TP_0X03_1029Val'],
+                        0,
+                        150
                       )
                     "
                     >{{ $t("common.save") }}</el-button
@@ -6477,20 +6481,24 @@
                 v-if="CCIsDisplay('48', 'TP_0X03_1098')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_1098Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">%</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-150%" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_1098Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">%</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
                     v-if="CCIsSetting('48', 'TP_0X03_1098')"
                     @click="
-                      handleSave2(
+                      validateAndSaveSpecific(
                         'TP_0X03_1098',
-                        settingList['TP_0X03_1098Val']
+                        settingList['TP_0X03_1098Val'],
+                        0,
+                        150
                       )
                     "
                     >{{ $t("common.save") }}</el-button
@@ -6502,20 +6510,24 @@
                 v-if="CCIsDisplay('48', 'TP_0X03_1099')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_1099Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">%</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-150%" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_1099Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">%</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
                     v-if="CCIsSetting('48', 'TP_0X03_1099')"
                     @click="
-                      handleSave2(
+                      validateAndSaveSpecific(
                         'TP_0X03_1099',
-                        settingList['TP_0X03_1099Val']
+                        settingList['TP_0X03_1099Val'],
+                        0,
+                        150
                       )
                     "
                     >{{ $t("common.save") }}</el-button
@@ -12107,7 +12119,7 @@ export default {
         this.$message.error(this.$t("common.errorThreePhase"));
       }
     },
-    //三相防逆流调节量校验
+    //三相防逆流调节量校验+最大输出功率百分比
     validateAndSaveSpecific(key, value, min, max) {
       value = parseFloat(value); // 确保是数值
       if (isNaN(value)) {
