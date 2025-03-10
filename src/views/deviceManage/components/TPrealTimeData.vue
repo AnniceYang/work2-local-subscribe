@@ -495,12 +495,12 @@
               >
                 {{ voListMap["41"]["TP_0X04_119"].val }}W
               </el-descriptions-item>
-              <el-descriptions-item
+              <!-- <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_120')"
                 v-if="CCIsDisplay('41', 'TP_0X04_120')"
               >
                 {{ voListMap["41"]["TP_0X04_120"].val }}W
-              </el-descriptions-item>
+              </el-descriptions-item> -->
             </el-descriptions>
           </el-card>
         </template>
@@ -1638,10 +1638,41 @@
                 v-if="CCIsDisplay('42', 'TP_0X04_1287')"
                 >{{ voListMap["42"]["TP_0X04_1287"].val }}℃
               </el-descriptions-item>
+              <!-- V2.5 -->
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_1288')"
+                v-if="CCIsDisplay('42', 'TP_0X04_1288')"
+                >{{ voListMap["42"]["TP_0X04_1288"].val }}KW
+              </el-descriptions-item>
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_1289')"
+                v-if="CCIsDisplay('42', 'TP_0X04_1289')"
+                >{{ voListMap["42"]["TP_0X04_1289"].val }}KW
+              </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_1290')"
+                v-if="CCIsDisplay('42', 'TP_0X04_1290')"
+                >{{ voListMap["42"]["TP_0X04_1290"].val }}KW
+              </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1291')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1291')"
                 >{{ voListMap["42"]["TP_0X04_1291"].val }}
+              </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_1292')"
+                v-if="CCIsDisplay('42', 'TP_0X04_1292')"
+              >
+                {{ voListMap["42"]["TP_0X04_1292"].val }}
+              </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_1293')"
+                v-if="CCIsDisplay('42', 'TP_0X04_1293')"
+                >{{ voListMap["42"]["TP_0X04_1293"].val }}KW
               </el-descriptions-item>
 
               <el-descriptions-item
@@ -1681,12 +1712,7 @@
               >
                 {{ voListMap["42"]["TP_0X04_1299"].val }}ms
               </el-descriptions-item>
-              <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_1292')"
-                v-if="CCIsDisplay('42', 'TP_0X04_1292')"
-              >
-                {{ voListMap["42"]["TP_0X04_1292"].val }}
-              </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1079')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1079')"
@@ -1730,7 +1756,7 @@
         <template v-if="activeIndex === '43'">
           <el-card style="margin-top: 10px">
             <el-descriptions :title="$t('deviceManage.meterData')" :column="3">
-              <el-descriptions-item
+              <!-- <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_2048_2049')"
                 v-if="CCIsDisplay('43', 'TP_0X04_2048_2049')"
               >
@@ -1814,7 +1840,7 @@
                 >{{
                   voListMap["43"]["TP_0X04_2070_2071"].val
                 }}kWh</el-descriptions-item
-              >
+              > -->
 
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_2072_2073')"
@@ -2158,7 +2184,7 @@
               >
                 {{ voListMap["43"]["TP_0X04_2167"].val }}
               </el-descriptions-item>
-              <el-descriptions-item
+              <!-- <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_2168')"
                 v-if="CCIsDisplay('43', 'TP_0X04_2168')"
               >
@@ -2277,7 +2303,7 @@
                 v-if="CCIsDisplay('43', 'TP_0X04_2202_2203')"
               >
                 {{ voListMap["43"]["TP_0X04_2202_2203"].val }}kvar
-              </el-descriptions-item>
+              </el-descriptions-item> -->
             </el-descriptions>
           </el-card>
         </template>

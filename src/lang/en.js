@@ -767,6 +767,12 @@ export default {
 
     TP_0X04_1045_1046: "PV Generation",
 
+    //V2.5
+    TP_0X04_1288: "PV Power(Flow Chart)",
+    TP_0X04_1289: "Battery Power(Flow Chart)",
+    TP_0X04_1290: "Grid Power(Flow Chart)",
+    TP_0X04_1293: "Load Power(Flow Chart)",
+
     // V1.8
     TP_0X04_1298: "Self-check protection threshold",
     TP_0X04_1299: "Self-check protection time",
@@ -4245,6 +4251,12 @@ export default {
     TP_0X04_1297: "Real-Time Protection Threshold",
 
     TP_0X04_1045_1046: "PV Generation",
+
+    //V2.5
+    TP_0X04_1288: "PV Power(Flow Chart)",
+    TP_0X04_1289: "Battery Power(Flow Chart)",
+    TP_0X04_1290: "Grid Power(Flow Chart)",
+    TP_0X04_1293: "Load Power(Flow Chart)",
 
     // V1.8
     TP_0X04_1298: "Self-check protection threshold",

@@ -768,6 +768,12 @@ export default {
 
     TP_0X04_1045_1046: "Generazione PV",
 
+    //V2.5
+    TP_0X04_1288: "Potenza PV(Flusso)",
+    TP_0X04_1289: "Potenza Batteria(Flusso)",
+    TP_0X04_1290: "Potenza Rete(Flusso)",
+    TP_0X04_1293: "Potenza Carico(Flusso)",
+
     // V1.8
     TP_0X04_1298: "Soglia protezione auto-test",
     TP_0X04_1299: "Tempo protezione auto-test",
@@ -4271,6 +4277,12 @@ export default {
     TP_0X04_1297: "Soglia Protezione in Tempo Reale",
 
     TP_0X04_1045_1046: "Generazione PV",
+
+    //V2.5
+    TP_0X04_1288: "Potenza PV(Flusso)",
+    TP_0X04_1289: "Potenza Batteria(Flusso)",
+    TP_0X04_1290: "Potenza Rete(Flusso)",
+    TP_0X04_1293: "Potenza Carico(Flusso)",
 
     // V1.8
     TP_0X04_1298: "Soglia protezione auto-test",
