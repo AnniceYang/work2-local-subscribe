@@ -4028,7 +4028,10 @@
                     v-if="CCIsDisplay('47', 'TP_0X03_45')"
                     style="width: 100%"
                   >
-                    <el-option :label="$t('threePhase.auto')" value="0" />
+                    <el-option
+                      :label="$t('parameterConfiguration.auto')"
+                      value="0"
+                    />
                     <el-option
                       :label="$t('deviceManage.handMovement')"
                       value="1"
@@ -4074,7 +4077,10 @@
                     :placeholder="$t('common.selectPrompt')"
                     style="width: 100%"
                   >
-                    <el-option :label="$t('threePhase.auto')" value="0" />
+                    <el-option
+                      :label="$t('parameterConfiguration.auto')"
+                      value="0"
+                    />
                     <el-option
                       :label="$t('deviceManage.handMovement')"
                       value="1"
@@ -6651,7 +6657,7 @@
                     style="margin-left: 5px"
                     v-if="CCIsSetting('48', 'TP_0X03_1116')"
                     @click="
-                      validateAndSave(
+                      validateAndSaveSpecific(
                         'TP_0X03_1116',
                         settingList['TP_0X03_1116Val'],
                         -1000,
@@ -12076,7 +12082,7 @@ export default {
       }
     },
     //三相防逆流调节量校验
-    validateAndSave(key, value, min, max) {
+    validateAndSaveSpecific(key, value, min, max) {
       value = parseFloat(value); // 确保是数值
       if (isNaN(value)) {
         this.$message.error("Please enter a valid number.");
