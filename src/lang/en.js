@@ -1,8 +1,9 @@
 export default {
   common: {
+    powerPrice: "Power Price",
     timeCannotBeEmpty: "Time cannot be empty.",
     endTimeError: "End time must be later than start time.",
-    priceMustBeGreaterThanZero: "Price must be greater than 0.",
+    priceInvalid: "Price must be valid.",
     timeOverlapError: "Time cannot overlap.",
     buyTimeNotFullCoverage: "Buy time must fully cover 00:00 - 23:59",
     sellTimeNotFullCoverage: "Sell time must fully cover 00:00 - 23:59",

@@ -1,8 +1,9 @@
 export default {
   common: {
+    powerPrice: "电价",
     timeCannotBeEmpty: "时间不能为空",
     endTimeError: "结束时间需大于起始时间",
-    priceMustBeGreaterThanZero: "电价不能为0或空",
+    priceInvalid: "请输入合法电价",
     timeOverlapError: "时间不能重合",
     buyTimeNotFullCoverage: "买电时间未完整覆盖 00:00 - 23:59",
     sellTimeNotFullCoverage: "卖电时间未完整覆盖 00:00 - 23:59",

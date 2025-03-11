@@ -24,6 +24,7 @@
             value-format="HH:mm"
             :placeholder="$t('common.startingTime')"
             v-model="item.start"
+            @change="autoFillTime('buy')"
           />
           <el-time-picker
             style="width: 150px; margin-left: 10px"
@@ -31,31 +32,40 @@
             value-format="HH:mm"
             :placeholder="$t('common.endTime')"
             v-model="item.end"
+            @change="autoFillTime('buy')"
           />
+
+          <span v-if="index === 0" style="margin-left: 50px; font-size: 14px">{{
+            $t("common.powerPrice")
+          }}</span>
           <el-input
             type="number"
             :placeholder="$t('common.inputPrompt')"
             v-model="item.price"
-            style="width: 200px; margin-left: 50px"
+            :style="{
+              width: '200px',
+              marginLeft: index === 0 ? '10px' : '90px',
+            }"
             step="0.01"
           >
             <template slot="append">/°</template>
           </el-input>
-          <el-button
+
+          <!-- <el-button
             @click="addChargeTime()"
             style="margin-left: 10px"
             type="primary"
             icon="el-icon-plus"
             circle
             v-if="index === 0"
-          />
+          /> -->
           <el-button
             @click="delChargeTime(index)"
             style="margin-left: 10px"
             type="danger"
             icon="el-icon-delete"
             circle
-            v-else
+            v-if="dataForm.buyTimeQuantum.length > 1"
           />
         </div>
       </el-form-item>
@@ -73,6 +83,7 @@
             value-format="HH:mm"
             :placeholder="$t('common.startingTime')"
             v-model="item.start"
+            @change="autoFillTime('sell')"
           />
           <el-time-picker
             style="width: 150px; margin-left: 10px"
@@ -80,37 +91,45 @@
             value-format="HH:mm"
             :placeholder="$t('common.endTime')"
             v-model="item.end"
+            @change="autoFillTime('sell')"
           />
+          <span v-if="index === 0" style="margin-left: 50px; font-size: 14px">{{
+            $t("common.powerPrice")
+          }}</span>
           <el-input
             type="number"
             :placeholder="$t('common.inputPrompt')"
             v-model="item.price"
-            style="width: 200px; margin-left: 50px"
+            :style="{
+              width: '200px',
+              marginLeft: index === 0 ? '10px' : '90px',
+            }"
             step="0.01"
           >
             <template slot="append">/°</template>
           </el-input>
-          <el-button
+          <!-- <el-button
             @click="addDischargeTime()"
             style="margin-left: 10px"
             type="primary"
             icon="el-icon-plus"
             circle
             v-if="index === 0"
-          />
+          /> -->
           <el-button
             @click="delDischargeTime(index)"
             style="margin-left: 10px"
             type="danger"
             icon="el-icon-delete"
             circle
-            v-else
+            v-if="dataForm.sellTimeQuantum.length > 1"
           />
         </div>
       </el-form-item>
     </el-form>
 
     <span slot="footer">
+      <el-button @click="resetTimeQuantum">{{ $t("common.reset") }}</el-button>
       <el-button @click="visible = false">{{ $t("common.cancel") }}</el-button>
       <el-button type="primary" @click="handleSubmit()">
         {{ $t("common.confirm") }}
@@ -151,7 +170,7 @@ export default {
               start: this.minToTime(item.start),
               end: this.minToTime(item.end),
               // 转换为字符串方便输入
-              price: item.price ? item.price.toString() : "",
+              price: item.price ? item.price.toString() : "0",
             };
           });
           this.dataForm.sellTimeQuantum = res.sellTimeQuantum.map((item) => {
@@ -159,12 +178,35 @@ export default {
               ...item,
               start: this.minToTime(item.start),
               end: this.minToTime(item.end),
-              price: item.price ? item.price.toString() : "",
+              price: item.price ? item.price.toString() : "0",
             };
           });
         }
       });
       this.visible = true;
+    },
+
+    // 自动补充时间段
+    autoFillTime(type) {
+      const timeQuantum =
+        type === "buy"
+          ? this.dataForm.buyTimeQuantum
+          : this.dataForm.sellTimeQuantum;
+      const lastIndex = timeQuantum.length - 1;
+      const lastItem = timeQuantum[lastIndex];
+
+      if (lastItem.start && lastItem.end) {
+        const endTime = this.timeToMin(lastItem.end);
+        if (endTime < 1439) {
+          const nextStart = this.minToTime(endTime + 1);
+          timeQuantum.push({
+            start: nextStart,
+            end: "23:59",
+            price: "0",
+            sort: lastItem.sort + 1,
+          });
+        }
+      }
     },
 
     // 校验整个表单
@@ -258,15 +300,15 @@ export default {
 
       // 验证电价是否在合法范围内，并且小数点位数不超过7位
       const validatePrice = (price) => {
-        if (isNaN(price) || price <= 0) {
-          this.$message.error(this.$t("common.priceMustBeGreaterThanZero"));
+        if (isNaN(price)) {
+          this.$message.error(this.$t("common.priceInvalid"));
           return false;
         }
         if (price > 100) {
           this.$message.error(this.$t("common.priceMustBeLessThan100"));
           return false;
         }
-        if (!/^\d+(\.\d{1,7})?$/.test(price)) {
+        if (!/^-?\d+(\.\d{1,7})?$/.test(price)) {
           this.$message.error(this.$t("common.priceDecimalLimit"));
           return false;
         }
@@ -316,44 +358,86 @@ export default {
         });
     },
 
-    // 新增买电时间段（新增时 price 初始化为空，便于用户输入）
-    addChargeTime() {
-      const lastData =
-        this.dataForm.buyTimeQuantum[this.dataForm.buyTimeQuantum.length - 1];
-      const sort = lastData.sort + 1;
-      let startTime = "";
-      if (lastData.end) {
-        startTime = this.minToTime(this.timeToMin(lastData.end) + 1);
-      }
-      this.dataForm.buyTimeQuantum.push({
-        start: startTime,
-        end: "",
-        price: "",
-        sort: sort,
-      });
-    },
+    // // 新增买电时间段（新增时 price 初始化为空，便于用户输入）
+    // addChargeTime() {
+    //   const lastData =
+    //     this.dataForm.buyTimeQuantum[this.dataForm.buyTimeQuantum.length - 1];
+    //   const sort = lastData.sort + 1;
+    //   let startTime = "";
+    //   if (lastData.end) {
+    //     startTime = this.minToTime(this.timeToMin(lastData.end) + 1);
+    //   }
+    //   this.dataForm.buyTimeQuantum.push({
+    //     start: startTime,
+    //     end: "",
+    //     price: "",
+    //     sort: sort,
+    //   });
+    // },
+    // 删除买电时间段
     delChargeTime(index) {
       this.dataForm.buyTimeQuantum.splice(index, 1);
+      this.adjustTimeQuantum("buy");
     },
 
-    // 新增卖电时间段
-    addDischargeTime() {
-      const lastData =
-        this.dataForm.sellTimeQuantum[this.dataForm.sellTimeQuantum.length - 1];
-      const sort = lastData.sort + 1;
-      let startTime = "";
-      if (lastData.end) {
-        startTime = this.minToTime(this.timeToMin(lastData.end) + 1);
-      }
-      this.dataForm.sellTimeQuantum.push({
-        start: startTime,
-        end: "",
-        price: "",
-        sort: sort,
-      });
-    },
+    // // 新增卖电时间段
+    // addDischargeTime() {
+    //   const lastData =
+    //     this.dataForm.sellTimeQuantum[this.dataForm.sellTimeQuantum.length - 1];
+    //   const sort = lastData.sort + 1;
+    //   let startTime = "";
+    //   if (lastData.end) {
+    //     startTime = this.minToTime(this.timeToMin(lastData.end) + 1);
+    //   }
+    //   this.dataForm.sellTimeQuantum.push({
+    //     start: startTime,
+    //     end: "",
+    //     price: "",
+    //     sort: sort,
+    //   });
+    // },
+
+    //删除卖电时间段
     delDischargeTime(index) {
       this.dataForm.sellTimeQuantum.splice(index, 1);
+      this.adjustTimeQuantum("sell");
+    },
+
+    // 重置时间段
+    resetTimeQuantum() {
+      this.dataForm.buyTimeQuantum = [
+        { start: "00:00", end: "23:59", price: "0", sort: 1 },
+      ];
+      this.dataForm.sellTimeQuantum = [
+        { start: "00:00", end: "23:59", price: "0", sort: 1 },
+      ];
+    },
+
+    // 调整时间段，确保：第一段从 00:00 开始，最后一段到 23:59 结束，且中间段无缝衔接
+    adjustTimeQuantum(type) {
+      const segments =
+        type === "buy"
+          ? this.dataForm.buyTimeQuantum
+          : this.dataForm.sellTimeQuantum;
+      if (!segments || segments.length === 0) {
+        segments.push({ start: "00:00", end: "23:59", price: "0", sort: 1 });
+        return;
+      }
+      // 按 sort 排序（如果有必要）
+      segments.sort((a, b) => a.sort - b.sort);
+      // 第一段始终从 00:00 开始
+      segments[0].start = "00:00";
+      // 中间段的起始时间由前一段的结束时间 + 1 分钟决定
+      for (let i = 0; i < segments.length - 1; i++) {
+        const currentEnd = this.timeToMin(segments[i].end);
+        segments[i + 1].start = this.minToTime(currentEnd + 1);
+      }
+      // 最后一段始终到 23:59 结束
+      segments[segments.length - 1].end = "23:59";
+      // 可选：重新计算 sort 排序
+      segments.forEach((seg, index) => {
+        seg.sort = index + 1;
+      });
     },
 
     // 将 HH:mm 转为分钟数

@@ -1,8 +1,9 @@
 export default {
   common: {
+    powerPrice: "Prezzo dell'Energia",
     timeCannotBeEmpty: "L'ora non può essere vuota.",
     endTimeError: "L'ora di fine deve essere successiva all'inizio.",
-    priceMustBeGreaterThanZero: "Il prezzo deve essere superiore a 0.",
+    priceInvalid: "Il prezzo deve essere valido.",
     timeOverlapError: "L'orario non può sovrapporsi.",
     buyTimeNotFullCoverage: "L'orario di acquisto deve coprire 00:00 - 23:59.",
     sellTimeNotFullCoverage: "L'orario di vendita deve coprire 00:00 - 23:59.",
