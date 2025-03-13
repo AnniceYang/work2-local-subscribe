@@ -1,5 +1,7 @@
 export default {
   common: {
+    electricityUsage: "Power Usage Bar chart",
+
     powerPrice: "Power Price",
     timeCannotBeEmpty: "Time cannot be empty.",
     endTimeError: "End time must be later than start time.",

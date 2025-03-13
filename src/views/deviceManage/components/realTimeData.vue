@@ -16163,7 +16163,7 @@
             :title="$t('parameterConfiguration.threePhaseMeterBasic')"
             :column="2"
           >
-            <el-descriptions-item
+            <!-- <el-descriptions-item
               :label="
                 $t(
                   'parameterConfiguration.oneCombinedActiveTotalElectricEnergy'
@@ -16356,7 +16356,7 @@
                 threePhaseMeterParameter.threePhaseMeterBasicObj
                   .fourCurrentTotalReserveActiveEnergyVal
               }}kWh
-            </el-descriptions-item>
+            </el-descriptions-item>-->
             <el-descriptions-item
               :label="$t('parameterConfiguration.oneVoltageA')"
               v-if="threePhaseMeterParameterIsDisplay('oneVoltageA')"
@@ -16885,7 +16885,7 @@
                   .fourFrequencyVal
               }}Hz
             </el-descriptions-item>
-            <el-descriptions-item
+            <!-- <el-descriptions-item
               :label="$t('parameterConfiguration.oneTotalReactivePower')"
               v-if="threePhaseMeterParameterIsDisplay('oneTotalReactivePower')"
             >
@@ -17042,7 +17042,7 @@
                 threePhaseMeterParameter.threePhaseMeterBasicObj
                   .fourTotalReactivePowerCVal
               }}Kvar
-            </el-descriptions-item>
+            </el-descriptions-item> -->
           </el-descriptions>
         </el-card>
       </template>

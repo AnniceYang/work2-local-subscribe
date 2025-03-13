@@ -94,6 +94,11 @@
                   )}(${$t('common.page')}13)`"
                   value="page13"
                 ></el-option>
+
+                <el-option
+                  :label="$t('common.electricityUsage')"
+                  value="electricityUsage"
+                ></el-option>
                 <el-option
                   :label="$t('faultInfo.alarmInfo')"
                   value="alarm"
@@ -106,6 +111,7 @@
                   :label="$t('common.upgradeResult')"
                   value="upgradeResult"
                 ></el-option>
+
                 <!-- <el-option
                   :label="$t('common.userLoginLogs')"
                   value="login"

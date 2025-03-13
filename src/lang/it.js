@@ -1,5 +1,7 @@
 export default {
   common: {
+    electricityUsage: "Consumo energetico",
+
     powerPrice: "Prezzo dell'Energia",
     timeCannotBeEmpty: "L'ora non può essere vuota.",
     endTimeError: "L'ora di fine deve essere successiva all'inizio.",

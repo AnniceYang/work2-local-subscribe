@@ -1,5 +1,7 @@
 export default {
   common: {
+    electricityUsage: "用电信息柱状图",
+
     powerPrice: "电价",
     timeCannotBeEmpty: "时间不能为空",
     endTimeError: "结束时间需大于起始时间",
