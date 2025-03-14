@@ -97,22 +97,26 @@ export default {
 .container {
   padding: 0 10px;
 }
-
 .line {
   display: flex;
   width: 100%;
-  height: 40px;
+  height: auto;
   line-height: 40px;
 }
 .item1 {
-  width: 55%;
+  width: 50%;
+  min-width: 120px;
   border: 1px solid #eeeeee;
   margin-right: 1px;
   margin-top: 1px;
   text-align: center;
+  word-wrap: break-word; /* Enable text wrapping */
+  white-space: normal; /* Allow content to wrap */
+  word-break: break-all; /* Ensure words break to fit the container */
 }
 .item {
-  width: 15%;
+  width: 20%;
+  min-width: 100px;
   border: 1px solid #eeeeee;
   margin-right: 1px;
   margin-top: 1px;

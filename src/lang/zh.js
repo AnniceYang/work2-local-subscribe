@@ -1843,7 +1843,7 @@ export default {
     capacity: "负载量",
     totalConsumption: "总消耗",
     cumulativeGain: "累计收益",
-    pvPower: "PV功率",
+    pvPower: "额定功率",
     equipmentRemarks: "设备备注",
     equipmentDataStatistics: "设备数据统计",
     deviceInformation: "设备信息",

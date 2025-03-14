@@ -1831,7 +1831,7 @@ export default {
     capacity: "Capacità carico",
     totalConsumption: "Consumo totale",
     cumulativeGain: "Guadagno cumulativo",
-    pvPower: "Potenza PV",
+    pvPower: "Potenza nominale",
 
     equipmentRemarks: "Note sull'attrezzatura",
     equipmentDataStatistics: "Statistiche sui dati dell'attrezzatura",

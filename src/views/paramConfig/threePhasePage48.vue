@@ -126,27 +126,27 @@ export default {
   },
 };
 </script>
-
 <style lang="scss" scoped>
 .container {
   padding: 0 10px;
 }
-
 .line {
   display: flex;
   width: 100%;
-  height: 40px;
+  height: auto;
   line-height: 40px;
 }
 .item1 {
-  width: 55%;
+  width: 50%;
+
   border: 1px solid #eeeeee;
   margin-right: 1px;
   margin-top: 1px;
   text-align: center;
 }
 .item {
-  width: 15%;
+  width: 20%;
+  min-width: 100px;
   border: 1px solid #eeeeee;
   margin-right: 1px;
   margin-top: 1px;

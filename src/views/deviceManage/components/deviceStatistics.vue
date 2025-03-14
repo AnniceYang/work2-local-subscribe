@@ -376,7 +376,7 @@
           deviceInfo.cumulativeIncome
         }}</el-descriptions-item>
         <el-descriptions-item :label="$t('deviceManage.pvPower')"
-          >{{ deviceInfo.pvPower }}W</el-descriptions-item
+          >{{ deviceInfo.pvPower }}kW</el-descriptions-item
         >
         <el-descriptions-item :label="$t('deviceManage.equipmentRemarks')">{{
           deviceInfo.remarks
