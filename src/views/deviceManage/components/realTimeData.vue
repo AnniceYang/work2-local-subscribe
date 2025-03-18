@@ -281,11 +281,6 @@
           </el-descriptions>
         </el-card>
 
-        <!-- <el-card style="margin-top: 10px" v-if="operationInformation.hm12Info">
-          <el-descriptions :title="$t('deviceManage.hm12Info')" :column="3">
-          </el-descriptions>
-        </el-card> -->
-
         <el-card
           style="margin-top: 10px"
           v-if="operationInformation.pvInformation"
