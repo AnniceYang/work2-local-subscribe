@@ -239,6 +239,16 @@ export function qryDevicePowerData(query) {
     params: query,
   });
 }
+
+//日志查时间段重复bug
+export function bugRecord(data) {
+  return request({
+    url: "/admin/aaa/save",
+    method: "post",
+    data,
+  });
+}
+
 // 实时功率表单
 export function qryDevicePowerDataTable(query) {
   return request({

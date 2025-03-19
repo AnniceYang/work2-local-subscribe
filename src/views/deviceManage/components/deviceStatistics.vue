@@ -696,6 +696,7 @@ import {
   qryDeviceDetail,
   getConfigData,
   qryDeviceBind,
+  bugRecord,
 } from "@/api/device";
 import ElectricityData from "./electricityData.vue";
 import IncomeData from "./incomeData.vue";
@@ -1541,6 +1542,8 @@ export default {
           }
         });
     },
+
+    // 在getDevicePowerData方法中添加日志记录
     getDevicePowerData() {
       const selectedDate = moment(this.time).format("YYYY-MM-DD");
 
@@ -1553,14 +1556,39 @@ export default {
         yDataBuyElec: [],
         yDataBatteryTotalSoc: [],
       };
+
       qryDevicePowerData({
-        date: selectedDate, //更新为所选择的日期
-        time: this.time / 1000, //传递时间戳
+        date: selectedDate,
+        time: this.time / 1000,
         deviceId: this.deviceInfo.id,
       }).then((res) => {
         if (res) {
-          // console.log("后端接口返回实时功率数据：", res);
-          res.forEach((item) => {
+          const seenTimestamps = new Set();
+
+          // 记录第一步：接口返回的原始数据
+          const logData = {
+            deviceId: this.deviceInfo.id,
+            one: JSON.stringify({
+              description: "接口返回的原始数据（未处理）",
+              rawData: res,
+            }),
+          };
+
+          const cleanedData = res.filter((item) => {
+            if (seenTimestamps.has(item.time)) {
+              return false; // 过滤掉重复的时间点
+            }
+            seenTimestamps.add(item.time);
+            return true;
+          });
+
+          // 记录第二步：去重后的数据
+          logData.two = JSON.stringify({
+            description: "去重后的数据",
+            cleanedData: cleanedData,
+          });
+
+          cleanedData.forEach((item) => {
             this.chartData3.xData.push(item.time);
             this.chartData3.yDataBattery.push(item.battery);
             this.chartData3.yDataPvElec.push(item.pvElec);
@@ -1569,9 +1597,19 @@ export default {
             this.chartData3.yDataBuyElec.push(item.buyElec);
             this.chartData3.yDataBatteryTotalSoc.push(item.batteryTotalSoc);
           });
+
+          // 记录第三步：最终用于绘图的数据
+          logData.three = JSON.stringify({
+            description: "最终用于绘图的数据",
+            finalChartData: this.chartData3,
+          });
+
+          // 一次性写入所有日志数据
+          bugRecord(logData);
         }
       });
     },
+
     getDeviceRecordData() {
       const selectedDate2 = moment(this.time2).format("YYYY-MM-DD");
       qryDevicePowerDataTable({

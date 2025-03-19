@@ -1,124 +1,144 @@
 <template>
-  <div :class="className" :style="{height:height,width:width}" />
+  <div :class="className" :style="{ height: height, width: width }" />
 </template>
 
 <script>
-import echarts from 'echarts'
-require('echarts/theme/macarons') // echarts theme
-import { debounce } from '@/util/util'
+import echarts from "echarts";
+require("echarts/theme/macarons"); // echarts theme
+import { debounce } from "@/util/util";
 
 export default {
   props: {
     className: {
       type: String,
-      default: 'chart'
+      default: "chart",
     },
     width: {
       type: String,
-      default: '100%'
+      default: "100%",
     },
     height: {
       type: String,
-      default: '100%'
+      default: "100%",
     },
     autoResize: {
       type: Boolean,
-      default: true
+      default: true,
     },
     chartData: {
       type: Object,
-      default: () => { return {} }
+      default: () => {
+        return {};
+      },
     },
     title: {
       type: String,
-      default: null
-    }
+      default: null,
+    },
   },
   data() {
     return {
-      chart: null
-    }
+      chart: null,
+    };
   },
   watch: {
     chartData: {
       deep: true,
       handler(val) {
-        this.setOptions(val)
-      }
-    }
+        // 修改后的watch handler
+        if (this.chart) {
+          this.chart.clear(); // 先清理图表
+          this.setOptions(val);
+        }
+      },
+    },
   },
   mounted() {
-    this.initChart()
+    this.initChart();
     if (this.autoResize) {
       this.__resizeHandler = debounce(() => {
         if (this.chart) {
-          this.chart.resize()
+          this.chart.resize();
         }
-      }, 100)
-      window.addEventListener('resize', this.__resizeHandler)
+      }, 100);
+      window.addEventListener("resize", this.__resizeHandler);
       setTimeout(() => {
         if (this.chart) {
-          this.chart.resize()
+          this.chart.resize();
         }
-      }, 600)
+      }, 600);
     }
   },
   beforeDestroy() {
     if (!this.chart) {
-      return
+      return;
     }
     if (this.autoResize) {
-      window.removeEventListener('resize', this.__resizeHandler)
+      window.removeEventListener("resize", this.__resizeHandler);
     }
-    this.chart.dispose()
-    this.chart = null
+    this.chart.dispose();
+    this.chart = null;
   },
   methods: {
-    setOptions({ xData, yDataSpontaneousIncome, yDataSellIncome, yDataAvgIncome } = {}) {
+    setOptions({
+      xData,
+      yDataSpontaneousIncome,
+      yDataSellIncome,
+      yDataAvgIncome,
+    } = {}) {
+      // 在设置选项前确保清理
+      this.chart && this.chart.clear();
+
       this.chart.setOption({
         xAxis: {
-          type: 'category',
-          data: xData
+          type: "category",
+          data: xData,
         },
         legend: {
-          data: [this.$t('deviceManage.spontaneousRevenue'), this.$t('deviceManage.electricitySalesRevenue'), this.$t('deviceManage.totalRevenue')]
+          data: [
+            this.$t("deviceManage.spontaneousRevenue"),
+            this.$t("deviceManage.electricitySalesRevenue"),
+            this.$t("deviceManage.totalRevenue"),
+          ],
         },
         tooltip: {
-          trigger: 'axis'
+          trigger: "axis",
         },
         grid: {
           top: 20,
           bottom: 35,
           right: 10,
-          left: 50
+          left: 50,
         },
         yAxis: {
-          type: 'value'
+          type: "value",
         },
         series: [
           {
             data: yDataSpontaneousIncome,
-            type: 'bar',
-            name: this.$t('deviceManage.spontaneousRevenue'),
-            color: '#19D2B3'
-          }, {
+            type: "bar",
+            name: this.$t("deviceManage.spontaneousRevenue"),
+            color: "#19D2B3",
+          },
+          {
             data: yDataSellIncome,
-            type: 'bar',
-            name: this.$t('deviceManage.electricitySalesRevenue'),
-            color: '#71C6FF'
-          }, {
+            type: "bar",
+            name: this.$t("deviceManage.electricitySalesRevenue"),
+            color: "#71C6FF",
+          },
+          {
             data: yDataAvgIncome,
-            type: 'bar',
-            name: this.$t('deviceManage.totalRevenue'),
-            color: '#FFF06E'
-          }
-        ]
-      })
+            type: "bar",
+            name: this.$t("deviceManage.totalRevenue"),
+            color: "#FFF06E",
+          },
+        ],
+      });
     },
     initChart() {
-      this.chart = echarts.init(this.$el, 'macarons')
-      this.setOptions(this.chartData)
-    }
-  }
-}
+      this.chart = echarts.init(this.$el, "macarons");
+      this.setOptions(this.chartData);
+    },
+  },
+};
 </script>

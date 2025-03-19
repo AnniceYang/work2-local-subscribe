@@ -2588,18 +2588,15 @@ export default {
       "Ritardo di Ripristino Sovratensione della Cella",
     cellOverDischargeRecoveryDelay:
       "Ritardo di Ripristino Sotto-scarica della Cella",
-    highTemperatureProtectionDuringDischarge:
-      "Protezione Alta Temperatura durante la Scarica",
+    highTemperatureProtectionDuringDischarge: "Protezione Temp. Alta Scarica",
     highTemperatureProtectionRecoveryDuringDischarge:
-      "Ripristino Protezione Alta Temperatura durante la Scarica",
-    lowTemperatureProtectionDuringDischarge:
-      "Protezione Bassa Temperatura durante la Scarica",
+      "Recupero Protezione Temp. Alta Scarica",
+    lowTemperatureProtectionDuringDischarge: "Protezione Temp. Bassa Scarica",
     dischargeLowTemperatureProtectionRecovery:
-      "Ripristino Protezione Bassa Temperatura durante la Scarica",
-    highTemperatureProtectionDuringCharging:
-      "Protezione Alta Temperatura durante la Carica",
+      "Recupero Protezione Temp. Bassa Scarica",
+    highTemperatureProtectionDuringCharging: "Protezione Temp. Alta Carica",
     highTemperatureProtectionRecoveryDuringCharging:
-      "Ripristino Protezione Alta Temperatura durante la Carica",
+      "Recupero Protezione Temp. Alta Carica",
     lowDuringCharging: "Protezione Bassa Temperatura durante la Carica",
     lowRecoveryDuringCharging:
       "Ripristino Protezione Bassa Temperatura durante la Carica",
@@ -3708,18 +3705,15 @@ export default {
       "Ritardo di ripristino della sovratensione della cella",
     cellOverDischargeRecoveryDelay:
       "Ritardo di ripristino della sovradischarge della cella",
-    highTemperatureProtectionDuringDischarge:
-      "Protezione ad alta temperatura durante la scarica",
+    highTemperatureProtectionDuringDischarge: "Protezione Temp. Alta Scarica",
     highTemperatureProtectionRecoveryDuringDischarge:
-      "Ripristino della protezione ad alta temperatura durante la scarica",
-    lowTemperatureProtectionDuringDischarge:
-      "Protezione a bassa temperatura durante la scarica",
+      "Recupero Protezione Temp. Alta Scarica",
+    lowTemperatureProtectionDuringDischarge: "Protezione Temp. Bassa Scarica",
     dischargeLowTemperatureProtectionRecovery:
-      "Ripristino della protezione a bassa temperatura durante la scarica",
-    highTemperatureProtectionDuringCharging:
-      "Protezione ad alta temperatura durante la carica",
+      "Recupero Protezione Temp. Bassa Scarica",
+    highTemperatureProtectionDuringCharging: "Protezione Temp. Alta Carica",
     highTemperatureProtectionRecoveryDuringCharging:
-      "Ripristino della protezione ad alta temperatura durante la carica",
+      "Recupero Protezione Temp. Alta Carica",
     lowTemperatureProtectionDuringCharging:
       "Protezione a bassa temperatura durante la carica",
     lowTemperatureProtectionRecoveryDuringCharging:

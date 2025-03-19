@@ -2584,15 +2584,17 @@ export default {
     overdischargeHysteresisVoltage: "Overdischarge hysteresis voltage",
     cellOvervoltageRecoveryDelay: "Cell overvoltage recovery delay",
     cellOverDischargeRecoveryDelay: "Cell over discharge recovery delay",
-    highProtectionDuringDischarge:
+    highTemperatureProtectionDuringDischarge:
       "High temperature protection during discharge",
-    dischargeHighProtectionRecovery:
+    highTemperatureProtectionRecoveryDuringDischarge:
       "High temperature protection recovery during discharge",
-    lowProtectionDuringDischarge: "Low temperature protection during discharge",
-    dischargeLowProtectionRecovery:
+    lowTemperatureProtectionDuringDischarge:
+      "Low temperature protection during discharge",
+    dischargeLowTemperatureProtectionRecovery:
       "Discharge low-temperature protection recovery",
-    highDuringCharging: "High temperature protection during charging",
-    highRecoveryDuringCharging:
+    highTemperatureProtectionDuringCharging:
+      "High temperature protection during charging",
+    highTemperatureProtectionRecoveryDuringCharging:
       "High temperature protection recovery during charging",
     lowDuringCharging: "Low temperature protection during charging",
     lowRecoveryDuringCharging:

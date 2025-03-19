@@ -45,7 +45,11 @@ export default {
     chartData: {
       deep: true,
       handler(val) {
-        this.setOptions(val);
+        // 修改后的watch handler
+        if (this.chart) {
+          this.chart.clear(); // 先清理图表
+          this.setOptions(val);
+        }
       },
     },
   },
@@ -86,6 +90,9 @@ export default {
       yDataBatteryTotalSoc,
     } = {}) {
       const sanitizeData = (data) => data.map((value) => Math.max(0, value)); // 过滤负值
+
+      // 在设置选项前确保清理
+      this.chart && this.chart.clear();
 
       this.chart.setOption({
         grid: {
