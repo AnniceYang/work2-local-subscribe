@@ -606,6 +606,7 @@ import {
   unbindUser,
   getConfigData,
   qryDeviceBind,
+  bugRecord,
 } from "@/api/device";
 import ElectricityData from "./electricityData.vue";
 import IncomeData from "./incomeData.vue";
@@ -981,6 +982,10 @@ export default {
 
     init(info) {
       console.log("init", info);
+
+      // Clear previous data to ensure fresh initialization
+      this.clearCache();
+
       this.deviceInfo = { ...info };
       console.log("设备信息：", this.deviceInfo);
       this.handleMqttInit();
@@ -1005,6 +1010,17 @@ export default {
       this.getData();
       this.getDevicePowerData();
       this.getDeviceRecordData();
+    },
+
+    clearCache() {
+      // Clear any relevant state or cache here
+      this.chartData1 = {};
+      this.chartData2 = {};
+      this.chartData3 = {};
+
+      // Clear any stored or cached data if needed (e.g., localStorage, sessionStorage)
+      localStorage.clear(); // Or selectively clear certain keys if necessary
+      sessionStorage.clear(); // Clear session data if applicable
     },
 
     getDeviceStatusWithupgradeProgress() {
@@ -1394,6 +1410,14 @@ export default {
           endDate: endDate,
         }).then((res) => {
           if (res) {
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              one: JSON.stringify({
+                description: "[用电信息] 接口传来原始数据",
+                rawData: res,
+              }),
+            });
+
             res.forEach((item) => {
               this.chartData1.xData.push(item.time);
               this.chartData1.yDataTotalElec.push(item.totalElec);
@@ -1401,6 +1425,14 @@ export default {
               this.chartData1.yDataPvElec.push(item.pvElec);
               this.chartData1.yDataFeedNetwork.push(item.feedNetwork);
               this.chartData1.yDataBuyElec.push(item.buyElec);
+            });
+
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              one: JSON.stringify({
+                description: "[用电信息]绘制后数据",
+                finalChartData: this.chartData1,
+              }),
             });
           }
         });
@@ -1431,6 +1463,15 @@ export default {
         }).then((res) => {
           if (res) {
             this.money = res.totalIncome;
+
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              three: JSON.stringify({
+                description: "[用电收益] 原始数据来自接口",
+                rawData: res,
+              }),
+            });
+
             res.incomeDataList.forEach((item) => {
               this.chartData2.xData.push(item.time);
               this.chartData2.yDataSpontaneousIncome.push(
@@ -1439,12 +1480,23 @@ export default {
               this.chartData2.yDataSellIncome.push(item.sellIncome);
               this.chartData2.yDataAvgIncome.push(item.avgIncome);
             });
+
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              three: JSON.stringify({
+                description: "[用电收益] 最终绘制数据",
+                finalChartData: this.chartData2,
+              }),
+            });
           }
         });
     },
+
+    // 在getDevicePowerData方法中添加日志记录
     getDevicePowerData() {
       const selectedDate = moment(this.time).format("YYYY-MM-DD");
 
+      // Reset chart data
       this.chartData3 = {
         xData: [],
         yDataBattery: [],
@@ -1454,24 +1506,79 @@ export default {
         yDataBuyElec: [],
         yDataBatteryTotalSoc: [],
       };
+
       qryDevicePowerData({
-        date: selectedDate, //更新为所选择的日期
-        time: this.time / 1000, //传递时间戳
+        date: selectedDate,
+        time: this.time / 1000,
         deviceId: this.deviceInfo.id,
-      }).then((res) => {
-        if (res) {
-          res.forEach((item) => {
-            this.chartData3.xData.push(item.time);
-            this.chartData3.yDataBattery.push(item.battery);
-            this.chartData3.yDataPvElec.push(item.pvElec);
-            this.chartData3.yDataLoadElec.push(item.loadElec);
-            this.chartData3.yDataFeedNetwork.push(item.feedNetwork);
-            this.chartData3.yDataBuyElec.push(item.buyElec);
-            this.chartData3.yDataBatteryTotalSoc.push(item.batteryTotalSoc);
+      })
+        .then((res) => {
+          if (res && res.length > 0) {
+            // Record raw data before processing
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              three: JSON.stringify({
+                description: "[实时功率] 原始数据来自接口",
+                rawData: res,
+              }),
+            });
+
+            // Process and store the data for rendering (if data is available)
+            res.forEach((item) => {
+              this.chartData3.xData.push(item.time);
+              this.chartData3.yDataBattery.push(item.battery || 0);
+              this.chartData3.yDataPvElec.push(item.pvElec || 0);
+              this.chartData3.yDataLoadElec.push(item.loadElec || 0);
+              this.chartData3.yDataFeedNetwork.push(item.feedNetwork || 0);
+              this.chartData3.yDataBuyElec.push(item.buyElec || 0);
+              this.chartData3.yDataBatteryTotalSoc.push(
+                item.batteryTotalSoc || 0
+              );
+            });
+
+            // Record final processed data for rendering
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              three: JSON.stringify({
+                description: "[实时功率] 最终绘制数据",
+                finalChartData: this.chartData3,
+              }),
+            });
+          } else {
+            // If no data returned, set default 0 values
+            this.chartData3 = {
+              xData: [],
+              yDataBattery: [0],
+              yDataPvElec: [0],
+              yDataLoadElec: [0],
+              yDataFeedNetwork: [0],
+              yDataBuyElec: [0],
+              yDataBatteryTotalSoc: [0],
+            };
+
+            // Record the empty data scenario
+            bugRecord({
+              deviceId: this.deviceInfo.id,
+              three: JSON.stringify({
+                description: "[实时功率] 无数据返回, 使用默认值",
+                rawData: [],
+              }),
+            });
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching power data:", error);
+          // Handle any errors gracefully
+          bugRecord({
+            deviceId: this.deviceInfo.id,
+            three: JSON.stringify({
+              description: "[实时功率] 数据请求错误",
+              error: error.message,
+            }),
           });
-        }
-      });
+        });
     },
+
     getDeviceRecordData() {
       const selectedDate2 = moment(this.time2).format("YYYY-MM-DD");
       qryDevicePowerDataTable({

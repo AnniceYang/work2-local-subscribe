@@ -47,7 +47,6 @@ export default {
       handler(val) {
         // 修改后的watch handler
         if (this.chart) {
-          this.chart.clear(); // 先清理图表
           this.setOptions(val);
         }
       },
@@ -88,8 +87,9 @@ export default {
       yDataFeedNetwork,
       yDataBuyElec,
     } = {}) {
-      // 在设置选项前确保清理
-      this.chart && this.chart.clear();
+      if (!this.chart) return;
+
+      this.chart.clear(); // 先清空，防止数据残留
 
       this.chart.setOption({
         xAxis: {

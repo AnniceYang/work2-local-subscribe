@@ -47,7 +47,6 @@ export default {
       handler(val) {
         // 修改后的watch handler
         if (this.chart) {
-          this.chart.clear(); // 先清理图表
           this.setOptions(val);
         }
       },
@@ -89,10 +88,9 @@ export default {
       yDataBuyElec,
       yDataBatteryTotalSoc,
     } = {}) {
-      const sanitizeData = (data) => data.map((value) => Math.max(0, value)); // 过滤负值
+      if (!this.chart) return;
 
-      // 在设置选项前确保清理
-      this.chart && this.chart.clear();
+      this.chart.clear(); // 先清空，防止数据残留
 
       this.chart.setOption({
         grid: {
@@ -104,7 +102,6 @@ export default {
         xAxis: {
           type: "category",
           data: xData,
-          boundaryGap: false, // 设置为 false，消除横轴上的间距
           axisLabel: {
             show: true, // 显示横坐标标签
             textStyle: {
@@ -132,18 +129,22 @@ export default {
             type: "value",
             name: "P (W)",
             position: "left",
+            min: 0,
+            alignTicks: true, // 保证左右Y轴对齐0
           },
           {
             type: "value",
             name: "SOC (%)",
+
+            position: "right",
             min: 0,
             max: 100,
-            position: "right",
+            alignTicks: true, // 确保左右0值对齐
           },
         ],
         series: [
           {
-            data: sanitizeData(yDataBattery),
+            data: yDataBattery,
             type: "line",
             name: this.$t("deviceManage.battery"),
             color: "#50EE55",
@@ -151,7 +152,7 @@ export default {
             symbol: "roundRect",
           },
           {
-            data: sanitizeData(yDataPvElec),
+            data: yDataPvElec,
             type: "line",
             name: this.$t("deviceManage.photovoltaic"),
             color: "#FAC858",
@@ -159,7 +160,7 @@ export default {
             symbol: "roundRect",
           },
           {
-            data: sanitizeData(yDataLoadElec),
+            data: yDataLoadElec,
             type: "line",
             name: this.$t("deviceManage.load"),
             color: "#21BDE8",
@@ -167,7 +168,7 @@ export default {
             symbol: "roundRect",
           },
           {
-            data: sanitizeData(yDataFeedNetwork),
+            data: yDataFeedNetwork,
             type: "line",
             name: this.$t("deviceManage.sellingElectricity"),
             color: "#FF3D44",
@@ -175,7 +176,7 @@ export default {
             symbol: "roundRect",
           },
           {
-            data: sanitizeData(yDataBuyElec),
+            data: yDataBuyElec,
             type: "line",
             name: this.$t("deviceManage.buyingElectricity"),
             color: "#B65FF3",
@@ -183,7 +184,7 @@ export default {
             symbol: "roundRect",
           },
           {
-            data: sanitizeData(yDataBatteryTotalSoc),
+            data: yDataBatteryTotalSoc,
             type: "line",
             name: this.$t("deviceManage.batteryTotalSoc"),
             color: "#6B8E23",

@@ -1,6 +1,23 @@
 import request from "@/router/axios";
 import axios from "axios";
 
+//获取调用频率
+export function getFrequency() {
+  return request({
+    url: "/admin/lsydevice/frequency/info",
+    method: "get",
+  });
+}
+
+//保存调用频率和page
+export function saveFrequency(data) {
+  return request({
+    url: "/admin/lsydevice/frequency/operate",
+    method: "post",
+    data,
+  });
+}
+
 //获取澳洲电网公司列表，哔哩哔气
 export function listPowerGrid() {
   return request({

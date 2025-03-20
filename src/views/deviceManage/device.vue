@@ -332,6 +332,18 @@
               <span v-if="item.key === 'wifiConnectivity'" class="wifi-signal">
                 {{ getWifiSignalStrength(item.status) }}</span
               >
+              <span v-else-if="item.key === 'pvConnection'">
+                <span v-if="item.status === 2" class="large-text">N/A</span>
+                <i
+                  v-else
+                  :class="{
+                    'el-icon-check status-success large-icon':
+                      item.status === 1,
+                    'el-icon-close status-failure large-icon':
+                      item.status !== 1,
+                  }"
+                ></i>
+              </span>
               <i
                 v-else
                 :class="{
@@ -350,6 +362,7 @@
             :class="{
               'success-message': instructionMessageType === 'msg1',
               'error-message': instructionMessageType === 'msg2',
+              'neutral-message': instructionMessageType === 'msg3', // 新增 msg3 样式
             }"
           >
             {{ isLoading ? "Loading..." : `(${instructionMessage})` }}
@@ -510,6 +523,13 @@
                   v-if="permissions.admin_lsydevice_del"
                   >{{ $t("common.delete") }}</el-button
                 >
+                <!-- <el-button
+                  type="text"
+                  @click="openAddFrequency(scope.row)"
+                  v-if="isAdmin"
+                >
+                  {{ $t("common.increaseFrequency") }}
+                </el-button> -->
               </div>
             </template>
           </el-table-column>
@@ -579,6 +599,9 @@
 
       <!-- 添加/编辑 -->
       <DeviceForm ref="deviceForm" @back="getData" />
+
+      <!-- 提高频率 -->
+      <AddFrequency ref="addFrequency" @back="getData" />
 
       <!-- 电池设置 -->
       <CellSet ref="cellSet" @back="getData" />
@@ -653,6 +676,7 @@ import DeviceStatistics from "./components/deviceStatistics.vue";
 import TPdeviceStatistics from "./components/TPdeviceStatistics.vue";
 import RealTimeData from "./components/realTimeData.vue";
 import TPrealTimeData from "./components/TPrealTimeData.vue";
+import addFrequency from "./components/addFrequency.vue";
 
 import { baseUrl } from "@/config/env";
 import UpdateRecord from "./components/updateRecord.vue";
@@ -673,6 +697,7 @@ export default {
     TPdeviceStatistics,
     RealTimeData,
     TPrealTimeData,
+    addFrequency,
     DeviceUpgrade,
     QrCode,
     UpdateRecord,
@@ -770,21 +795,35 @@ export default {
     instructionMessage() {
       if (this.isLoading) return "";
 
-      const allSuccess = this.selfCheckItems.every((item) => {
-        return item.key === "wifiConnectivity" || item.status === 1;
-      });
+      const allSuccess = this.selfCheckItems.every(
+        (item) => item.key === "wifiConnectivity" || item.status === 1
+      );
+
+      const hasNA = this.selfCheckItems.some((item) => item.status === 2);
+
+      if (hasNA) {
+        return this.$t("common.instructionMsg3"); // 结果 N/A，显示 MSG3
+      }
+
       return allSuccess
-        ? this.$t("common.instructionMsg1")
-        : this.$t("common.instructionMsg2");
+        ? this.$t("common.instructionMsg1") // 所有检查通过
+        : this.$t("common.instructionMsg2"); // 至少有一个失败
     },
 
     instructionMessageType() {
-      if (this.isLoading) return ""; // Show nothing while loading
-      return this.selfCheckItems.every(
+      if (this.isLoading) return ""; // 加载中不显示
+
+      const allSuccess = this.selfCheckItems.every(
         (item) => item.key === "wifiConnectivity" || item.status === 1
-      )
-        ? "msg1"
-        : "msg2"; // Return msg1 or msg2 based on conditions
+      );
+
+      const hasNA = this.selfCheckItems.some((item) => item.status === 2);
+
+      if (hasNA) {
+        return "msg3"; // N/A 状态
+      }
+
+      return allSuccess ? "msg1" : "msg2";
     },
 
     isAdmin() {
@@ -953,6 +992,11 @@ export default {
           this.selfCheckItems.forEach((item) => {
             if (item.key === "wifiConnectivity") {
               item.status = response[item.key]; // Use value directly for wifi
+            } else if (item.key === "pvConnection") {
+              // 处理 pvConnection 的特殊情况
+              item.status = [0, 1, 2].includes(response[item.key])
+                ? response[item.key]
+                : -1; // 其他未知状态设为 -1
             } else {
               item.status = response[item.key] === 1 ? 1 : 0; // Set 1 for success, 0 for failure
             }
@@ -1077,6 +1121,15 @@ export default {
         this.visible = true;
       });
     },
+
+    // 提高频率
+    openAddFrequency(info) {
+      console.log("点击按钮时触发", info); // 添加调试日志
+      this.$nextTick(() => {
+        this.$refs.addFrequency.init(info);
+      });
+    },
+
     // 删除
     handleDel(id) {
       this.$confirm(this.$t("common.sureDelete"), this.$t("common.prompt"), {
@@ -1223,6 +1276,12 @@ export default {
   margin-left: 8px;
 }
 
+.large-text {
+  font-size: 18px; /* 或者你可以调整到合适的大小 */
+  font-weight: bold;
+  color: blue;
+}
+
 .status-success {
   color: green; /* Set color to green for success */
 }
@@ -1264,6 +1323,10 @@ export default {
 
 .error-message {
   color: red; /* Red for error message */
+}
+
+.neutral-message {
+  color: blue; /* 或者其他合适的颜色 */
 }
 
 .dialog-footer {

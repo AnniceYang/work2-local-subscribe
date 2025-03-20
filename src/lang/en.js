@@ -19,6 +19,7 @@ export default {
     deviceSelfcheck: "Installation Check",
     instructionMsg1: "Device operating normally. Acknowledged.",
     instructionMsg2: "Device malfunctioning. Please check and confirm.",
+    instructionMsg3: "Acknowledged result.",
 
     slideVerification: "Slide Verification",
     passwordCheck: "Passwords entered twice do not match!",

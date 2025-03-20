@@ -20,6 +20,7 @@ export default {
     deviceSelfcheck: "Controllo Installazione",
     instructionMsg1: "Dispositivo operativo. Preso atto.",
     instructionMsg2: "Malfunzionamento del dispositivo. Verifica e conferma.",
+    instructionMsg3: "Risultato riconosciuto.",
 
     slideVerification: "Verifica tramite scorrimento",
     passwordCheck: "Le password inserite due volte non corrispondono!",

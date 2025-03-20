@@ -1,5 +1,7 @@
 export default {
   common: {
+    increaseFrequency: "提高频率",
+
     electricityUsage: "用电信息柱状图",
 
     powerPrice: "电价",
@@ -19,6 +21,7 @@ export default {
     deviceSelfcheck: "安装自检",
     instructionMsg1: "设备运行正常，已知悉结果",
     instructionMsg2: "设备运行异常，请检查确认",
+    instructionMsg3: "确认已知悉结果",
 
     slideVerification: "滑动解锁",
     passwordCheck: "两次输入密码不一致！",
