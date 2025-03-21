@@ -1,6 +1,7 @@
 export default {
   common: {
     electricityUsage: "Power Usage Bar chart",
+    patternModify: "Mode Switch Record",
 
     powerPrice: "Power Price",
     timeCannotBeEmpty: "Time cannot be empty.",

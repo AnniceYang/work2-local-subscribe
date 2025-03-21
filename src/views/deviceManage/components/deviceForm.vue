@@ -170,7 +170,7 @@
       </el-form-item>
 
       <!-- page7调用频率 -->
-      <el-form-item
+      <!-- <el-form-item
         v-if="isEditMode && !isRoleExcluded && dataForm.tpType === 1"
         :label="$t('deviceManage.page7frequency')"
         prop="page7frequency"
@@ -183,9 +183,9 @@
           <el-option :label="$t('deviceManage.none')" :value="0" />
           <el-option v-for="i in 30" :key="i" :label="`${i}s`" :value="i" />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <!-- 恢复采样时间 -->
-      <el-form-item
+      <!-- <el-form-item
         v-if="isEditMode && !isRoleExcluded && dataForm.tpType === 1"
         :label="$t('deviceManage.page7endDay')"
         prop="page7endDay"
@@ -202,10 +202,10 @@
             :value="i"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
 
       <!-- 显示起始时间和结束时间 -->
-      <el-form-item
+      <!-- <el-form-item
         v-if="isEditMode && !isRoleExcluded && shouldShowTimeFields"
         :label="$t('deviceManage.page7beginTime')"
         prop="page7beginTime"
@@ -218,7 +218,7 @@
         prop="page7endTime"
       >
         {{ formattedEndTime }}
-      </el-form-item>
+      </el-form-item> -->
     </el-form>
 
     <span slot="footer" class="dialog-footer">

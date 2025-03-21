@@ -1,8 +1,10 @@
 export default {
   common: {
     increaseFrequency: "提高频率",
+    selectFrequencyPage: "选择频率页面",
 
     electricityUsage: "用电信息柱状图",
+    patternModify: "模式切换记录",
 
     powerPrice: "电价",
     timeCannotBeEmpty: "时间不能为空",

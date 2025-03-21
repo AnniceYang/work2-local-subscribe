@@ -2,10 +2,11 @@ import request from "@/router/axios";
 import axios from "axios";
 
 //获取调用频率
-export function getFrequency() {
+export function getFrequency(data) {
   return request({
     url: "/admin/lsydevice/frequency/info",
     method: "get",
+    params: data,
   });
 }
 

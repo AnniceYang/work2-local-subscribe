@@ -523,13 +523,13 @@
                   v-if="permissions.admin_lsydevice_del"
                   >{{ $t("common.delete") }}</el-button
                 >
-                <!-- <el-button
+                <el-button
                   type="text"
                   @click="openAddFrequency(scope.row)"
                   v-if="isAdmin"
                 >
                   {{ $t("common.increaseFrequency") }}
-                </el-button> -->
+                </el-button>
               </div>
             </template>
           </el-table-column>
@@ -601,7 +601,7 @@
       <DeviceForm ref="deviceForm" @back="getData" />
 
       <!-- 提高频率 -->
-      <AddFrequency ref="addFrequency" @back="getData" />
+      <AddFrequency ref="addFrequency" />
 
       <!-- 电池设置 -->
       <CellSet ref="cellSet" @back="getData" />
@@ -676,7 +676,7 @@ import DeviceStatistics from "./components/deviceStatistics.vue";
 import TPdeviceStatistics from "./components/TPdeviceStatistics.vue";
 import RealTimeData from "./components/realTimeData.vue";
 import TPrealTimeData from "./components/TPrealTimeData.vue";
-import addFrequency from "./components/addFrequency.vue";
+import AddFrequency from "./components/addFrequency.vue";
 
 import { baseUrl } from "@/config/env";
 import UpdateRecord from "./components/updateRecord.vue";
@@ -697,7 +697,7 @@ export default {
     TPdeviceStatistics,
     RealTimeData,
     TPrealTimeData,
-    addFrequency,
+    AddFrequency,
     DeviceUpgrade,
     QrCode,
     UpdateRecord,
@@ -1124,7 +1124,7 @@ export default {
 
     // 提高频率
     openAddFrequency(info) {
-      console.log("点击按钮时触发", info); // 添加调试日志
+      console.log("点击按钮时触发", info);
       this.$nextTick(() => {
         this.$refs.addFrequency.init(info);
       });

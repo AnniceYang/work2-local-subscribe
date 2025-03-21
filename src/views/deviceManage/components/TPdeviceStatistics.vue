@@ -123,6 +123,14 @@
                   :label="$t('common.upgradeResult')"
                   value="upgradeResult"
                 ></el-option>
+                <el-option
+                  :label="$t('common.upgradeResult')"
+                  value="upgradeResult"
+                ></el-option>
+                <el-option
+                  :label="$t('common.patternModify')"
+                  value="patternModify"
+                ></el-option>
                 <!-- <el-option
                     :label="$t('common.userLoginLogs')"
                     value="login"

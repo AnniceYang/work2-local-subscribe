@@ -1,6 +1,7 @@
 export default {
   common: {
     electricityUsage: "Consumo energetico",
+    patternModify: "Registro Cambio Modalità",
 
     powerPrice: "Prezzo dell'Energia",
     timeCannotBeEmpty: "L'ora non può essere vuota.",
