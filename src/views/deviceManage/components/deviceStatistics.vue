@@ -1135,11 +1135,32 @@ export default {
     },
 
     clearCache() {
-      // Clear any relevant state or cache here
-      this.chartData1 = {};
-      this.chartData2 = {};
-      this.chartData3 = {};
+      // Reset all chart data before new data is processed
+      this.chartData1 = {
+        xData: [],
+        yDataTotalElec: [],
+        yDataLoadElec: [],
+        yDataPvElec: [],
+        yDataFeedNetwork: [],
+        yDataBuyElec: [],
+      };
 
+      this.chartData2 = {
+        xData: [],
+        yDataSpontaneousIncome: [],
+        yDataSellIncome: [],
+        yDataAvgIncome: [],
+      };
+
+      this.chartData3 = {
+        xData: [],
+        yDataBattery: [],
+        yDataPvElec: [],
+        yDataLoadElec: [],
+        yDataFeedNetwork: [],
+        yDataBuyElec: [],
+        yDataBatteryTotalSoc: [],
+      };
       // Clear any stored or cached data if needed (e.g., localStorage, sessionStorage)
       localStorage.clear(); // Or selectively clear certain keys if necessary
       sessionStorage.clear(); // Clear session data if applicable
@@ -1491,7 +1512,6 @@ export default {
     getElectricityData() {
       let startDate, endDate;
 
-      //判断选择的查询类型是否为按年查询
       if (this.listQuery.type === 2) {
         startDate = `${this.startYear}-01-01`;
         endDate = `${this.endYear}-12-31`;
@@ -1500,48 +1520,51 @@ export default {
         endDate = moment(this.timeList[1]).format("YYYY-MM-DD");
       }
 
-      (this.chartData1 = {
+      // **在请求数据前清空 chartData1**
+      this.chartData1 = {
         xData: [],
         yDataTotalElec: [],
         yDataLoadElec: [],
         yDataPvElec: [],
         yDataFeedNetwork: [],
         yDataBuyElec: [],
-      }),
-        qryDeviceElectricityData({
-          ...this.listQuery,
-          deviceId: this.deviceInfo.id,
-          startDate: startDate,
-          endDate: endDate,
-        }).then((res) => {
-          if (res) {
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              one: JSON.stringify({
-                description: "[用电信息] 接口传来原始数据",
-                rawData: res,
-              }),
-            });
+      };
 
-            res.forEach((item) => {
-              this.chartData1.xData.push(item.time);
-              this.chartData1.yDataTotalElec.push(item.totalElec);
-              this.chartData1.yDataLoadElec.push(item.loadElec);
-              this.chartData1.yDataPvElec.push(item.pvElec);
-              this.chartData1.yDataFeedNetwork.push(item.feedNetwork);
-              this.chartData1.yDataBuyElec.push(item.buyElec);
-            });
+      qryDeviceElectricityData({
+        ...this.listQuery,
+        deviceId: this.deviceInfo.id,
+        startDate: startDate,
+        endDate: endDate,
+      }).then((res) => {
+        if (res) {
+          bugRecord({
+            deviceId: this.deviceInfo.id,
+            one: JSON.stringify({
+              description: "[用电信息] 接口传来原始数据",
+              rawData: res,
+            }),
+          });
 
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              one: JSON.stringify({
-                description: "[用电信息]绘制后数据",
-                finalChartData: this.chartData1,
-              }),
-            });
-          }
-        });
+          this.chartData1 = {
+            xData: res.map((item) => item.time),
+            yDataTotalElec: res.map((item) => item.totalElec),
+            yDataLoadElec: res.map((item) => item.loadElec),
+            yDataPvElec: res.map((item) => item.pvElec),
+            yDataFeedNetwork: res.map((item) => item.feedNetwork),
+            yDataBuyElec: res.map((item) => item.buyElec),
+          };
+
+          bugRecord({
+            deviceId: this.deviceInfo.id,
+            one: JSON.stringify({
+              description: "[用电信息]绘制后数据",
+              finalChartData: this.chartData1,
+            }),
+          });
+        }
+      });
     },
+
     getIncomeData() {
       let startDate, endDate;
 
@@ -1554,47 +1577,47 @@ export default {
         endDate = moment(this.timeList[1]).format("YYYY-MM-DD");
       }
 
-      (this.chartData2 = {
+      this.chartData2 = {
         xData: [],
         yDataSpontaneousIncome: [],
         yDataSellIncome: [],
         yDataAvgIncome: [],
-      }),
-        qryDeviceIncomeData({
-          ...this.listQuery,
-          deviceId: this.deviceInfo.id,
-          startDate: startDate,
-          endDate: endDate,
-        }).then((res) => {
-          if (res) {
-            this.money = res.totalIncome;
+      };
+      qryDeviceIncomeData({
+        ...this.listQuery,
+        deviceId: this.deviceInfo.id,
+        startDate: startDate,
+        endDate: endDate,
+      }).then((res) => {
+        if (res) {
+          this.money = res.totalIncome;
 
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              three: JSON.stringify({
-                description: "[用电收益] 原始数据来自接口",
-                rawData: res,
-              }),
-            });
+          bugRecord({
+            deviceId: this.deviceInfo.id,
+            two: JSON.stringify({
+              description: "[用电收益] 原始数据来自接口",
+              rawData: res,
+            }),
+          });
 
-            res.incomeDataList.forEach((item) => {
-              this.chartData2.xData.push(item.time);
-              this.chartData2.yDataSpontaneousIncome.push(
-                item.spontaneousIncome
-              );
-              this.chartData2.yDataSellIncome.push(item.sellIncome);
-              this.chartData2.yDataAvgIncome.push(item.avgIncome);
-            });
+          this.chartData2 = {
+            xData: res.incomeDataList.map((item) => item.time),
+            yDataSpontaneousIncome: res.incomeDataList.map(
+              (item) => item.spontaneousIncome
+            ),
+            yDataSellIncome: res.incomeDataList.map((item) => item.sellIncome),
+            yDataAvgIncome: res.incomeDataList.map((item) => item.avgIncome),
+          };
 
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              three: JSON.stringify({
-                description: "[用电收益] 最终绘制数据",
-                finalChartData: this.chartData2,
-              }),
-            });
-          }
-        });
+          bugRecord({
+            deviceId: this.deviceInfo.id,
+            two: JSON.stringify({
+              description: "[用电收益] 最终绘制数据",
+              finalChartData: this.chartData2,
+            }),
+          });
+        }
+      });
     },
 
     // 在getDevicePowerData方法中添加日志记录
@@ -1628,18 +1651,20 @@ export default {
               }),
             });
 
-            // Process and store the data for rendering (if data is available)
-            res.forEach((item) => {
-              this.chartData3.xData.push(item.time);
-              this.chartData3.yDataBattery.push(item.battery || 0);
-              this.chartData3.yDataPvElec.push(item.pvElec || 0);
-              this.chartData3.yDataLoadElec.push(item.loadElec || 0);
-              this.chartData3.yDataFeedNetwork.push(item.feedNetwork || 0);
-              this.chartData3.yDataBuyElec.push(item.buyElec || 0);
-              this.chartData3.yDataBatteryTotalSoc.push(
-                item.batteryTotalSoc || 0
-              );
-            });
+            // 使用map直接创建新数组
+            this.chartData3.xData = res.map((item) => item.time);
+            this.chartData3.yDataBattery = res.map((item) => item.battery || 0);
+            this.chartData3.yDataPvElec = res.map((item) => item.pvElec || 0);
+            this.chartData3.yDataLoadElec = res.map(
+              (item) => item.loadElec || 0
+            );
+            this.chartData3.yDataFeedNetwork = res.map(
+              (item) => item.feedNetwork || 0
+            );
+            this.chartData3.yDataBuyElec = res.map((item) => item.buyElec || 0);
+            this.chartData3.yDataBatteryTotalSoc = res.map(
+              (item) => item.batteryTotalSoc || 0
+            );
 
             // Record final processed data for rendering
             bugRecord({
@@ -1705,12 +1730,13 @@ export default {
       };
       this.paramsIndex = index || 0;
       this.recordData.forEach((item) => {
-        this.chartData4.xData.push(item.time);
+        this.chartData4.xData = this.recordData.map((item) => item.time);
         const { value } = this.paramsList[this.paramsIndex];
-        this.chartData4.yData.push(item[value]);
+        this.chartData4.yData = this.recordData.map((item) => item[value]);
       });
       this.chartData4.otherData = this.paramsList[this.paramsIndex];
     },
+
     goBack() {
       this.$emit("back");
     },
