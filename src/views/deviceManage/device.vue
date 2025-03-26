@@ -523,13 +523,13 @@
                   v-if="permissions.admin_lsydevice_del"
                   >{{ $t("common.delete") }}</el-button
                 >
-                <!-- <el-button
+                <el-button
                   type="text"
                   @click="openAddFrequency(scope.row)"
                   v-if="isAdmin"
                 >
                   {{ $t("common.increaseFrequency") }}
-                </el-button> -->
+                </el-button>
               </div>
             </template>
           </el-table-column>

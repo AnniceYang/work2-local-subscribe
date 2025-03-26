@@ -1108,34 +1108,42 @@ export default {
     },
 
     init(info) {
-      console.log("init", info);
+      console.log("init", info); //个人打印初始化信息，无用，方便我查看
 
-      // Clear previous data to ensure fresh initialization
+      // 清除之前的数据，确保每次初始化时数据是最新的
       this.clearCache();
 
+      //存储设备信息
       this.deviceInfo = { ...info };
       console.log("设备信息：", this.deviceInfo);
 
       this.handleMqttInit();
 
+      //记录当前时间（以毫秒为单位）
       this.time = this.time2 = moment().unix() * 1000;
+
+      //设置查询时间范围
       this.listQuery.endTime =
         moment(moment().format("YYYY-MM-DD") + " 23:59:59").unix() + 1;
       this.listQuery.startTime = moment(
         moment().subtract(6, "days").format("YYYY-MM-DD") + " 00:00:00"
       ).unix();
+
+      //计算时间范围
       this.timeList = [
         this.listQuery.startTime * 1000,
         this.listQuery.endTime * 1000 - 1000,
       ];
       this.deviceInfo = { ...info };
+
+      //获取数据
       this.getData();
       this.getDevicePowerData();
       this.getDeviceRecordData();
     },
 
     clearCache() {
-      // Reset all chart data before new data is processed
+      // 重置图表数据，防止历史数据干扰
       this.chartData1 = {
         xData: [],
         yDataTotalElec: [],
