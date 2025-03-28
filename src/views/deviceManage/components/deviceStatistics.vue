@@ -452,7 +452,7 @@
           style="margin-top: 20px"
         >
           <el-descriptions-item :label="$t('deviceManage.installerName')"
-            >{{ deviceInfo.installerName }}
+            >{{ deviceInfo.installUserName }}
             <span style="margin-left: 15px"></span>
             <el-button
               v-if="isAdmin"
@@ -1113,9 +1113,12 @@ export default {
       // 清除之前的数据，确保每次初始化时数据是最新的
       this.clearCache();
 
-      //存储设备信息
-      this.deviceInfo = { ...info };
+      // //存储设备信息
+      // this.deviceInfo = { ...info };
+      // 存储设备信息，确保 Vue 能监听到数据变化
+      this.deviceInfo = Object.assign({}, info);
       console.log("设备信息：", this.deviceInfo);
+      console.log("安装人员信息：", this.deviceInfo.installUserName);
 
       this.handleMqttInit();
 
@@ -1134,7 +1137,8 @@ export default {
         this.listQuery.startTime * 1000,
         this.listQuery.endTime * 1000 - 1000,
       ];
-      this.deviceInfo = { ...info };
+      // 手动触发 Vue 监听
+      this.$forceUpdate();
 
       //获取数据
       this.getData();

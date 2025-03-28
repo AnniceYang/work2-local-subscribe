@@ -367,7 +367,7 @@
           style="margin-top: 20px"
         >
           <el-descriptions-item :label="$t('deviceManage.installerName')"
-            >{{ deviceInfo.installerName }}
+            >{{ deviceInfo.installUserName }}
             <span style="margin-left: 15px"></span>
             <el-button
               v-if="isAdmin"
@@ -994,8 +994,11 @@ export default {
       // Clear previous data to ensure fresh initialization
       this.clearCache();
 
-      this.deviceInfo = { ...info };
+      // this.deviceInfo = { ...info };
+      this.deviceInfo = Object.assign({}, info);
       console.log("设备信息：", this.deviceInfo);
+      console.log("安装人员信息：", this.deviceInfo.installUserName);
+
       this.handleMqttInit();
       // if (this.deviceInfo.onlineStatus === 1) {
       //   this.handleMqttInit();
@@ -1014,7 +1017,10 @@ export default {
         this.listQuery.startTime * 1000,
         this.listQuery.endTime * 1000 - 1000,
       ];
-      this.deviceInfo = { ...info };
+
+      // 手动触发 Vue 监听
+      this.$forceUpdate();
+
       this.getData();
       this.getDevicePowerData();
       this.getDeviceRecordData();
