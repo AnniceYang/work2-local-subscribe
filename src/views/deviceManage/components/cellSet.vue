@@ -231,7 +231,7 @@
 </template>
 
 <script>
-import { qryCellInfo, addCellInfo, editCellInfo } from "@/api/device";
+import { qryCellInfo, addCellInfo } from "@/api/device";
 import { stat } from "fs";
 export default {
   data() {
@@ -289,19 +289,9 @@ export default {
   },
   methods: {
     init(info) {
-      this.dataForm = {
-        chargeCutOff: null,
-        dischargeCutOff: null,
-        releaseCutOff: null,
-        chargeTimeQuantum: [{ start: "00:00", end: "00:00", sort: 1 }],
-        dischargeTimeQuantum: [{ start: "00:00", end: "00:00", sort: 1 }],
-        releaseTimeQuantum: [{ start: "00:00", end: "00:00", sort: 1 }],
-        deviceId: info.id,
-        chargeSwitch: 0,
-        dischargeSwitch: 0,
-        releaseSwitch: 0,
-      };
       this.deviceId = info.id;
+      this.dataForm = this.getDefaultForm();
+
       this.getInfo();
 
       this.visible = true;
@@ -367,12 +357,39 @@ export default {
         }
       });
     },
-    // 恢复默认
+
+    getDefaultForm() {
+      return {
+        chargeCutOff: 0, // 默认值改为0
+        dischargeCutOff: 0,
+        releaseCutOff: 0,
+        chargeTimeQuantum: [{ start: null, end: null, sort: 1 }],
+        dischargeTimeQuantum: [{ start: null, end: null, sort: 1 }],
+        releaseTimeQuantum: [{ start: null, end: null, sort: 1 }],
+        deviceId: this.deviceId,
+        chargeSwitch: 0,
+        dischargeSwitch: 0,
+        releaseSwitch: 0,
+      };
+    },
+    // 恢复默认设置
     handleDefault() {
-      editCellInfo({ deviceId: this.deviceId }).then((res) => {
-        console.log(res);
+      // 创建新对象确保响应式更新
+      this.dataForm = Object.assign({}, this.getDefaultForm());
+
+      // 强制重新渲染表单
+      this.$nextTick(() => {
+        this.$refs.dataForm.clearValidate();
+        // 手动重置时间段数组结构
+        this.dataForm.chargeTimeQuantum = [{ start: null, end: null, sort: 1 }];
+        this.dataForm.dischargeTimeQuantum = [
+          { start: null, end: null, sort: 1 },
+        ];
+        this.dataForm.releaseTimeQuantum = [
+          { start: null, end: null, sort: 1 },
+        ];
+
         this.$message.success(this.$t("common.operationSuccessful"));
-        this.getInfo();
       });
     },
 
@@ -735,7 +752,12 @@ export default {
     },
     // 分钟转时间
     minToTime(min) {
-      return min ? Math.floor(min / 60) + ":" + (min % 60) : "00:00";
+      if (min === null || min === undefined) return null;
+      const hours = Math.floor(min / 60)
+        .toString()
+        .padStart(2, "0");
+      const minutes = (min % 60).toString().padStart(2, "0");
+      return `${hours}:${minutes}`;
     },
   },
 };

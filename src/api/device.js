@@ -222,14 +222,14 @@ export function addCellInfo(data) {
   });
 }
 
-// 恢复默认电池充放电设置
-export function editCellInfo(data) {
-  return request({
-    url: "/admin/lsydevicechargedischarge/edit",
-    method: "post",
-    data,
-  });
-}
+// // 恢复默认电池充放电设置
+// export function editCellInfo(data) {
+//   return request({
+//     url: "/admin/lsydevicechargedischarge/edit",
+//     method: "post",
+//     data,
+//   });
+// }
 
 // 用电信息
 export function qryDeviceElectricityData(query) {
