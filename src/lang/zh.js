@@ -6,6 +6,11 @@ export default {
     electricityUsage: "用电信息柱状图",
     patternModify: "模式切换记录",
 
+    page8SettingRecord: "Page8设置记录",
+    page47SettingRecord: "Page47设置记录",
+    page48SettingRecord: "Page48设置记录",
+    page49SettingRecord: "Page49设置记录",
+
     powerPrice: "电价",
     timeCannotBeEmpty: "时间不能为空",
     endTimeError: "结束时间需大于起始时间",
@@ -451,7 +456,7 @@ export default {
   threePhase: {
     //Page41 监控数据
     TP_0X04_0: "外观版本",
-    EAST: "LED-EAST",
+    EAST: "LED-ESY",
     LESY: "LED-LESY",
     TP_0X04_1: "MCU软件版本",
     TP_0X04_2: "MCU硬件版本",
@@ -877,12 +882,12 @@ export default {
     TP_0X04_2200_2201: "4路B相无功总功率",
     TP_0X04_2202_2203: "4路C相无功总功率",
 
-    //page44 EAST-BCU数据
-    TP_0X04_4096: "EAST-BCU 显示数据ID",
-    TP_0X04_4097: "EAST-BCU 显示数据模式",
+    //page44 ESY-BCU数据
+    TP_0X04_4096: "ESY-BCU 显示数据ID",
+    TP_0X04_4097: "ESY-BCU 显示数据模式",
     BCUdisplay1: "轮询显示",
     BCUdisplay2: "手动切换",
-    TP_0X04_4098: "EAST-BCU在线数量",
+    TP_0X04_4098: "ESY-BCU在线数量",
 
     TP_0X04_4101: "BCU告警字1",
     TP_0X04_4102: "BCU告警字2",
@@ -948,11 +953,11 @@ export default {
 
     TP_0X03_4176_4184: "BCU_序列号",
 
-    TP_0X04_4099: "EAST-BCU 最大数量",
+    TP_0X04_4099: "ESY-BCU 最大数量",
 
-    //page45 EAST-BMS数据
-    TP_0X04_4608: "EAST-BMS 显示数据ID",
-    TP_0X04_4609: "EAST-BMS 显示数据模式",
+    //page45 ESY-BMS数据
+    TP_0X04_4608: "ESY-BMS 显示数据ID",
+    TP_0X04_4609: "ESY-BMS 显示数据模式",
     BMSdisplay1: "轮询显示",
     BMSdisplay2: "手动切换",
     TP_0X04_4618: "电池总电压",
@@ -1117,8 +1122,8 @@ export default {
     TP_0X04_5722: "最大充电功率",
 
     //page45 v1.6新增
-    TP_0X04_4610: "EAST-BMS在线数量",
-    TP_0X04_4611: "EAST-BMS最大数量",
+    TP_0X04_4610: "ESY-BMS在线数量",
+    TP_0X04_4611: "ESY-BMS最大数量",
 
     //page46 设备信息
     TP_0X04_32768: "ModbusDecode Ver.",
@@ -1163,10 +1168,10 @@ export default {
     TP_0X03_33: "485-2通讯波特率",
 
     TP_0X03_41: "BMS型号",
-    TP_0X03_44: "EAST-BCU 显示数据ID设置",
-    TP_0X03_45: "EAST-BCU 显示数据模式设置",
-    TP_0X03_46: "EAST-BMS 显示数据ID设置",
-    TP_0X03_47: "EAST-BMS 显示数据模式设置",
+    TP_0X03_44: "ESY-BCU 显示数据ID设置",
+    TP_0X03_45: "ESY-BCU 显示数据模式设置",
+    TP_0X03_46: "ESY-BMS 显示数据ID设置",
+    TP_0X03_47: "ESY-BMS 显示数据模式设置",
 
     TP_0X03_53: "蓝牙连接标志",
     TP_0X03_54: "APP启动标志",
@@ -1747,6 +1752,10 @@ export default {
     powerGrid: "电网公司",
     nmi: "NMI 号码",
 
+    clearProfits: "收益清零",
+    clearProfitConfirmation:
+      "此操作会将日收益，月收益，年收益及总收益都清零，请自行知晓确认操作!",
+
     priceSettings: "电价设置",
     missingUserBinding: "没有用户ID绑定，无法设置电价",
 
@@ -1761,8 +1770,8 @@ export default {
     primaryControlData: "主控数据",
 
     meterData: "电表数据",
-    eastBCUData: "EAST-BCU数据",
-    eastBMSData: "EAST-BMS数据",
+    eastBCUData: "ESY-BCU数据",
+    eastBMSData: "ESY-BMS数据",
     deviceInformation: "设备信息",
     monitorSettings: "监控设置",
     masterUser: "主控用户",
@@ -1807,8 +1816,8 @@ export default {
     HighVoltageBatteryBMSModule: "高压电池BMS模块 （固件类型5）",
     Dsp2: "DSP2",
 
-    bcuId: "EAST-BCU ID",
-    bmsId: "EAST-BMS ID",
+    bcuId: "ESY-BCU ID",
+    bmsId: "ESY-BMS ID",
 
     IIcb: "二期通讯板",
     IIdb: "二期驱动板",
@@ -2312,8 +2321,8 @@ export default {
     HM_0X03_671: "Volt-Watt曲线欠压恢复点",
     HM_0X03_672: "Volt-Watt曲线功率变化速率",
 
-    HM_0X03_443: "EAST BMS 显示数据 ID",
-    HM_0X03_444: "EAST BMS 显示数据模式",
+    HM_0X03_443: "ESY BMS 显示数据 ID",
+    HM_0X03_444: "ESY BMS 显示数据模式",
     HM_0X03_445: "历史记录语言类型",
     chinese: "中文",
     english: "英文",
@@ -3553,10 +3562,10 @@ export default {
     TP_0X04_2200_2201: "4路B相无功总功率",
     TP_0X04_2202_2203: "4路C相无功总功率",
 
-    //page44 EAST-BCU数据
-    TP_0X04_4096: "EAST-BCU 显示数据ID",
-    TP_0X04_4097: "EAST-BCU EAST-BCU 显示数据模式",
-    TP_0X04_4098: "EAST-BCU在线数量",
+    //page44 ESY-BCU数据
+    TP_0X04_4096: "ESY-BCU 显示数据ID",
+    TP_0X04_4097: "ESY-BCU ESY-BCU 显示数据模式",
+    TP_0X04_4098: "ESY-BCU在线数量",
 
     TP_0X04_4101: "BCU告警字1",
     TP_0X04_4102: "BCU告警字2",
@@ -3605,11 +3614,11 @@ export default {
 
     TP_0X03_4176_4184: "BCU_序列号",
 
-    TP_0X04_4099: "EAST-BCU 最大数量",
+    TP_0X04_4099: "ESY-BCU 最大数量",
 
-    //page45 EAST-BMS数据
-    TP_0X04_4608: "EAST-BMS 显示数据ID",
-    TP_0X04_4609: "EAST-BMS 显示数据模式",
+    //page45 ESY-BMS数据
+    TP_0X04_4608: "ESY-BMS 显示数据ID",
+    TP_0X04_4609: "ESY-BMS 显示数据模式",
     TP_0X04_4618: "电池总电压",
     TP_0X04_4619: "充放电状态",
 
@@ -3761,8 +3770,8 @@ export default {
     TP_0X04_5722: "最大充电功率",
 
     //page45 v1.6新增
-    TP_0X04_4610: "EAST-BMS在线数量",
-    TP_0X04_4611: "EAST-BMS最大数量",
+    TP_0X04_4610: "ESY-BMS在线数量",
+    TP_0X04_4611: "ESY-BMS最大数量",
 
     //page46 设备信息
     TP_0X04_32768: "ModbusDecode Ver.",
@@ -3807,11 +3816,11 @@ export default {
     TP_0X03_33: "485-2通讯波特率",
 
     TP_0X03_41: "BMS型号",
-    TP_0X03_44: "EAST-BCU 显示数据ID设置",
-    TP_0X03_45: "EAST-BCU 显示数据模式设置",
+    TP_0X03_44: "ESY-BCU 显示数据ID设置",
+    TP_0X03_45: "ESY-BCU 显示数据模式设置",
     auto: "轮询",
-    TP_0X03_46: "EAST-BMS 显示数据ID设置",
-    TP_0X03_47: "EAST-BMS 显示数据模式设置",
+    TP_0X03_46: "ESY-BMS 显示数据ID设置",
+    TP_0X03_47: "ESY-BMS 显示数据模式设置",
 
     TP_0X03_53: "蓝牙连接标志",
     TP_0X03_54: "APP启动标志",
@@ -4343,8 +4352,8 @@ export default {
     HM_0X03_671: "Volt-Watt曲线欠压恢复点",
     HM_0X03_672: "Volt-Watt曲线功率变化速率",
 
-    HM_0X03_443: "EAST BMS 显示数据 ID",
-    HM_0X03_444: "EAST BMS 显示数据模式",
+    HM_0X03_443: "ESY BMS 显示数据 ID",
+    HM_0X03_444: "ESY BMS 显示数据模式",
     HM_0X03_445: "历史记录语言类型",
     HM_0X03_446: " 电池温补系数（预留）",
     HM_0X03_447: "电池组数",

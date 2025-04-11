@@ -12220,7 +12220,11 @@ export default {
       const valArray = val
         .replace(/[\[\]\s]/g, "")
         .split(",")
-        .map(Number);
+        .map(Number)
+        .reverse(); //关键:bit0 在最右边，所以需要反转
+
+      console.log("原始字符串：", val);
+      console.log("转换后 valArray（反转后）:", valArray);
 
       // 检查是否所有位都是0
       if (valArray.every((bit) => bit === 0)) {
@@ -12230,7 +12234,11 @@ export default {
       // 返回有效的名称列表
       const activeItems = valArray
         .map((bit, index) =>
-          bit === 1 && descriptions[index] !== "预留" ? descriptions[index] : ""
+          bit === 1 &&
+          descriptions[index] !== "预留" &&
+          descriptions[index] !== "RFU"
+            ? descriptions[index]
+            : ""
         )
         .filter((item) => item !== "");
 
@@ -12246,7 +12254,8 @@ export default {
       const valArray = val
         .replace(/[\[\]\s]/g, "")
         .split(",")
-        .map(Number);
+        .map(Number)
+        .reverse();
 
       // 检查 bit0 的值并返回相应的描述
       let result = valArray[0] === 1 ? "强制充电" : "不强制充电";

@@ -571,6 +571,18 @@
               >{{ $t("deviceManage.priceSettings") }}</el-button
             >
           </el-col>
+
+          <el-col :span="24">
+            <el-button
+              v-if="isAdmin"
+              class="dialog-button"
+              type="primary"
+              block
+              @click="openClearProfitDialog"
+              >{{ $t("deviceManage.clearProfits") }}</el-button
+            >
+          </el-col>
+
           <el-col :span="24">
             <el-button
               v-if="selectedRow.countryCode === '3'"
@@ -582,6 +594,25 @@
             >
           </el-col>
         </el-row>
+      </el-dialog>
+
+      <!-- Clear Profit Confirmation Dialog -->
+      <el-dialog
+        :visible.sync="isClearProfitDialogVisible"
+        :title="$t('deviceManage.clearProfits')"
+        width="400px"
+      >
+        <p style="color: red; font-weight: bold">
+          {{ $t("deviceManage.clearProfitConfirmation") }}
+        </p>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="cancelClearProfitDialog">{{
+            $t("common.cancel")
+          }}</el-button>
+          <el-button type="danger" @click="clearProfit">{{
+            $t("common.confirm")
+          }}</el-button>
+        </span>
       </el-dialog>
 
       <div class="table-pagination">
@@ -665,7 +696,13 @@
 </template>
 <script>
 import { qryAppUser, qryinstallUser } from "@/api/appUser";
-import { qryDevice, delDevice, checkDevice, qryDeviceBind } from "@/api/device";
+import {
+  qryDevice,
+  delDevice,
+  checkDevice,
+  qryDeviceBind,
+  clearProfits,
+} from "@/api/device";
 import QrCode from "@/components/QrCode/index.vue";
 import DeviceForm from "./components/deviceForm.vue";
 import CellSet from "./components/cellSet.vue";
@@ -706,6 +743,7 @@ export default {
   data() {
     return {
       isDialogVisible: false,
+      isClearProfitDialogVisible: false,
 
       selectedRow: {
         type: Object,
@@ -895,6 +933,28 @@ export default {
     openUserSettingDialog(scopeRow) {
       this.selectedRow = scopeRow;
       this.isDialogVisible = true;
+    },
+
+    //清空收益
+    openClearProfitDialog() {
+      this.isClearProfitDialogVisible = true;
+    },
+
+    cancelClearProfitDialog() {
+      this.isClearProfitDialogVisible = false;
+    },
+    clearProfit() {
+      const deviceId = this.selectedRow.id;
+
+      clearProfits({ deviceId })
+        .then(() => {
+          this.$message.success(this.$t("common.operationSuccessful"));
+          this.isClearProfitDialogVisible = false;
+          this.isDialogVisible = false; // 取消后也关闭用户设置弹窗
+        })
+        .catch((error) => {
+          this.$message.error(this.$t("common.savefailed"));
+        });
     },
 
     // 电池设置

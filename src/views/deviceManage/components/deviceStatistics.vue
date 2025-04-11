@@ -115,6 +115,10 @@
                   :label="$t('common.patternModify')"
                   value="patternModify"
                 ></el-option>
+                <el-option
+                  :label="$t('common.page8SettingRecord')"
+                  value="page8Set"
+                ></el-option>
 
                 <!-- <el-option
                   :label="$t('common.userLoginLogs')"
@@ -1075,7 +1079,11 @@ export default {
           }
         })
         .catch((error) => {
-          this.$message.error("An error occurred.");
+          if (error === "cancel" || error === "close") {
+            return;
+          }
+
+          console.error(error); // 可选，便于调试
         });
     },
 
@@ -1090,7 +1098,14 @@ export default {
       const page = this.exportOptions.selectedPage;
       const deviceId = this.deviceInfo.sn;
 
-      let exportUrl = `${baseUrl}/excel/${page}/${deviceId}`;
+      let exportUrl = "";
+      // 特殊处理 page8 设置记录导出
+      if (page === "page8Set") {
+        exportUrl = `${baseUrl}/excel/page8/set/${deviceId}`;
+      } else {
+        exportUrl = `${baseUrl}/excel/${page}/${deviceId}`;
+      }
+
       if (
         this.requireDateSelection &&
         this.exportDate &&
@@ -1549,13 +1564,13 @@ export default {
         endDate: endDate,
       }).then((res) => {
         if (res) {
-          bugRecord({
-            deviceId: this.deviceInfo.id,
-            one: JSON.stringify({
-              description: "[用电信息] 接口传来原始数据",
-              rawData: res,
-            }),
-          });
+          // bugRecord({
+          //   deviceId: this.deviceInfo.id,
+          //   one: JSON.stringify({
+          //     description: "[用电信息] 接口传来原始数据",
+          //     rawData: res,
+          //   }),
+          // });
 
           this.chartData1 = {
             xData: res.map((item) => item.time),
@@ -1566,13 +1581,13 @@ export default {
             yDataBuyElec: res.map((item) => item.buyElec),
           };
 
-          bugRecord({
-            deviceId: this.deviceInfo.id,
-            one: JSON.stringify({
-              description: "[用电信息]绘制后数据",
-              finalChartData: this.chartData1,
-            }),
-          });
+          // bugRecord({
+          //   deviceId: this.deviceInfo.id,
+          //   one: JSON.stringify({
+          //     description: "[用电信息]绘制后数据",
+          //     finalChartData: this.chartData1,
+          //   }),
+          // });
         }
       });
     },
@@ -1604,13 +1619,13 @@ export default {
         if (res) {
           this.money = res.totalIncome;
 
-          bugRecord({
-            deviceId: this.deviceInfo.id,
-            two: JSON.stringify({
-              description: "[用电收益] 原始数据来自接口",
-              rawData: res,
-            }),
-          });
+          // bugRecord({
+          //   deviceId: this.deviceInfo.id,
+          //   two: JSON.stringify({
+          //     description: "[用电收益] 原始数据来自接口",
+          //     rawData: res,
+          //   }),
+          // });
 
           this.chartData2 = {
             xData: res.incomeDataList.map((item) => item.time),
@@ -1621,13 +1636,13 @@ export default {
             yDataAvgIncome: res.incomeDataList.map((item) => item.avgIncome),
           };
 
-          bugRecord({
-            deviceId: this.deviceInfo.id,
-            two: JSON.stringify({
-              description: "[用电收益] 最终绘制数据",
-              finalChartData: this.chartData2,
-            }),
-          });
+          // bugRecord({
+          //   deviceId: this.deviceInfo.id,
+          //   two: JSON.stringify({
+          //     description: "[用电收益] 最终绘制数据",
+          //     finalChartData: this.chartData2,
+          //   }),
+          // });
         }
       });
     },
@@ -1655,13 +1670,13 @@ export default {
         .then((res) => {
           if (res && res.length > 0) {
             // Record raw data before processing
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              three: JSON.stringify({
-                description: "[实时功率] 原始数据来自接口",
-                rawData: res,
-              }),
-            });
+            // bugRecord({
+            //   deviceId: this.deviceInfo.id,
+            //   three: JSON.stringify({
+            //     description: "[实时功率] 原始数据来自接口",
+            //     rawData: res,
+            //   }),
+            // });
 
             // 使用map直接创建新数组
             this.chartData3.xData = res.map((item) => item.time);
@@ -1679,13 +1694,13 @@ export default {
             );
 
             // Record final processed data for rendering
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              three: JSON.stringify({
-                description: "[实时功率] 最终绘制数据",
-                finalChartData: this.chartData3,
-              }),
-            });
+            // bugRecord({
+            //   deviceId: this.deviceInfo.id,
+            //   three: JSON.stringify({
+            //     description: "[实时功率] 最终绘制数据",
+            //     finalChartData: this.chartData3,
+            //   }),
+            // });
           } else {
             // If no data returned, set default 0 values
             this.chartData3 = {
@@ -1699,25 +1714,25 @@ export default {
             };
 
             // Record the empty data scenario
-            bugRecord({
-              deviceId: this.deviceInfo.id,
-              three: JSON.stringify({
-                description: "[实时功率] 无数据返回, 使用默认值",
-                rawData: [],
-              }),
-            });
+            // bugRecord({
+            //   deviceId: this.deviceInfo.id,
+            //   three: JSON.stringify({
+            //     description: "[实时功率] 无数据返回, 使用默认值",
+            //     rawData: [],
+            //   }),
+            // });
           }
         })
         .catch((error) => {
           console.error("Error fetching power data:", error);
           // Handle any errors gracefully
-          bugRecord({
-            deviceId: this.deviceInfo.id,
-            three: JSON.stringify({
-              description: "[实时功率] 数据请求错误",
-              error: error.message,
-            }),
-          });
+          // bugRecord({
+          //   deviceId: this.deviceInfo.id,
+          //   three: JSON.stringify({
+          //     description: "[实时功率] 数据请求错误",
+          //     error: error.message,
+          //   }),
+          // });
         });
     },
 

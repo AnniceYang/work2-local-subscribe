@@ -1,6 +1,15 @@
 import request from "@/router/axios";
 import axios from "axios";
 
+// 清空收益数据
+export function clearProfits(data) {
+  return request({
+    url: "/admin/lsydeviceincomedata/clearProfits",
+    method: "post",
+    data,
+  });
+}
+
 //获取调用频率
 export function getFrequency(data) {
   return request({
