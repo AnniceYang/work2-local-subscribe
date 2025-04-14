@@ -8904,23 +8904,21 @@
             <el-descriptions-item
               :label="$t('deviceManage.overvoltageHysteresisVoltage')"
               v-if="batteryParameterIsDisplay('overvoltageHysteresisVoltage')"
-              >{{
-                batteryParameter.batterySetObj.overvoltageHysteresisVoltageVal
-              }}V
-              <!-- <div class="input-container">
-                  <el-input
-                    type="number"
-                    id="overvoltageHysteresisVoltage"
-                    v-model="formData.overvoltageHysteresisVoltage"
-                    class="custom-input"
-                  ></el-input>
-                  <span>V</span>
-                  <el-button
-                    @click="saveovervoltageHysteresisVoltage"
-                    class="save-button"
-                    >{{ $t("common.save") }}</el-button
-                  >
-                </div> -->
+            >
+              <div class="input-container">
+                <el-input
+                  type="number"
+                  id="overvoltageHysteresisVoltage"
+                  v-model="formData.overvoltageHysteresisVoltage"
+                  class="custom-input"
+                ></el-input>
+                <span>V</span>
+                <el-button
+                  @click="saveVoltageHysteresisSettings"
+                  class="save-button"
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
             </el-descriptions-item>
             <el-descriptions-item
               :label="$t('deviceManage.overdischargeHysteresisVoltage')"
@@ -8935,9 +8933,7 @@
                 ></el-input>
                 <span>V</span>
                 <el-button
-                  @click="
-                    saveBatteryParameter('overdischargeHysteresisVoltage')
-                  "
+                  @click="saveVoltageHysteresisSettings"
                   class="save-button"
                   >{{ $t("common.save") }}</el-button
                 >
@@ -17728,15 +17724,40 @@ export default {
       this.batteryUpgrade(sendData, key);
     },
 
+    saveVoltageHysteresisSettings() {
+      const sendData = {
+        deviceId: this.deviceInfo.id,
+        overvoltageHysteresisVoltage:
+          this.formData.overvoltageHysteresisVoltage,
+        overdischargeHysteresisVoltage:
+          this.formData.overdischargeHysteresisVoltage,
+      };
+      this.batteryUpgrade(sendData, "voltageHysteresis");
+    },
+
     batteryUpgrade(data, key) {
-      const { deviceId, lowTemperature, heatingFan, discharge } = data;
+      const {
+        deviceId,
+        lowTemperature,
+        heatingFan,
+        discharge,
+        overvoltageHysteresisVoltage,
+        overdischargeHysteresisVoltage,
+      } = data;
 
       const requestData = {
         deviceId,
         ...(key.includes("lowTemperature") ? lowTemperature : {}),
         ...(key.includes("heatingFan") ? heatingFan : {}),
         ...(key.includes("discharge") ? discharge : {}),
-        [key]: data[key],
+        ...(key === "voltageHysteresis"
+          ? {
+              overvoltageHysteresisVoltage,
+              overdischargeHysteresisVoltage,
+            }
+          : {
+              [key]: data[key],
+            }),
       };
 
       batteryUpgrade(requestData)
@@ -17758,6 +17779,11 @@ export default {
               this.formData.heatingFanOnTemperature = response[key];
 
               this.formData.heatingFanRecoveryTemperature = response[key];
+            } else if (key === "voltageHysteresis") {
+              this.formData.overvoltageHysteresisVoltage =
+                response.overvoltageHysteresisVoltage;
+              this.formData.overdischargeHysteresisVoltage =
+                response.overdischargeHysteresisVoltage;
             }
 
             this.$message.success(this.$t("common.savesuccessfully"));
