@@ -5,16 +5,52 @@
         <h2>{{ $t("ieee.ieeeTitle") }}</h2>
       </div>
 
-      <div class="search-bar">
-        <el-input
-          v-model="sn"
-          :placeholder="$t('ieee.deviceSn')"
-          style="width: 200px; margin-right: 10px"
-          clearable
-        />
-        <el-button type="primary" @click="searchDeviceList">{{
-          $t("common.search")
-        }}</el-button>
+      <div class="search-form">
+        <el-form :inline="true" :model="searchForm" label-width="80px">
+          <el-form-item :label="$t('ieee.deviceSn')">
+            <el-input
+              v-model="searchForm.sn"
+              :placeholder="$t('ieee.deviceSn')"
+              clearable
+              style="width: 200px"
+            />
+          </el-form-item>
+
+          <el-form-item :label="$t('ieee.gridCompany')">
+            <el-select
+              v-model="searchForm.powerGrid"
+              :placeholder="$t('ieee.gridCompany')"
+              clearable
+              style="width: 200px"
+            >
+              <el-option
+                v-for="item in powerGridList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item :label="$t('ieee.registerState')">
+            <el-select
+              v-model="searchForm.registered"
+              :placeholder="$t('ieee.registerState')"
+              clearable
+              style="width: 200px"
+            >
+              <el-option :label="$t('ieee.registered')" :value="1" />
+              <el-option :label="$t('ieee.notRegistered')" :value="0" />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item>
+            <el-button type="primary" @click="searchDeviceList">{{
+              $t("common.search")
+            }}</el-button>
+            <el-button @click="resetSearch">{{ $t("common.reset") }}</el-button>
+          </el-form-item>
+        </el-form>
       </div>
 
       <div class="avue-crud">
@@ -140,7 +176,7 @@
 </template>
 
 <script>
-import { qryIeeeDeviceList } from "@/api/device";
+import { qryIeeeDeviceList, listPowerGrid } from "@/api/device";
 import moment from "moment";
 import { baseUrl } from "@/config/env";
 
@@ -149,7 +185,12 @@ export default {
     return {
       loading: false,
       deviceList: [],
-      sn: "",
+      powerGridList: [],
+      searchForm: {
+        sn: "",
+        powerGrid: "",
+        registered: "",
+      },
       pagination: {
         currentPage: 1,
         pageSize: 10,
@@ -165,16 +206,36 @@ export default {
 
   created() {
     this.fetchDeviceList();
+    this.getPowerGridList();
   },
 
   methods: {
+    getPowerGridList() {
+      listPowerGrid()
+        .then((response) => {
+          if (response) {
+            // 将字符串数组转为对象数组
+            this.powerGridList = response.map((grid) => ({
+              id: grid,
+              name: grid,
+            }));
+          } else {
+            console.error("电网公司数据加载失败:", response.msg);
+          }
+        })
+        .catch((error) => {
+          console.error("获取电网公司列表失败:", error);
+        });
+    },
+
     fetchDeviceList() {
       this.loading = true;
 
       const params = {
-        sn: this.sn || null,
-        current: this.pagination.currentPage, // 发送当前页码
-        size: this.pagination.pageSize, // 发送每页数量
+        sn: this.searchForm.sn || null,
+        powerGrid: this.searchForm.powerGrid || null,
+        registered:
+          this.searchForm.registered !== "" ? this.searchForm.registered : null,
       };
       qryIeeeDeviceList(params)
         .then((res) => {
@@ -186,6 +247,15 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    resetSearch() {
+      this.searchForm = {
+        sn: "",
+        powerGrid: "",
+        registered: "",
+      };
+      this.pagination.currentPage = 1;
+      this.fetchDeviceList();
     },
 
     searchDeviceList() {
@@ -237,6 +307,18 @@ export default {
 .app-container {
   display: flex;
   justify-content: center;
+}
+.search-form {
+  margin-bottom: 20px;
+
+  .el-form-item {
+    margin-right: 20px;
+  }
+
+  .el-input,
+  .el-select {
+    width: 200px;
+  }
 }
 
 .basic-container {
