@@ -34,7 +34,7 @@
 
           <el-form-item :label="$t('ieee.registerState')">
             <el-select
-              v-model="searchForm.registered"
+              v-model="searchForm.created"
               :placeholder="$t('ieee.registerState')"
               clearable
               style="width: 200px"
@@ -90,10 +90,10 @@
 
           <el-table-column
             align="center"
-            prop="registered"
+            prop="created"
             :label="$t('ieee.registerState')"
             ><template slot-scope="scope">{{
-              scope.row.registered === 1
+              scope.row.created === 1
                 ? $t("ieee.registered")
                 : $t("ieee.notRegistered")
             }}</template>
@@ -189,7 +189,7 @@ export default {
       searchForm: {
         sn: "",
         powerGrid: "",
-        registered: "",
+        created: "",
       },
       pagination: {
         currentPage: 1,
@@ -234,8 +234,8 @@ export default {
       const params = {
         sn: this.searchForm.sn || null,
         powerGrid: this.searchForm.powerGrid || null,
-        registered:
-          this.searchForm.registered !== "" ? this.searchForm.registered : null,
+        created:
+          this.searchForm.created !== "" ? this.searchForm.created : null,
       };
       qryIeeeDeviceList(params)
         .then((res) => {
@@ -252,7 +252,7 @@ export default {
       this.searchForm = {
         sn: "",
         powerGrid: "",
-        registered: "",
+        created: "",
       };
       this.pagination.currentPage = 1;
       this.fetchDeviceList();
