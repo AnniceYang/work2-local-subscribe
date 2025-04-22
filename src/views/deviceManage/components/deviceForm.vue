@@ -12,12 +12,12 @@
       ref="dataForm"
       label-width="180px"
     >
-      <el-form-item :label="$t('deviceManage.deviceName')" prop="name">
+      <!-- <el-form-item :label="$t('deviceManage.deviceName')" prop="name">
         <el-input
           v-model="dataForm.name"
           :placeholder="$t('common.inputPrompt')"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item :label="$t('deviceManage.snCode')" prop="sn">
         <el-input
           v-model="dataForm.sn"

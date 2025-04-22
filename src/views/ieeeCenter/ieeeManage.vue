@@ -234,6 +234,8 @@ export default {
       const params = {
         sn: this.searchForm.sn || null,
         powerGrid: this.searchForm.powerGrid || null,
+        current: this.pagination.currentPage, // 添加当前页
+        size: this.pagination.pageSize, // 添加每页大小
         created:
           this.searchForm.created !== "" ? this.searchForm.created : null,
       };
