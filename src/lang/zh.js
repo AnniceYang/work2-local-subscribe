@@ -155,6 +155,13 @@ export default {
   },
   ieee: {
     index: "序号",
+    remoteManageCenter: "远程管理控制中心",
+    ieee: "IEEE2030.5",
+    vpp: "VPP",
+    onoffLine: "上下线状态",
+    online: "在线",
+    offline: "离线",
+    lastorderTime: "接收最后一条指令时间",
     ieeeTitle: "IEEE 设备管理中心",
     deviceSn: "SN码",
     deviceNmi: "NMI码",
