@@ -75,11 +75,15 @@
           </el-table-column>
           <el-table-column
             align="center"
-            prop="remarks"
             :label="$t('cancelRecord.reason')"
             show-overflow-tooltip
             min-width="150"
-          />
+          >
+            <template slot-scope="scope">
+              {{ scope.row.remarks ? scope.row.remarks : "无" }}
+            </template>
+          </el-table-column>
+
           <el-table-column
             align="center"
             prop="ipAddr"

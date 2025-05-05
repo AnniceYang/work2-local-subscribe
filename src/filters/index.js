@@ -251,10 +251,11 @@ export function logoutTypeFilter(val) {
     case 1:
       str = "不想使用了";
       break;
-    case 2:
+    case 3:
       str = "其它";
       break;
     default:
+      str = "未知";
       break;
   }
   return str;
