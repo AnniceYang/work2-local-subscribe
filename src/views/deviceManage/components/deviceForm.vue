@@ -268,13 +268,13 @@ export default {
             trigger: "blur",
           },
         ],
-        name: [
-          {
-            required: true,
-            message: this.$t("deviceManage.validateD"),
-            trigger: "blur",
-          },
-        ],
+        // name: [
+        //   {
+        //     required: true,
+        //     message: this.$t("deviceManage.validateD"),
+        //     trigger: "blur",
+        //   },
+        // ],
 
         wifiFourRod: [{ required: true, message: "", trigger: "blur" }],
 
