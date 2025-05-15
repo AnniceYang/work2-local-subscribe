@@ -2277,7 +2277,7 @@ export default {
     PROTOCOL_ADDR_414: "Tempo Min. Funz. Gen.",
     PROTOCOL_ADDR_415: "Potenza Nom. Gen.",
     PROTOCOL_ADDR_416: "Carica BATT Gen.",
-    PROTOCOL_ADDR_417: "Alim. Carico Gen.",
+    PROTOCOL_ADDR_417: "Carico inverter abilitato",
     PROTOCOL_ADDR_418: "Feed Forward Gen.",
 
     feedForward0: "Filtro 1° Ordine",
@@ -3445,7 +3445,7 @@ export default {
     PROTOCOL_ADDR_414: "Tempo Min. Funz. Gen.",
     PROTOCOL_ADDR_415: "Potenza Nom. Gen.",
     PROTOCOL_ADDR_416: "Carica BATT Gen.",
-    PROTOCOL_ADDR_417: "Alim. Carico Gen.",
+    PROTOCOL_ADDR_417: "Carico inverter abilitato",
     PROTOCOL_ADDR_418: "Feed Forward Gen.",
 
     feedForward0: "Filtro 1° Ordine",
