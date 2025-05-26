@@ -473,63 +473,76 @@
             fixed="right"
           >
             <template slot-scope="scope">
-              <div class="operate-buttons">
-                <el-button type="text" @click="handleStatistics(scope.row)">{{
-                  $t("deviceManage.details")
-                }}</el-button>
-                <el-button
-                  type="text"
-                  @click="openUserSettingDialog(scope.row)"
-                  v-if="permissions.userSettings"
-                  >{{ $t("deviceManage.userSettings") }}</el-button
-                >
-                <el-button
-                  type="text"
-                  @click="handleUpgrade(scope.row)"
-                  v-if="permissions.admin_dogappversioninfo_ota"
-                  >{{ $t("deviceManage.OTAupgrade") }}</el-button
-                >
+              <!-- 如果是角色3的用户，只显示“详情”和“运行参数” -->
+              <div v-if="isUser" class="operate-buttons">
+                <el-button type="text" @click="handleStatistics(scope.row)">
+                  {{ $t("deviceManage.details") }}
+                </el-button>
+                <el-button type="text" @click="handleRealTime(scope.row)">
+                  {{ $t("deviceManage.operationParameters") }}
+                </el-button>
               </div>
 
-              <!-- <el-button
-                type="text"
-                @click="handleRecord(scope.row)"
-                v-if="permissions.admin_lsydeviceupgrade_view"
-                >{{ $t("deviceManage.upgradeRecord") }}</el-button
-              > -->
-              <div class="operate-buttons">
-                <el-button
-                  type="text"
-                  @click="handleRealTime(scope.row)"
-                  v-if="permissions.operation_info"
-                  >{{ $t("deviceManage.operationParameters") }}</el-button
-                >
-                <el-button
-                  type="text"
-                  @click="handleSelfCheck(scope.row.id, scope.row.sn)"
-                  v-if="permissions.deviceSelfcheck"
-                  >{{ $t("common.deviceSelfcheck") }}</el-button
-                >
-                <el-button
-                  type="text"
-                  @click="handleForm1(scope.row)"
-                  v-if="permissions.admin_lsydevice_edit"
-                  >{{ $t("common.edit") }}</el-button
-                >
-                <el-button
-                  type="text"
-                  style="color: red"
-                  @click="handleDel(scope.row.id)"
-                  v-if="permissions.admin_lsydevice_del"
-                  >{{ $t("common.delete") }}</el-button
-                >
-                <el-button
-                  type="text"
-                  @click="openAddFrequency(scope.row)"
-                  v-if="isAdmin"
-                >
-                  {{ $t("common.increaseFrequency") }}
-                </el-button>
+              <!-- 其他用户，按权限显示所有按钮 -->
+              <div v-else>
+                <div class="operate-buttons">
+                  <el-button type="text" @click="handleStatistics(scope.row)">
+                    {{ $t("deviceManage.details") }}
+                  </el-button>
+                  <el-button
+                    type="text"
+                    @click="openUserSettingDialog(scope.row)"
+                    v-if="permissions.userSettings"
+                  >
+                    {{ $t("deviceManage.userSettings") }}
+                  </el-button>
+                  <el-button
+                    type="text"
+                    @click="handleUpgrade(scope.row)"
+                    v-if="permissions.admin_dogappversioninfo_ota"
+                  >
+                    {{ $t("deviceManage.OTAupgrade") }}
+                  </el-button>
+                </div>
+
+                <div class="operate-buttons">
+                  <el-button
+                    type="text"
+                    @click="handleRealTime(scope.row)"
+                    v-if="permissions.operation_info"
+                  >
+                    {{ $t("deviceManage.operationParameters") }}
+                  </el-button>
+                  <el-button
+                    type="text"
+                    @click="handleSelfCheck(scope.row.id, scope.row.sn)"
+                    v-if="permissions.deviceSelfcheck"
+                  >
+                    {{ $t("common.deviceSelfcheck") }}
+                  </el-button>
+                  <el-button
+                    type="text"
+                    @click="handleForm1(scope.row)"
+                    v-if="permissions.admin_lsydevice_edit"
+                  >
+                    {{ $t("common.edit") }}
+                  </el-button>
+                  <el-button
+                    type="text"
+                    style="color: red"
+                    @click="handleDel(scope.row.id)"
+                    v-if="permissions.admin_lsydevice_del"
+                  >
+                    {{ $t("common.delete") }}
+                  </el-button>
+                  <el-button
+                    type="text"
+                    @click="openAddFrequency(scope.row)"
+                    v-if="isAdmin"
+                  >
+                    {{ $t("common.increaseFrequency") }}
+                  </el-button>
+                </div>
               </div>
             </template>
           </el-table-column>
@@ -866,6 +879,9 @@ export default {
 
     isAdmin() {
       return this.$store.state.user.roles.includes("1");
+    },
+    isUser() {
+      return this.$store.state.user.roles.includes("3");
     },
   },
   mounted() {
