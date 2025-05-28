@@ -552,61 +552,185 @@
       <el-dialog
         :title="$t('deviceManage.userSettings')"
         :visible.sync="isDialogVisible"
-        width="400px"
+        width="500px"
         class="centered-dialog"
       >
-        <el-row class="dialog-content" justify="center" align="middle">
-          <el-col :span="24">
-            <el-button
-              class="dialog-button"
-              type="primary"
-              block
-              @click="handleCellSet"
-              >{{ $t("deviceManage.batterySettings") }}</el-button
-            >
-          </el-col>
-          <el-col :span="24">
-            <el-button
-              class="dialog-button"
-              type="primary"
-              block
-              @click="handleGeneratorSettings"
-              >{{ $t("deviceManage.generatorSettings") }}</el-button
-            >
-          </el-col>
-          <el-col :span="24">
-            <el-button
-              v-if="isAdmin"
-              class="dialog-button"
-              type="primary"
-              block
-              @click="handlePriceSettings"
-              >{{ $t("deviceManage.priceSettings") }}</el-button
-            >
+        <el-row class="dialog-content" :gutter="20">
+          <!-- 左列按钮：原有 -->
+          <el-col :span="12">
+            <el-row :gutter="10" direction="column">
+              <el-col>
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="handleCellSet"
+                >
+                  {{ $t("deviceManage.batterySettings") }}
+                </el-button>
+              </el-col>
+              <el-col>
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="handleGeneratorSettings"
+                >
+                  {{ $t("deviceManage.generatorSettings") }}
+                </el-button>
+              </el-col>
+              <el-col v-if="isAdmin">
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="handlePriceSettings"
+                >
+                  {{ $t("deviceManage.priceSettings") }}
+                </el-button>
+              </el-col>
+              <el-col v-if="isAdmin">
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="openClearProfitDialog"
+                >
+                  {{ $t("deviceManage.clearProfits") }}
+                </el-button>
+              </el-col>
+            </el-row>
           </el-col>
 
-          <el-col :span="24">
-            <el-button
-              v-if="isAdmin"
-              class="dialog-button"
-              type="primary"
-              block
-              @click="openClearProfitDialog"
-              >{{ $t("deviceManage.clearProfits") }}</el-button
-            >
-          </el-col>
+          <!-- 右列按钮 -->
+          <el-col :span="12">
+            <el-row :gutter="10" direction="column">
+              <el-col v-if="selectedRow.countryCode === '3'">
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="handleGridSettings"
+                >
+                  {{ $t("deviceManage.gridSettingsAus") }}
+                </el-button>
+              </el-col>
+              <el-col v-if="isAdmin">
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="openUserRenameDialog"
+                >
+                  {{ $t("deviceManage.renameDeviceUser") }}
+                </el-button>
+              </el-col>
 
-          <el-col :span="24">
-            <el-button
-              v-if="selectedRow.countryCode === '3'"
-              class="dialog-button"
-              type="primary"
-              block
-              @click="handleGridSettings"
-              >{{ $t("deviceManage.gridSettingsAus") }}</el-button
-            >
+              <el-col v-if="isAdmin">
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="openInstallerRenameDialog"
+                >
+                  {{ $t("deviceManage.renameDeviceInstaller") }}
+                </el-button>
+              </el-col>
+              <el-col>
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="openOtaScheduleDialog"
+                >
+                  {{ $t("deviceManage.otaSchedule") }}
+                </el-button>
+              </el-col>
+            </el-row>
           </el-col>
         </el-row>
+      </el-dialog>
+
+      <!-- 用户修改设备名 -->
+      <el-dialog
+        :title="$t('deviceManage.renameDeviceUser')"
+        :visible.sync="userRenameDialogVisible"
+        width="400px"
+      >
+        <el-input
+          v-model="userNewDeviceName"
+          :placeholder="$t('common.inputPrompt')"
+        ></el-input>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="userRenameDialogVisible = false">{{
+            $t("common.cancel")
+          }}</el-button>
+          <el-button type="primary" @click="confirmUserRename">{{
+            $t("common.confirm")
+          }}</el-button>
+        </span>
+      </el-dialog>
+
+      <!-- 电工修改设备名 -->
+      <el-dialog
+        :title="$t('deviceManage.renameDeviceInstaller')"
+        :visible.sync="installerRenameDialogVisible"
+        width="400px"
+      >
+        <el-input
+          v-model="installerNewDeviceName"
+          :placeholder="$t('common.inputPrompt')"
+        ></el-input>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="installerRenameDialogVisible = false">{{
+            $t("common.cancel")
+          }}</el-button>
+          <el-button type="primary" @click="confirmInstallerRename">{{
+            $t("common.confirm")
+          }}</el-button>
+        </span>
+      </el-dialog>
+
+      <!-- OTA 升级预约弹窗 -->
+      <el-dialog
+        :title="$t('deviceManage.otaSchedule')"
+        :visible.sync="otaScheduleDialogVisible"
+        width="500px"
+      >
+        <el-form :model="otaSchedule" label-width="100px">
+          <el-form-item :label="$t('deviceManage.scheduleTime1')">
+            <el-date-picker
+              v-model="otaSchedule.time1"
+              type="datetime"
+              :placeholder="$t('common.selectPrompt')"
+              style="width: 100%"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item :label="$t('deviceManage.scheduleTime2')">
+            <el-date-picker
+              v-model="otaSchedule.time2"
+              type="datetime"
+              :placeholder="$t('common.selectPrompt')"
+              style="width: 100%"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item :label="$t('deviceManage.scheduleTime3')">
+            <el-date-picker
+              v-model="otaSchedule.time3"
+              type="datetime"
+              :placeholder="$t('common.selectPrompt')"
+              style="width: 100%"
+            ></el-date-picker>
+          </el-form-item>
+        </el-form>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="otaScheduleDialogVisible = false">{{
+            $t("common.cancel")
+          }}</el-button>
+          <el-button type="primary" @click="confirmOtaSchedule">{{
+            $t("common.confirm")
+          }}</el-button>
+        </span>
       </el-dialog>
 
       <!-- Clear Profit Confirmation Dialog -->
@@ -755,6 +879,16 @@ export default {
   },
   data() {
     return {
+      userRenameDialogVisible: false,
+      installerRenameDialogVisible: false,
+      otaScheduleDialogVisible: false,
+      userNewDeviceName: "",
+      installerNewDeviceName: "",
+      otaSchedule: {
+        time1: null,
+        time2: null,
+        time3: null,
+      },
       isDialogVisible: false,
       isClearProfitDialogVisible: false,
 
@@ -909,6 +1043,53 @@ export default {
     this.getData();
   },
   methods: {
+    openUserRenameDialog() {
+      this.userRenameDialogVisible = true;
+      this.userNewDeviceName = "";
+    },
+    confirmUserRename() {
+      if (!this.userNewDeviceName) {
+        this.$message.warning(this.$t("deviceManage.nameNotempty"));
+        return;
+      }
+      // TODO: 调用后端接口
+      this.$message.success(this.$t("common.savesuccessfully"));
+      this.userRenameDialogVisible = false;
+    },
+    openInstallerRenameDialog() {
+      this.installerRenameDialogVisible = true;
+      this.installerNewDeviceName = "";
+    },
+    confirmInstallerRename() {
+      if (!this.installerNewDeviceName) {
+        this.$message.warning(this.$t("deviceManage.nameNotempty"));
+        return;
+      }
+      // TODO: 调用后端接口
+      this.$message.success(this.$t("common.savesuccessfully"));
+      this.installerRenameDialogVisible = false;
+    },
+    openOtaScheduleDialog() {
+      this.otaScheduleDialogVisible = true;
+      this.otaSchedule = { time1: null, time2: null, time3: null };
+    },
+    confirmOtaSchedule() {
+      const { time1, time2, time3 } = this.otaSchedule;
+      const times = [time1, time2, time3].filter(Boolean);
+      const unique = new Set(times.map((t) => new Date(t).getTime()));
+      if (times.length !== unique.size) {
+        this.$message.error(this.$t("deviceManage.timeNotduplicate"));
+        return;
+      }
+      if (times.length === 0) {
+        this.$message.warning(this.$t("deviceManage.timeAtleastOne"));
+        return;
+      }
+      // TODO: 提交预约时间
+      this.$message.success(this.$t("common.savesuccessfully"));
+      this.otaScheduleDialogVisible = false;
+    },
+
     handleSerialNumberSearch() {
       const searchTerm = this.listQuery.serialNumber.toLowerCase();
 
@@ -1422,14 +1603,6 @@ export default {
 }
 .operate-buttons > .el-button {
   margin: 5px;
-}
-.centered-dialog .el-dialog__body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  padding: 20px 0;
 }
 
 .dialog-content {

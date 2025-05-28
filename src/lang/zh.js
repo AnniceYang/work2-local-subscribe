@@ -1760,6 +1760,16 @@ export default {
     powerGrid: "电网公司",
     nmi: "NMI 号码",
 
+    renameDeviceUser: "用户设备名修改",
+    renameDeviceInstaller: "电工设备名修改",
+    otaSchedule: "OTA升级预约",
+    scheduleTime1: "预约时间1",
+    scheduleTime2: "预约时间2",
+    scheduleTime3: "预约时间3",
+    nameNotempty: "请输入新设备名",
+    timeNotduplicate: "预约时间不能重复",
+    timeAtleastOne: "请至少设置一个预约时间",
+
     clearProfits: "收益清零",
     clearProfitConfirmation:
       "此操作会将日收益，月收益，年收益及总收益都清零，请自行知晓确认操作!",

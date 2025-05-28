@@ -1743,6 +1743,16 @@ export default {
     powerGrid: "Compagnia Elettrica",
     nmi: "Numero NMI",
 
+    renameDeviceUser: "Rinomina dispositivo utente",
+    renameDeviceInstaller: "Rinomina dispositivo installatore",
+    otaSchedule: "Programma OTA",
+    scheduleTime1: "Ora 1",
+    scheduleTime2: "Ora 2",
+    scheduleTime3: "Ora 3",
+    nameNotempty: "Inserisci un nome",
+    timeNotduplicate: "Orari non duplicati",
+    timeAtleastOne: "Imposta almeno un orario",
+
     clearProfits: "Azzera Profitti",
     clearProfitConfirmation:
       "Questa operazione azzererà i dati dei profitti. Confermare?",

@@ -1739,6 +1739,16 @@ export default {
     powerGrid: "Grid Company",
     nmi: "NMI Number",
 
+    renameDeviceUser: "User Device Rename",
+    renameDeviceInstaller: "Installer Device Rename",
+    otaSchedule: "OTA Schedule",
+    scheduleTime1: "Time 1",
+    scheduleTime2: "Time 2",
+    scheduleTime3: "Time 3",
+    nameNotempty: "Please enter a new name",
+    timeNotduplicate: "Times cannot duplicate",
+    timeAtleastOne: "Set at least one time",
+
     clearProfits: "Clear Profit",
     clearProfitConfirmation:
       "This action will reset all profit data. Please confirm.",

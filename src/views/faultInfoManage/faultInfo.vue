@@ -7,7 +7,7 @@
         @select="handleSelect"
       >
         <el-menu-item index="1">{{ $t("faultInfo.faultAlarm") }}</el-menu-item>
-        <el-menu-item index="2" v-show="permissions.admin_lsyinfo_show">{{
+        <el-menu-item index="2" v-if="permissions.admin_lsyinfo_show">{{
           $t("faultInfo.faultInformation")
         }}</el-menu-item>
       </el-menu>
@@ -264,8 +264,7 @@ export default {
     this.getData();
   },
   mounted() {
-    this.activeIndex = this.permissions.admin_lsyinfo_show ? "1" : "2";
-    // conosle.log(this.permissions.admin_lsyinfo_show)
+    this.activeIndex = "1"; // 固定为 faultAlarm
     this.showFaultInformation = this.$store.getters.language === "zh-CN";
   },
   methods: {
