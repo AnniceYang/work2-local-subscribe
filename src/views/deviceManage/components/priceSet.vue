@@ -48,7 +48,7 @@
             }"
             step="0.01"
           >
-            <template slot="append">/°</template>
+            <template slot="append">/kWh</template>
           </el-input>
 
           <!-- <el-button
@@ -106,7 +106,7 @@
             }"
             step="0.01"
           >
-            <template slot="append">/°</template>
+            <template slot="append">/kWh</template>
           </el-input>
           <!-- <el-button
             @click="addDischargeTime()"

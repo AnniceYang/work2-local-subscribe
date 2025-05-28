@@ -1,5 +1,7 @@
 export default {
   common: {
+    vppJoinAlarm: "Controlled by Evergen. Operation not allowed.",
+
     increaseFrequency: "Increase Frequency",
     selectFrequencyPage: "Select Frequency Page",
 

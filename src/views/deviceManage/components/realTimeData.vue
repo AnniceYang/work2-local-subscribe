@@ -17535,7 +17535,22 @@ export default {
   },
 
   methods: {
+    //stupid request：判断vppJoin
+    checkVppControl() {
+      const roles = this.$store.state.user.roles || [];
+      const isAdmin = roles.includes("1"); // 角色为1时不限制
+      const isVppControlled = this.deviceInfo.vppJoin === 1;
+
+      if (!isAdmin && isVppControlled) {
+        this.$message.warning(this.$t("common.vppJoinAlarm"));
+        return false;
+      }
+      return true;
+    },
+
     handleSaveWithValidation(key, value, min, max, comparisonValue = null) {
+      
+
       value = parseFloat(value);
       const epsilon = 0.00001; // Small tolerance for floating-point precision
 
@@ -17590,6 +17605,8 @@ export default {
     },
 
     saveEnableSettings() {
+    
+
       const sendData = {
         deviceId: this.deviceInfo.id,
         paramSetList: [
@@ -17612,6 +17629,8 @@ export default {
     },
 
     saveBatteryParameter(parameterKey) {
+     
+
       const sendData = {
         deviceId: this.deviceInfo.id,
         paramSetList: [
@@ -17633,6 +17652,8 @@ export default {
     },
 
     saveCustomParameters(parameterNumber) {
+    
+
       const sendData = {
         deviceId: this.deviceInfo.id,
         paramSetList: [
@@ -17699,6 +17720,8 @@ export default {
     },
 
     saveTemperatureSetting(key) {
+    
+
       const value = this.formData[key];
       const sendData = {
         deviceId: this.deviceInfo.id,
@@ -17725,6 +17748,8 @@ export default {
     },
 
     saveVoltageHysteresisSettings() {
+     
+
       const sendData = {
         deviceId: this.deviceInfo.id,
         overvoltageHysteresisVoltage:
@@ -17736,6 +17761,7 @@ export default {
     },
 
     batteryUpgrade(data, key) {
+    
       const {
         deviceId,
         lowTemperature,
@@ -17800,6 +17826,7 @@ export default {
 
     //HM12 page11增加的参数保存限制
     validateAndSave(key, value, min, max) {
+     
       if (value < min || value > max) {
         this.$message.error(`${this.$t("common.inputPrompt")} ${min}-${max}%`);
         return;
@@ -17809,6 +17836,7 @@ export default {
     },
 
     handleSave11(key, val) {
+      
       if (
         this.systemSet.otherSetObj.countryCodeVal === "7" &&
         key !== "countryCode"
@@ -17826,6 +17854,7 @@ export default {
     savePage11ConfigSettings(sendData) {
       console.log("Sending page11 config data to backend: ", sendData);
 
+      
       savePage11ConfigData(sendData)
         .then((response) => {
           console.log("Config Page11 settings saved: ", response);
@@ -17844,6 +17873,7 @@ export default {
     saveConfigSettings(sendData) {
       console.log("Sending config data to backend: ", sendData);
 
+   
       saveConfigData(sendData)
         .then((response) => {
           console.log("Config settings saved: ", response);
@@ -17860,6 +17890,8 @@ export default {
     },
 
     handleSave(key, val) {
+      
+
       if (
         this.systemSet.otherSetObj.countryCodeVal === "7" &&
         key !== "countryCode"
@@ -17892,6 +17924,8 @@ export default {
     },
 
     handleConfigSave(key, val) {
+      
+
       if (
         this.systemSet.otherSetObj.countryCodeVal === "7" &&
         key !== "countryCode"
@@ -17919,6 +17953,18 @@ export default {
       }
     },
     handleSelect(index) {
+      const restrictedPages = ["8", "9", "11"];
+      const roles = this.$store.state.user.roles || [];
+      const isAdmin = roles.includes("1");
+      const isVppControlled = this.deviceInfo.vppJoin === 1;
+
+      // VPP拦截逻辑
+      if (restrictedPages.includes(index) && !isAdmin && isVppControlled) {
+        this.$message.warning(this.$t("common.vppJoinAlarm"));
+        return;
+      }
+
+      // 保留原有设备在线判断逻辑
       if (this.deviceInfo.onlineStatus === 1) {
         this.activeIndex = index;
         if (index === "0") {

@@ -1,5 +1,6 @@
 export default {
   common: {
+    vppJoinAlarm: "此设备受Evergen控制，您无法操作设备.",
     increaseFrequency: "提高频率",
     selectFrequencyPage: "选择频率页面",
 
