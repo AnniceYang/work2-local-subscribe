@@ -335,14 +335,34 @@ export default {
   }
 
   .el-form-item {
+    display: flex;
+    align-items: center;
     margin-right: 20px;
-    margin-bottom: 10px;
-  }
+    margin-bottom: 0;
 
-  .el-input,
-  .el-select {
-    width: 200px;
+    // 让 label 不占额外空间、固定宽度不换行
+    .el-form-item__label {
+      width: 100px; // 或根据你文字定宽，避免label太长拉扯结构
+      white-space: nowrap;
+      line-height: 32px; // 统一高度
+      padding-right: 8px;
+    }
+
+    .el-form-item__content {
+      display: flex;
+      align-items: center;
+    }
+
+    .el-input,
+    .el-select {
+      width: 200px;
+      line-height: 32px;
+    }
   }
+}
+.el-button {
+  height: 32px;
+  padding: 8px 15px;
 }
 
 .basic-container {

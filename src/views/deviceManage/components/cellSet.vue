@@ -388,8 +388,6 @@ export default {
         this.dataForm.releaseTimeQuantum = [
           { start: null, end: null, sort: 1 },
         ];
-
-        this.$message.success(this.$t("common.operationSuccessful"));
       });
     },
 

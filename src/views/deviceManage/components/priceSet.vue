@@ -3,7 +3,7 @@
     :title="$t('ordinaryUser.title')"
     :close-on-click-modal="false"
     :visible.sync="visible"
-    width="800px"
+    width="900px"
   >
     <el-form
       :model="dataForm"

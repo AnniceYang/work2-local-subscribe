@@ -1763,12 +1763,15 @@ export default {
     renameDeviceUser: "用户设备名修改",
     renameDeviceInstaller: "电工设备名修改",
     otaSchedule: "OTA升级预约",
+    otaTimeSelection: "升级时间选择",
     scheduleTime1: "预约时间1",
     scheduleTime2: "预约时间2",
     scheduleTime3: "预约时间3",
     nameNotempty: "请输入新设备名",
     timeNotduplicate: "预约时间不能重复",
     timeAtleastOne: "请至少设置一个预约时间",
+    limitExport: "馈网限制设置",
+    outputLimit: "馈网限制",
 
     clearProfits: "收益清零",
     clearProfitConfirmation:

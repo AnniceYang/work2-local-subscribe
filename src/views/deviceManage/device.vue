@@ -636,7 +636,7 @@
                   {{ $t("deviceManage.renameDeviceInstaller") }}
                 </el-button>
               </el-col>
-              <el-col>
+              <el-col v-if="isAdmin">
                 <el-button
                   class="dialog-button"
                   type="primary"
@@ -644,6 +644,16 @@
                   @click="openOtaScheduleDialog"
                 >
                   {{ $t("deviceManage.otaSchedule") }}
+                </el-button>
+              </el-col>
+              <el-col>
+                <el-button
+                  class="dialog-button"
+                  type="primary"
+                  block
+                  @click="openLimitExportDialog"
+                >
+                  {{ $t("deviceManage.limitExport") }}
                 </el-button>
               </el-col>
             </el-row>
@@ -697,26 +707,21 @@
         :visible.sync="otaScheduleDialogVisible"
         width="500px"
       >
+        <p style="font-weight: bold; margin-bottom: 10px">
+          {{ $t("deviceManage.otaTimeSelection") }}
+        </p>
         <el-form :model="otaSchedule" label-width="100px">
-          <el-form-item :label="$t('deviceManage.scheduleTime1')">
+          <el-form-item :label="$t('common.startingTime')">
             <el-date-picker
-              v-model="otaSchedule.time1"
+              v-model="otaSchedule.start"
               type="datetime"
               :placeholder="$t('common.selectPrompt')"
               style="width: 100%"
             ></el-date-picker>
           </el-form-item>
-          <el-form-item :label="$t('deviceManage.scheduleTime2')">
+          <el-form-item :label="$t('common.endTime')">
             <el-date-picker
-              v-model="otaSchedule.time2"
-              type="datetime"
-              :placeholder="$t('common.selectPrompt')"
-              style="width: 100%"
-            ></el-date-picker>
-          </el-form-item>
-          <el-form-item :label="$t('deviceManage.scheduleTime3')">
-            <el-date-picker
-              v-model="otaSchedule.time3"
+              v-model="otaSchedule.end"
               type="datetime"
               :placeholder="$t('common.selectPrompt')"
               style="width: 100%"
@@ -724,10 +729,98 @@
           </el-form-item>
         </el-form>
         <span slot="footer" class="dialog-footer">
-          <el-button @click="otaScheduleDialogVisible = false">{{
+          <el-button @click="resetOtaSchedule">
+            {{ $t("common.reset") }}
+          </el-button>
+          <el-button @click="otaScheduleDialogVisible = false">
+            {{ $t("common.cancel") }}
+          </el-button>
+          <el-button type="primary" @click="confirmOtaSchedule">
+            {{ $t("common.confirm") }}
+          </el-button>
+        </span>
+      </el-dialog>
+
+      <!-- 防逆流设置弹窗 -->
+      <el-dialog
+        :title="$t('deviceManage.limitExport')"
+        :visible.sync="limitExportDialogVisible"
+        width="750px"
+      >
+        <el-form label-width="160px" class="limit-export-form">
+          <!-- 开关 -->
+          <el-form-item :label="$t('deviceManage.outputLimit')">
+            <el-switch
+              v-model="limitExport.enabled"
+              :active-value="1"
+              :inactive-value="0"
+            />
+          </el-form-item>
+
+          <!-- 每组时间段 -->
+          <div
+            v-for="(period, index) in limitExport.periods"
+            :key="index"
+            class="limit-row"
+          >
+            <!-- 时间段行 -->
+            <el-form-item
+              :label="getLabel(index)"
+              label-width="160px"
+              class="limit-time-form-item"
+            >
+              <div class="time-inputs">
+                <el-time-picker
+                  v-model="period.start"
+                  :placeholder="$t('common.startingTime')"
+                  format="HH:mm"
+                  :disabled="!limitExport.enabled"
+                  size="small"
+                />
+                <span class="separator">—</span>
+                <el-time-picker
+                  v-model="period.end"
+                  :placeholder="$t('common.endTime')"
+                  format="HH:mm"
+                  :disabled="!limitExport.enabled"
+                  size="small"
+                />
+              </div>
+            </el-form-item>
+
+            <!-- ➕➖按钮 -->
+            <div class="button-group">
+              <el-button
+                icon="el-icon-plus"
+                @click="addLimitPeriod"
+                size="mini"
+                circle
+                :disabled="
+                  limitExport.periods.length >= 8 || !limitExport.enabled
+                "
+              />
+              <el-button
+                icon="el-icon-minus"
+                @click="removeLimitPeriod(index)"
+                size="mini"
+                circle
+                :disabled="
+                  limitExport.periods.length <= 1 || !limitExport.enabled
+                "
+              />
+            </div>
+          </div>
+        </el-form>
+
+        <!-- 按钮组 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="resetLimitExportSettings">{{
+            $t("common.reset")
+          }}</el-button>
+          <el-button @click="limitExportDialogVisible = false">{{
             $t("common.cancel")
           }}</el-button>
-          <el-button type="primary" @click="confirmOtaSchedule">{{
+          <el-button type="primary" @click="saveLimitExportSettings">{{
             $t("common.confirm")
           }}</el-button>
         </span>
@@ -879,18 +972,31 @@ export default {
   },
   data() {
     return {
+      isDialogVisible: false, // 主弹窗
+      isClearProfitDialogVisible: false, // 清除收益确认框
+
+      // 修改设备名称
       userRenameDialogVisible: false,
-      installerRenameDialogVisible: false,
-      otaScheduleDialogVisible: false,
       userNewDeviceName: "",
+
+      installerRenameDialogVisible: false,
       installerNewDeviceName: "",
+
+      // OTA 升级预约
+      otaScheduleDialogVisible: false,
       otaSchedule: {
-        time1: null,
-        time2: null,
-        time3: null,
+        start: "",
+        end: "",
       },
-      isDialogVisible: false,
-      isClearProfitDialogVisible: false,
+
+      // 防逆流设置
+      limitExportDialogVisible: false,
+      limitExport: {
+        enabled: 0, // 默认关闭
+        periods: [
+          { start: "", end: "" }, // 默认一条灰色禁用时间段
+        ],
+      },
 
       selectedRow: {
         type: Object,
@@ -1043,6 +1149,7 @@ export default {
     this.getData();
   },
   methods: {
+    //设备重命名
     openUserRenameDialog() {
       this.userRenameDialogVisible = true;
       this.userNewDeviceName = "";
@@ -1056,6 +1163,7 @@ export default {
       this.$message.success(this.$t("common.savesuccessfully"));
       this.userRenameDialogVisible = false;
     },
+
     openInstallerRenameDialog() {
       this.installerRenameDialogVisible = true;
       this.installerNewDeviceName = "";
@@ -1069,25 +1177,85 @@ export default {
       this.$message.success(this.$t("common.savesuccessfully"));
       this.installerRenameDialogVisible = false;
     },
+
+    // OTA 升级预约
     openOtaScheduleDialog() {
       this.otaScheduleDialogVisible = true;
-      this.otaSchedule = { time1: null, time2: null, time3: null };
+      this.otaSchedule = { start: "", end: "" };
+    },
+    resetOtaSchedule() {
+      this.otaSchedule = { start: "", end: "" };
     },
     confirmOtaSchedule() {
-      const { time1, time2, time3 } = this.otaSchedule;
-      const times = [time1, time2, time3].filter(Boolean);
-      const unique = new Set(times.map((t) => new Date(t).getTime()));
-      if (times.length !== unique.size) {
-        this.$message.error(this.$t("deviceManage.timeNotduplicate"));
+      const { start, end } = this.otaSchedule;
+      if (!start || !end) {
+        this.$message.error(this.$t("common.timeCannotBeEmpty"));
         return;
       }
-      if (times.length === 0) {
-        this.$message.warning(this.$t("deviceManage.timeAtleastOne"));
+      if (start >= end) {
+        this.$message.error(this.$t("common.endTimeError"));
         return;
       }
-      // TODO: 提交预约时间
+      // TODO: 提交后端
       this.$message.success(this.$t("common.savesuccessfully"));
       this.otaScheduleDialogVisible = false;
+    },
+
+    // 防逆流设置
+    getLabel(index) {
+      return (
+        this.$t("deviceManage.outputLimit") +
+        (this.limitExport.periods.length > 1 ? ` ${index + 1}` : "")
+      );
+    },
+    openLimitExportDialog() {
+      this.limitExportDialogVisible = true;
+    },
+    addLimitPeriod() {
+      if (this.limitExport.periods.length < 8) {
+        this.limitExport.periods.push({ start: "", end: "" });
+      }
+    },
+    removeLimitPeriod(index) {
+      if (this.limitExport.periods.length > 1) {
+        this.limitExport.periods.splice(index, 1);
+      }
+    },
+    resetLimitExportSettings() {
+      this.limitExport = {
+        enabled: false,
+        periods: [{ start: "", end: "" }],
+      };
+    },
+    saveLimitExportSettings() {
+      if (this.limitExport.enabled) {
+        const periods = this.limitExport.periods;
+
+        // 检查时间是否填写完整
+        for (let { start, end } of periods) {
+          if (!start || !end) {
+            return this.$message.error(this.$t("common.timeCannotBeEmpty"));
+          }
+          if (start >= end) {
+            return this.$message.error(this.$t("common.endTimeError"));
+          }
+        }
+
+        // 检查时间段是否有重叠
+        const sorted = periods
+          .map((p) => ({ start: p.start, end: p.end }))
+          .sort((a, b) => a.start.localeCompare(b.start));
+
+        for (let i = 0; i < sorted.length - 1; i++) {
+          if (sorted[i].end > sorted[i + 1].start) {
+            return this.$message.error(this.$t("common.timeOverlapError"));
+          }
+        }
+      }
+
+      // TODO: 提交接口
+      this.$message.success(this.$t("common.savesuccessfully"));
+      this.limitExportDialogVisible = false;
     },
 
     handleSerialNumberSearch() {
@@ -1513,6 +1681,46 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.limit-export-form {
+  .limit-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .limit-time-form-item {
+    flex: 1;
+    margin: 0;
+
+    .el-form-item__label {
+      white-space: nowrap;
+    }
+
+    .time-inputs {
+      display: flex;
+      align-items: center;
+
+      .el-time-picker {
+        width: 110px;
+      }
+
+      .separator {
+        margin: 0 8px;
+      }
+    }
+  }
+
+  .button-group {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+
+    .el-button + .el-button {
+      margin-left: 5px;
+    }
+  }
+}
+
 .header-search {
   display: flex;
   flex-wrap: nowrap; /* 防止换行 */
