@@ -668,7 +668,7 @@
         width="400px"
       >
         <el-input
-          v-model="userNewDeviceName"
+          v-model="bindName"
           :placeholder="$t('common.inputPrompt')"
         ></el-input>
         <span slot="footer" class="dialog-footer">
@@ -688,7 +688,7 @@
         width="400px"
       >
         <el-input
-          v-model="installerNewDeviceName"
+          v-model="installName"
           :placeholder="$t('common.inputPrompt')"
         ></el-input>
         <span slot="footer" class="dialog-footer">
@@ -932,6 +932,7 @@ import {
   checkDevice,
   qryDeviceBind,
   clearProfits,
+  editDevice,
 } from "@/api/device";
 import QrCode from "@/components/QrCode/index.vue";
 import DeviceForm from "./components/deviceForm.vue";
@@ -977,10 +978,10 @@ export default {
 
       // 修改设备名称
       userRenameDialogVisible: false,
-      userNewDeviceName: "",
+      bindName: "",
 
       installerRenameDialogVisible: false,
-      installerNewDeviceName: "",
+      installName: "",
 
       // OTA 升级预约
       otaScheduleDialogVisible: false,
@@ -1152,30 +1153,64 @@ export default {
     //设备重命名
     openUserRenameDialog() {
       this.userRenameDialogVisible = true;
-      this.userNewDeviceName = "";
+      this.bindName = this.selectedRow.bindName
+        ? this.selectedRow.bindName
+        : "";
     },
     confirmUserRename() {
-      if (!this.userNewDeviceName) {
+      if (!this.bindName) {
         this.$message.warning(this.$t("deviceManage.nameNotempty"));
         return;
       }
       // TODO: 调用后端接口
-      this.$message.success(this.$t("common.savesuccessfully"));
-      this.userRenameDialogVisible = false;
+      const data = {
+        id: this.selectedRow.id,
+        bindName: this.bindName,
+      };
+
+      editDevice(data)
+        .then((res) => {
+          if (res.code === 0 && res.data === true) {
+            this.$message.success(this.$t("common.savesuccessfully"));
+            this.userRenameDialogVisible = false;
+          } else {
+            this.$message.error(this.$t("common.savefailed"));
+          }
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.savefailed"));
+        });
     },
 
     openInstallerRenameDialog() {
       this.installerRenameDialogVisible = true;
-      this.installerNewDeviceName = "";
+      this.installName = this.selectedRow.installName
+        ? this.selectedRow.installName
+        : "";
     },
     confirmInstallerRename() {
-      if (!this.installerNewDeviceName) {
+      if (!this.installName) {
         this.$message.warning(this.$t("deviceManage.nameNotempty"));
         return;
       }
-      // TODO: 调用后端接口
-      this.$message.success(this.$t("common.savesuccessfully"));
-      this.installerRenameDialogVisible = false;
+
+      const data = {
+        id: this.selectedRow.id,
+        installName: this.installName,
+      };
+
+      editDevice(data)
+        .then((res) => {
+          if (res.code === 0 && res.data === true) {
+            this.$message.success(this.$t("common.savesuccessfully"));
+            this.installerRenameDialogVisible = false;
+          } else {
+            this.$message.error(this.$t("common.savefailed"));
+          }
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.savefailed"));
+        });
     },
 
     // OTA 升级预约

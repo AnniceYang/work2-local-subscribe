@@ -3,7 +3,7 @@
     :title="$t('ordinaryUser.title')"
     :close-on-click-modal="false"
     :visible.sync="visible"
-    width="900px"
+    width="880px"
   >
     <el-form
       :model="dataForm"
@@ -12,7 +12,7 @@
       @submit.native.prevent="handleSubmit"
     >
       <!-- 买电时间段 -->
-      <el-form-item :label="$t('ordinaryUser.time1')">
+      <el-form-item :label="$t('deviceManage.buyingElectricity')">
         <div
           v-for="(item, index) in dataForm.buyTimeQuantum"
           :key="index"
@@ -71,7 +71,7 @@
       </el-form-item>
 
       <!-- 卖电时间段 -->
-      <el-form-item :label="$t('ordinaryUser.time2')">
+      <el-form-item :label="$t('deviceManage.sellingElectricity')">
         <div
           v-for="(item, index) in dataForm.sellTimeQuantum"
           :key="index"
