@@ -1,5 +1,7 @@
 export default {
   common: {
+    noUserbind: "没有绑定用户，无法修改设备名",
+    noInstallbind: "没有绑定安装商，无法修改设备名",
     vppJoinAlarm: "此设备受Evergen控制，您无法操作设备.",
     increaseFrequency: "提高频率",
     selectFrequencyPage: "选择频率页面",
@@ -1778,7 +1780,7 @@ export default {
       "此操作会将日收益，月收益，年收益及总收益都清零，请自行知晓确认操作!",
 
     priceSettings: "电价设置",
-    missingUserBinding: "没有用户ID绑定，无法设置电价",
+    missingUserBinding: "没有用户绑定，无法设置电价",
 
     batterySettings: "电池设置",
     OTAupgrade: "OTA升级",

@@ -1152,10 +1152,13 @@ export default {
   methods: {
     //设备重命名
     openUserRenameDialog() {
+      const bindUserId = this.selectedRow.bindUserId;
+      if (!bindUserId || bindUserId === "0") {
+        this.$message.warning(this.$t("common.noUserbind")); // 没有绑定用户ID
+        return;
+      }
       this.userRenameDialogVisible = true;
-      this.bindName = this.selectedRow.bindName
-        ? this.selectedRow.bindName
-        : "";
+      this.bindName = this.selectedRow.bindName || "";
     },
     confirmUserRename() {
       if (!this.bindName) {
@@ -1170,7 +1173,7 @@ export default {
 
       editDevice(data)
         .then((res) => {
-          if (res.code === 0 && res.data === true) {
+          if (res) {
             this.$message.success(this.$t("common.savesuccessfully"));
             this.userRenameDialogVisible = false;
           } else {
@@ -1183,10 +1186,13 @@ export default {
     },
 
     openInstallerRenameDialog() {
+      const installUserId = this.selectedRow.installUserId;
+      if (!installUserId || installUserId === "0") {
+        this.$message.warning(this.$t("common.noInstallbind")); // 没有绑定安装商ID
+        return;
+      }
       this.installerRenameDialogVisible = true;
-      this.installName = this.selectedRow.installName
-        ? this.selectedRow.installName
-        : "";
+      this.installName = this.selectedRow.installName || "";
     },
     confirmInstallerRename() {
       if (!this.installName) {
@@ -1201,7 +1207,7 @@ export default {
 
       editDevice(data)
         .then((res) => {
-          if (res.code === 0 && res.data === true) {
+          if (res === true) {
             this.$message.success(this.$t("common.savesuccessfully"));
             this.installerRenameDialogVisible = false;
           } else {
@@ -1395,7 +1401,7 @@ export default {
       //   this.selectedRow.bindUserId
       // );
       if (!this.selectedRow.bindUserId || this.selectedRow.bindUserId === "0") {
-        this.$message.error(this.$t("deviceManage.missingUserBinding"));
+        this.$message.warning(this.$t("deviceManage.missingUserBinding"));
         return;
       }
       this.isDialogVisible = false;

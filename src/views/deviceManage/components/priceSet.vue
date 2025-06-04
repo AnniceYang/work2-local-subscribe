@@ -152,7 +152,7 @@ export default {
     // 初始化表单数据
     init(userInfo) {
       if (!userInfo || !userInfo.bindUserId) {
-        this.$message.error(this.$t("deviceManage.missingUserBinding"));
+        this.$message.warning(this.$t("deviceManage.missingUserBinding"));
         return;
       }
       this.dataForm = {

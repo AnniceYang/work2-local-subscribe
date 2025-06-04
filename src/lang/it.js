@@ -1,5 +1,8 @@
 export default {
   common: {
+    noUserbind: "Utente mancante. Impossibile rinominare.",
+    noInstallbind: "Installatore mancante. Impossibile rinominare.",
+
     vppJoinAlarm: "Controllato da Evergen. Operazione non consentita.",
 
     increaseFrequency: "Aumenta Frequenza",
@@ -1768,7 +1771,7 @@ export default {
 
     priceSettings: "Impostazione del Prezzo",
     missingUserBinding:
-      "Nessun ID utente associato, impostazione prezzo non disponibile.",
+      "Nessun utente associato, impostazione prezzo non disponibile.",
 
     batterySettings: "Impostazioni della batteria",
     OTAupgrade: "Aggiornamento OTA",

@@ -1,5 +1,8 @@
 export default {
   common: {
+    noUserbind: "No user bound. Rename not allowed.",
+    noInstallbind: "No installer bound. Rename not allowed.",
+
     vppJoinAlarm: "Controlled by Evergen. Operation not allowed.",
 
     increaseFrequency: "Increase Frequency",
@@ -1763,7 +1766,7 @@ export default {
       "This action will reset all profit data. Please confirm.",
 
     priceSettings: "Price Setting",
-    missingUserBinding: "No user ID bound, price setting unavailable.",
+    missingUserBinding: "No user bound, price setting unavailable.",
 
     batterySettings: "Battery settings",
     OTAupgrade: "OTA Upgrade",
