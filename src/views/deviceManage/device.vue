@@ -636,7 +636,7 @@
                   {{ $t("deviceManage.renameDeviceInstaller") }}
                 </el-button>
               </el-col>
-              <el-col v-if="isAdmin">
+              <!-- <el-col v-if="isAdmin">
                 <el-button
                   class="dialog-button"
                   type="primary"
@@ -645,7 +645,7 @@
                 >
                   {{ $t("deviceManage.otaSchedule") }}
                 </el-button>
-              </el-col>
+              </el-col> -->
               <el-col>
                 <el-button
                   class="dialog-button"
@@ -751,7 +751,7 @@
           <!-- 开关 -->
           <el-form-item :label="$t('deviceManage.outputLimit')">
             <el-switch
-              v-model="limitExport.enabled"
+              v-model="limitExport.onOff"
               :active-value="1"
               :inactive-value="0"
             />
@@ -759,7 +759,7 @@
 
           <!-- 每组时间段 -->
           <div
-            v-for="(period, index) in limitExport.periods"
+            v-for="(period, index) in limitExport.timeJson"
             :key="index"
             class="limit-row"
           >
@@ -773,16 +773,18 @@
                 <el-time-picker
                   v-model="period.start"
                   :placeholder="$t('common.startingTime')"
+                  value-format="HH:mm"
                   format="HH:mm"
-                  :disabled="!limitExport.enabled"
+                  :disabled="limitExport.onOff !== 1"
                   size="small"
                 />
                 <span class="separator">—</span>
                 <el-time-picker
                   v-model="period.end"
                   :placeholder="$t('common.endTime')"
+                  value-format="HH:mm"
                   format="HH:mm"
-                  :disabled="!limitExport.enabled"
+                  :disabled="limitExport.onOff !== 1"
                   size="small"
                 />
               </div>
@@ -796,7 +798,7 @@
                 size="mini"
                 circle
                 :disabled="
-                  limitExport.periods.length >= 8 || !limitExport.enabled
+                  limitExport.timeJson.length >= 8 || limitExport.onOff !== 1
                 "
               />
               <el-button
@@ -805,7 +807,7 @@
                 size="mini"
                 circle
                 :disabled="
-                  limitExport.periods.length <= 1 || !limitExport.enabled
+                  limitExport.timeJson.length <= 1 || limitExport.onOff !== 1
                 "
               />
             </div>
@@ -933,6 +935,8 @@ import {
   qryDeviceBind,
   clearProfits,
   editDevice,
+  getAntiInfo,
+  saveAntiTimeSetting,
 } from "@/api/device";
 import QrCode from "@/components/QrCode/index.vue";
 import DeviceForm from "./components/deviceForm.vue";
@@ -993,9 +997,9 @@ export default {
       // 防逆流设置
       limitExportDialogVisible: false,
       limitExport: {
-        enabled: 0, // 默认关闭
-        periods: [
-          { start: "", end: "" }, // 默认一条灰色禁用时间段
+        onOff: 0, // 默认关闭
+        timeJson: [
+          { start: "00:00", end: "00:00" }, // 默认一条时间段
         ],
       },
 
@@ -1152,14 +1156,20 @@ export default {
   methods: {
     //设备重命名
     openUserRenameDialog() {
-      const bindUserId = this.selectedRow.bindUserId;
-      if (!bindUserId || bindUserId === "0") {
-        this.$message.warning(this.$t("common.noUserbind")); // 没有绑定用户ID
-        return;
-      }
-      this.userRenameDialogVisible = true;
-      this.bindName = this.selectedRow.bindName || "";
+      this.getData().then(() => {
+        this.selectedRow =
+          this.dataList.find((item) => item.id === this.selectedRow.id) || {};
+
+        const bindUserId = this.selectedRow.bindUserId;
+        if (!bindUserId || bindUserId === "0") {
+          this.$message.warning(this.$t("common.noUserbind"));
+          return;
+        }
+        this.userRenameDialogVisible = true;
+        this.bindName = this.selectedRow.bindName || "";
+      });
     },
+
     confirmUserRename() {
       if (!this.bindName) {
         this.$message.warning(this.$t("deviceManage.nameNotempty"));
@@ -1176,6 +1186,9 @@ export default {
           if (res) {
             this.$message.success(this.$t("common.savesuccessfully"));
             this.userRenameDialogVisible = false;
+            // 关键：更新设备列表
+            this.getData();
+            this.selectedRow = {};
           } else {
             this.$message.error(this.$t("common.savefailed"));
           }
@@ -1186,14 +1199,22 @@ export default {
     },
 
     openInstallerRenameDialog() {
-      const installUserId = this.selectedRow.installUserId;
-      if (!installUserId || installUserId === "0") {
-        this.$message.warning(this.$t("common.noInstallbind")); // 没有绑定安装商ID
-        return;
-      }
-      this.installerRenameDialogVisible = true;
-      this.installName = this.selectedRow.installName || "";
+      this.getData().then(() => {
+        // 重新获取最新的 selectedRow 数据
+        this.selectedRow =
+          this.dataList.find((item) => item.id === this.selectedRow.id) || {};
+
+        const installUserId = this.selectedRow.installUserId;
+        if (!installUserId || installUserId === "0") {
+          this.$message.warning(this.$t("common.noInstallbind"));
+          return;
+        }
+
+        this.installerRenameDialogVisible = true;
+        this.installName = this.selectedRow.installName || "";
+      });
     },
+
     confirmInstallerRename() {
       if (!this.installName) {
         this.$message.warning(this.$t("deviceManage.nameNotempty"));
@@ -1210,6 +1231,9 @@ export default {
           if (res === true) {
             this.$message.success(this.$t("common.savesuccessfully"));
             this.installerRenameDialogVisible = false;
+            // 关键：更新设备列表
+            this.getData();
+            this.selectedRow = {};
           } else {
             this.$message.error(this.$t("common.savefailed"));
           }
@@ -1246,57 +1270,122 @@ export default {
     getLabel(index) {
       return (
         this.$t("deviceManage.outputLimit") +
-        (this.limitExport.periods.length > 1 ? ` ${index + 1}` : "")
+        (this.limitExport.timeJson.length > 1 ? ` ${index + 1}` : "")
       );
     },
     openLimitExportDialog() {
-      this.limitExportDialogVisible = true;
+      this.resetLimitExportSettings(); // 保底初始化
+
+      getAntiInfo({ deviceId: this.selectedRow.id })
+        .then((res) => {
+          const data = res || {};
+
+          this.limitExport.onOff = data.onOff || 0;
+
+          if (Array.isArray(data.timeJson) && data.timeJson.length > 0) {
+            this.limitExport.timeJson = data.timeJson.map((item) => ({
+              start: this.minutesToHHMM(item.start),
+              end: this.minutesToHHMM(item.end),
+            }));
+          } else {
+            this.limitExport.timeJson = [{ start: "00:00", end: "00:00" }];
+          }
+
+          this.limitExportDialogVisible = true;
+        })
+        .catch(() => {
+          // 接口失败也要显示弹窗
+          this.limitExportDialogVisible = true;
+        });
     },
+
     addLimitPeriod() {
-      if (this.limitExport.periods.length < 8) {
-        this.limitExport.periods.push({ start: "", end: "" });
+      if (this.limitExport.timeJson.length < 8) {
+        this.limitExport.timeJson.push({ start: "00:00", end: "00:00" });
       }
     },
     removeLimitPeriod(index) {
-      if (this.limitExport.periods.length > 1) {
-        this.limitExport.periods.splice(index, 1);
+      if (this.limitExport.timeJson.length > 1) {
+        this.limitExport.timeJson.splice(index, 1);
       }
     },
+    // 重置设置（默认关闭 + 一段空时间）
     resetLimitExportSettings() {
       this.limitExport = {
-        enabled: false,
-        periods: [{ start: "", end: "" }],
+        onOff: 0,
+        timeJson: [{ start: "00:00", end: "00:00" }],
       };
     },
-    saveLimitExportSettings() {
-      if (this.limitExport.enabled) {
-        const periods = this.limitExport.periods;
 
-        // 检查时间是否填写完整
-        for (let { start, end } of periods) {
+    // 保存设置并提交接口
+    saveLimitExportSettings() {
+      const { onOff, timeJson } = this.limitExport;
+
+      // console.log("馈网限制设置", this.limitExport);
+      if (onOff === 1) {
+        // 开启状态下校验所有时间段
+        for (let { start, end } of timeJson) {
           if (!start || !end) {
             return this.$message.error(this.$t("common.timeCannotBeEmpty"));
           }
-          if (start >= end) {
+
+          if (this.hhmmToMinutes(start) >= this.hhmmToMinutes(end)) {
             return this.$message.error(this.$t("common.endTimeError"));
           }
         }
 
-        // 检查时间段是否有重叠
-        const sorted = periods
-          .map((p) => ({ start: p.start, end: p.end }))
-          .sort((a, b) => a.start.localeCompare(b.start));
-
+        // 检查重叠：先按start排序
+        const sorted = [...timeJson].sort(
+          (a, b) => this.hhmmToMinutes(a.start) - this.hhmmToMinutes(b.start)
+        );
         for (let i = 0; i < sorted.length - 1; i++) {
-          if (sorted[i].end > sorted[i + 1].start) {
+          if (
+            this.hhmmToMinutes(sorted[i].end) >
+            this.hhmmToMinutes(sorted[i + 1].start)
+          ) {
             return this.$message.error(this.$t("common.timeOverlapError"));
           }
         }
       }
 
-      // TODO: 提交接口
-      this.$message.success(this.$t("common.savesuccessfully"));
-      this.limitExportDialogVisible = false;
+      // 构造提交数据
+      const payload = {
+        deviceId: this.selectedRow.id,
+        ipAddr: this.selectedRow.ipAddr || "",
+        userId: this.selectedRow.bindUserId || 0,
+        onOff: onOff,
+        timeJson: onOff
+          ? timeJson.map((item, index) => ({
+              start: this.hhmmToMinutes(item.start),
+              end: this.hhmmToMinutes(item.end),
+              sort: index + 1,
+            }))
+          : [],
+      };
+
+      // console.log("最终提交参数", payload);
+
+      saveAntiTimeSetting(payload)
+        .then(() => {
+          this.$message.success(this.$t("common.savesuccessfully"));
+          this.limitExportDialogVisible = false;
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.saveFailed"));
+        });
+    },
+
+    // 00:06 → 分钟数
+    hhmmToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    },
+
+    // 分钟数 → 00:06
+    minutesToHHMM(minutes) {
+      const h = String(Math.floor(minutes / 60)).padStart(2, "0");
+      const m = String(minutes % 60).padStart(2, "0");
+      return `${h}:${m}`;
     },
 
     handleSerialNumberSearch() {
@@ -1494,19 +1583,18 @@ export default {
       this.listLoading = true;
       state && (this.listQuery.current = 1);
 
-      //生成signature参数
       const secretId = "esy27h4AKIDz8kr09bsJ5yKB5j913fly";
-      const timestamp = Math.floor(Date.now() / 1000); //获取当前时间戳（秒）
+      const timestamp = Math.floor(Date.now() / 1000);
       const rawString = `secretId=${secretId}&timestamp=${timestamp}`;
       const signature = Base64.encode(rawString);
 
       const query = {
         ...this.listQuery,
         status: this.listQuery.deviceStatus,
-        // tpType: this.listQuery.tpType,
-        signature: signature, //添加signature参数
+        signature: signature,
       };
-      qryDevice(query)
+
+      return qryDevice(query)
         .then((res) => {
           this.dataList = res.records;
           this.total = res.total;
@@ -1516,6 +1604,7 @@ export default {
           this.listLoading = false;
         });
     },
+
     // 切换电池种类
     changeMenu(e) {
       this.listQuery.ilk = e;

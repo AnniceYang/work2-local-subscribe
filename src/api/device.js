@@ -1,6 +1,24 @@
 import request from "@/router/axios";
 import axios from "axios";
 
+//获取防逆流时间段设置详情
+export function getAntiInfo(data) {
+  return request({
+    url: "/admin/antiReflux/info",
+    method: "get",
+    params: data,
+  });
+}
+
+// 保存防逆流时间段设置
+export function saveAntiTimeSetting(data) {
+  return request({
+    url: "/admin/antiReflux/operate",
+    method: "post",
+    data,
+  });
+}
+
 // 清空收益数据
 export function clearProfits(data) {
   return request({
