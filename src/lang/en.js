@@ -2844,7 +2844,7 @@ export default {
 
     batteryStatus1: "Constant current charging",
     batteryStatus2: "Constant voltage charging",
-    batteryStatus3: "Floating charge",
+    batteryStatus3: "Floating charging",
     batteryStatus4: "Fully Charged",
     batteryStatus5: "Discharging",
     batteryStatus6: "Forced Charging",

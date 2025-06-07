@@ -1188,7 +1188,6 @@ export default {
             this.userRenameDialogVisible = false;
             // 关键：更新设备列表
             this.getData();
-            this.selectedRow = {};
           } else {
             this.$message.error(this.$t("common.savefailed"));
           }
@@ -1233,7 +1232,6 @@ export default {
             this.installerRenameDialogVisible = false;
             // 关键：更新设备列表
             this.getData();
-            this.selectedRow = {};
           } else {
             this.$message.error(this.$t("common.savefailed"));
           }
