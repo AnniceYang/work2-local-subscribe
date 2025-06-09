@@ -19,6 +19,15 @@ export function saveAntiTimeSetting(data) {
   });
 }
 
+// 恢复默认防逆流时间段设置
+export function saveDefaultAnti(data) {
+  return request({
+    url: "/admin/antiReflux/restoreDefault",
+    method: "post",
+    data,
+  });
+}
+
 // 清空收益数据
 export function clearProfits(data) {
   return request({

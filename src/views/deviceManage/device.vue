@@ -816,7 +816,7 @@
 
         <!-- 按钮组 -->
         <span slot="footer" class="dialog-footer">
-          <el-button @click="resetLimitExportSettings">{{
+          <el-button @click="handleResetLimitExport">{{
             $t("common.reset")
           }}</el-button>
           <el-button @click="limitExportDialogVisible = false">{{
@@ -937,6 +937,7 @@ import {
   editDevice,
   getAntiInfo,
   saveAntiTimeSetting,
+  saveDefaultAnti,
 } from "@/api/device";
 import QrCode from "@/components/QrCode/index.vue";
 import DeviceForm from "./components/deviceForm.vue";
@@ -1307,12 +1308,30 @@ export default {
         this.limitExport.timeJson.splice(index, 1);
       }
     },
-    // 重置设置（默认关闭 + 一段空时间）
+    // 用于弹窗初次打开的初始化UI（默认关闭 + 一段空时间）
     resetLimitExportSettings() {
       this.limitExport = {
         onOff: 0,
         timeJson: [{ start: "00:00", end: "00:00" }],
       };
+    },
+
+    // 重置及接口保存
+    handleResetLimitExport() {
+      const payload = {
+        deviceId: this.selectedRow.id,
+        iddAddr: "",
+        userId: 0,
+      };
+
+      saveDefaultAnti(payload)
+        .then(() => {
+          this.$message.success(this.$t("common.resetSuccess"));
+          this.limitExportDialogVisible = false;
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.resetFailed"));
+        });
     },
 
     // 保存设置并提交接口

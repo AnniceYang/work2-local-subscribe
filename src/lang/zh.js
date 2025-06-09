@@ -1,5 +1,7 @@
 export default {
   common: {
+    resetSuccess: "重置成功",
+    resetFailed: "重置失败",
     noUserbind: "没有绑定用户，无法修改设备名",
     noInstallbind: "没有绑定安装商，无法修改设备名",
     vppJoinAlarm: "此设备受Evergen控制，您无法操作设备.",

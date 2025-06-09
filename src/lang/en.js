@@ -1,5 +1,8 @@
 export default {
   common: {
+    resetSuccess: "Reset successful",
+    resetFailed: "Reset failed",
+
     noUserbind: "No user bound. Rename not allowed.",
     noInstallbind: "No installer bound. Rename not allowed.",
 
