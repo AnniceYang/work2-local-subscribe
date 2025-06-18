@@ -478,8 +478,22 @@
                 <el-button type="text" @click="handleStatistics(scope.row)">
                   {{ $t("deviceManage.details") }}
                 </el-button>
+                <el-button
+                  type="text"
+                  @click="openUserSettingDialog(scope.row)"
+                  v-if="permissions.userSettings"
+                >
+                  {{ $t("deviceManage.userSettings") }}
+                </el-button>
                 <el-button type="text" @click="handleRealTime(scope.row)">
                   {{ $t("deviceManage.operationParameters") }}
+                </el-button>
+                <el-button
+                  type="text"
+                  @click="handleSelfCheck(scope.row.id, scope.row.sn)"
+                  v-if="permissions.deviceSelfcheck"
+                >
+                  {{ $t("common.deviceSelfcheck") }}
                 </el-button>
               </div>
 
@@ -569,7 +583,7 @@
                   {{ $t("deviceManage.batterySettings") }}
                 </el-button>
               </el-col>
-              <el-col>
+              <el-col v-if="isAdmin">
                 <el-button
                   class="dialog-button"
                   type="primary"
@@ -579,7 +593,7 @@
                   {{ $t("deviceManage.generatorSettings") }}
                 </el-button>
               </el-col>
-              <el-col v-if="isAdmin">
+              <el-col>
                 <el-button
                   class="dialog-button"
                   type="primary"

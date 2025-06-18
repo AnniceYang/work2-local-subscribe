@@ -21,6 +21,10 @@
           $t("deviceManage.batteryParameters")
         }}</el-menu-item>
 
+        <el-menu-item index="10" v-if="isAdmin">{{
+          $t("deviceManage.batterySettingInfo")
+        }}</el-menu-item>
+
         <el-menu-item index="11" v-if="isAdmin">{{
           $t("deviceManage.scheduledSettings")
         }}</el-menu-item>
@@ -2726,6 +2730,43 @@
               </div>
             </el-descriptions-item>
             <el-descriptions-item
+              :label="$t('deviceManage.antiBackflowPowerPercentage')"
+              v-if="
+                systemSetIsDisplay(
+                  'advancedSetObj',
+                  'antiBackflowPowerPercentage'
+                )
+              "
+            >
+              <div style="display: flex">
+                <el-input
+                  v-model="
+                    systemSet.advancedSetObj.antiBackflowPowerPercentageVal
+                  "
+                  :placeholder="$t('common.inputPrompt')"
+                >
+                  <template slot="append">%</template>
+                </el-input>
+                <el-button
+                  v-if="
+                    systemSetBtnIsDisplay(
+                      'advancedSetObj',
+                      'antiBackflowPowerPercentage'
+                    )
+                  "
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'antiBackflowPowerPercentage',
+                      systemSet.advancedSetObj.antiBackflowPowerPercentageVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+            <el-descriptions-item
               :label="$t('deviceManage.systemModeSettings')"
               v-if="systemSetIsDisplay('advancedSetObj', 'systemModeSet')"
             >
@@ -3178,42 +3219,6 @@
                       1,
                       15,
                       systemSet.advancedSetObj.lowerLimitOfGridConnectedSocVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.electricityMeterCT')"
-              v-if="systemSetIsDisplay('advancedSetObj', 'electricityMeterCt')"
-            >
-              <div style="display: flex">
-                <el-select
-                  v-model="systemSet.advancedSetObj.electricityMeterCtVal"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option label="NULL" value="0" />
-                  <el-option
-                    :label="$t('deviceManage.electricityMeter')"
-                    value="1"
-                  />
-                  <el-option label="CT" value="2" />
-                </el-select>
-                <el-button
-                  v-if="
-                    systemSetBtnIsDisplay(
-                      'advancedSetObj',
-                      'electricityMeterCt'
-                    )
-                  "
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'electricityMeterCt',
-                      systemSet.advancedSetObj.electricityMeterCtVal
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -5638,38 +5643,7 @@
                 >
               </div>
             </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.antiBackflowPowerPercentage')"
-              v-if="
-                systemSetIsDisplay('otherSetObj', 'antiBackflowPowerPercentage')
-              "
-            >
-              <div style="display: flex">
-                <el-input
-                  v-model="systemSet.otherSetObj.antiBackflowPowerPercentageVal"
-                  :placeholder="$t('common.inputPrompt')"
-                >
-                  <template slot="append">%</template>
-                </el-input>
-                <el-button
-                  v-if="
-                    systemSetBtnIsDisplay(
-                      'otherSetObj',
-                      'antiBackflowPowerPercentage'
-                    )
-                  "
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'antiBackflowPowerPercentage',
-                      systemSet.otherSetObj.antiBackflowPowerPercentageVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
+
             <el-descriptions-item
               :label="$t('deviceManage.maximumOutputPowerPercentage')"
               v-if="
@@ -7734,6 +7708,39 @@
               </div>
             </el-descriptions-item>
             <el-descriptions-item
+              :label="$t('deviceManage.electricityMeterCT')"
+              v-if="systemSetIsDisplay('otherSetObj', 'electricityMeterCt')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.electricityMeterCtVal"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option label="NULL" value="0" />
+                  <el-option
+                    :label="$t('deviceManage.electricityMeter')"
+                    value="1"
+                  />
+                  <el-option label="CT" value="2" />
+                </el-select>
+                <el-button
+                  v-if="
+                    systemSetBtnIsDisplay('otherSetObj', 'electricityMeterCt')
+                  "
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'electricityMeterCt',
+                      systemSet.otherSetObj.electricityMeterCtVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+            <el-descriptions-item
               :label="$t('deviceManage.emptyElectricityMeterEnergy')"
               v-if="
                 systemSetIsDisplay('otherSetObj', 'emptyElectricityMeterEnergy')
@@ -8228,6 +8235,34 @@
                     handleSave(
                       'HM_0X03_448',
                       systemSet.otherSetObj.HM_0X03_448Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_564')"
+              v-if="systemSetIsDisplay('otherSetObj', 'HM_0X03_564')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.HM_0X03_564Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('deviceManage.model6k')" value="0" />
+                  <el-option :label="$t('deviceManage.model5k')" value="1" />
+                </el-select>
+                <el-button
+                  v-if="systemSetBtnIsDisplay('otherSetObj', 'HM_0X03_564')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'HM_0X03_564',
+                      systemSet.otherSetObj.HM_0X03_564Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11099,6 +11134,339 @@
                   : $t("deviceManage.nothing")
               }}</el-descriptions-item
             >
+          </el-descriptions>
+        </el-card>
+      </template>
+
+      <template v-else-if="activeIndex === '10'">
+        <el-card style="margin-top: 10px">
+          <el-descriptions
+            :title="$t('deviceManage.batterySettingInfo')"
+            :column="3"
+            border
+          >
+              <el-descriptions-item :label="$t('deviceManage.HM_0X03_4679')">
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_4679Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option :label="$t('deviceManage.close')" value="0" />    
+                               
+                  <el-option :label="$t('deviceManage.open')" value="1" />      
+                           
+                </el-select>
+                               
+                <el-button
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_4679',
+                      systemSet.page10AllObj.HM_0X03_4679Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_4682')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_4682')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_4682Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option :label="$t('deviceManage.open')" value="0" />      
+                             
+                  <el-option :label="$t('deviceManage.close')" value="1" />    
+                             
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_4682')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_4682',
+                      systemSet.page10AllObj.HM_0X03_4682Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_4683')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_4683')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_4683Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option :label="$t('deviceManage.open')" value="0" />      
+                             
+                  <el-option :label="$t('deviceManage.close')" value="1" />    
+                             
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_4683')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_4683',
+                      systemSet.page10AllObj.HM_0X03_4683Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_4718')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_4718')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_4718Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option :label="$t('deviceManage.allow')" value="0" />    
+                               
+                  <el-option :label="$t('deviceManage.notallow')" value="1" />  
+                               
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_4718')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_4718',
+                      systemSet.page10AllObj.HM_0X03_4718Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_4719')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_4719')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_4719Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option :label="$t('deviceManage.allow')" value="0" />    
+                               
+                  <el-option :label="$t('deviceManage.notallow')" value="1" />  
+                               
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_4719')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_4719',
+                      systemSet.page10AllObj.HM_0X03_4719Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_60003')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_60003')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_60003Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option
+                    :label="$t('deviceManage.cancelSleep')"
+                    value="0"
+                  />
+                                   
+                  <el-option :label="$t('deviceManage.forceSleep')" value="1" />
+                                 
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_60003')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_60003',
+                      systemSet.page10AllObj.HM_0X03_60003Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_60006')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_60006')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_60006Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                   
+                  <el-option :label="$t('deviceManage.openDevice')" value="1" />
+                                   
+                  <el-option
+                    :label="$t('deviceManage.shutdownDevice')"
+                    value="2"
+                  />
+                                 
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_60006')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_60006',
+                      systemSet.page10AllObj.HM_0X03_60006Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_60015')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_60015')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_60015Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option label="0" value="0" />                  
+                  <el-option :label="$t('deviceManage.clearFault')" value="1" />
+                                 
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_60015')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_60015',
+                      systemSet.page10AllObj.HM_0X03_60015Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
+                       
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_60016')"
+              v-if="batterySetInfoIsDisplay('page10AllObj', 'HM_0X03_60016')"
+            >
+                           
+              <div style="display: flex">
+                               
+                <el-select
+                  v-model="systemSet.page10AllObj.HM_0X03_60016Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                                    <el-option label="0" value="0" />          
+                         
+                  <el-option :label="$t('deviceManage.confirm')" value="111" />
+                                 
+                </el-select>
+                               
+                <el-button
+                  v-if="batterySetInfoIsSet('page10AllObj', 'HM_0X03_60016')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave10(
+                      'HM_0X03_60016',
+                      systemSet.page10AllObj.HM_0X03_60016Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+                             
+              </div>
+                         
+            </el-descriptions-item>
           </el-descriptions>
         </el-card>
       </template>
@@ -17053,6 +17421,7 @@ import {
   batterySetCustom,
   updateEnable,
   savePage11ConfigData,
+  savePage10ConfigData,
   qryDevice,
 } from "@/api/device";
 import SelfTest from "./selfTest.vue";
@@ -17498,6 +17867,7 @@ export default {
         quarterFourObj: {},
         hourSettingObj: {},
         modeSettingObj: {},
+        page10AllObj: {},
         page15AllObj: {},
       },
     };
@@ -17549,8 +17919,6 @@ export default {
     },
 
     handleSaveWithValidation(key, value, min, max, comparisonValue = null) {
-      
-
       value = parseFloat(value);
       const epsilon = 0.00001; // Small tolerance for floating-point precision
 
@@ -17605,8 +17973,6 @@ export default {
     },
 
     saveEnableSettings() {
-    
-
       const sendData = {
         deviceId: this.deviceInfo.id,
         paramSetList: [
@@ -17629,8 +17995,6 @@ export default {
     },
 
     saveBatteryParameter(parameterKey) {
-     
-
       const sendData = {
         deviceId: this.deviceInfo.id,
         paramSetList: [
@@ -17652,8 +18016,6 @@ export default {
     },
 
     saveCustomParameters(parameterNumber) {
-    
-
       const sendData = {
         deviceId: this.deviceInfo.id,
         paramSetList: [
@@ -17720,8 +18082,6 @@ export default {
     },
 
     saveTemperatureSetting(key) {
-    
-
       const value = this.formData[key];
       const sendData = {
         deviceId: this.deviceInfo.id,
@@ -17748,8 +18108,6 @@ export default {
     },
 
     saveVoltageHysteresisSettings() {
-     
-
       const sendData = {
         deviceId: this.deviceInfo.id,
         overvoltageHysteresisVoltage:
@@ -17761,7 +18119,6 @@ export default {
     },
 
     batteryUpgrade(data, key) {
-    
       const {
         deviceId,
         lowTemperature,
@@ -17824,9 +18181,42 @@ export default {
         });
     },
 
+    //HM6 page10保存设置
+    handleSave10(key, val) {
+      if (
+        this.systemSet.otherSetObj.countryCodeVal === "7" &&
+        key !== "countryCode"
+      ) {
+        this.$message.info(this.$t("common.cannotBeChanged"));
+        return;
+      }
+      const sendData = {
+        deviceId: this.deviceInfo.id,
+        paramSetList: [{ dataVal: val, key: key }],
+      };
+      this.savePage10ConfigSettings(sendData);
+    },
+
+    savePage10ConfigSettings(sendData) {
+      console.log("Sending page10 config data to backend: ", sendData);
+
+      savePage10ConfigData(sendData)
+        .then((response) => {
+          console.log("Config Page10 settings saved: ", response);
+
+          // Update the front-end input values if needed
+          // ...
+
+          this.$message.success(this.$t("common.savesuccessfully"));
+        })
+        .catch((error) => {
+          console.error("Error saving config settings: ", error);
+          this.$message.error(this.$t("common.savefailed"));
+        });
+    },
+
     //HM12 page11增加的参数保存限制
     validateAndSave(key, value, min, max) {
-     
       if (value < min || value > max) {
         this.$message.error(`${this.$t("common.inputPrompt")} ${min}-${max}%`);
         return;
@@ -17836,7 +18226,6 @@ export default {
     },
 
     handleSave11(key, val) {
-      
       if (
         this.systemSet.otherSetObj.countryCodeVal === "7" &&
         key !== "countryCode"
@@ -17854,7 +18243,6 @@ export default {
     savePage11ConfigSettings(sendData) {
       console.log("Sending page11 config data to backend: ", sendData);
 
-      
       savePage11ConfigData(sendData)
         .then((response) => {
           console.log("Config Page11 settings saved: ", response);
@@ -17873,7 +18261,6 @@ export default {
     saveConfigSettings(sendData) {
       console.log("Sending config data to backend: ", sendData);
 
-   
       saveConfigData(sendData)
         .then((response) => {
           console.log("Config settings saved: ", response);
@@ -17890,8 +18277,6 @@ export default {
     },
 
     handleSave(key, val) {
-      
-
       if (
         this.systemSet.otherSetObj.countryCodeVal === "7" &&
         key !== "countryCode"
@@ -17924,8 +18309,6 @@ export default {
     },
 
     handleConfigSave(key, val) {
-      
-
       if (
         this.systemSet.otherSetObj.countryCodeVal === "7" &&
         key !== "countryCode"
@@ -18007,11 +18390,13 @@ export default {
             console.log("page11 messageInfo:", parsedVal);
           } else if (this.activeIndex === "15" && messageInfo.valType === 15) {
             console.log("page15 messageInfo:", parsedVal);
+          } else if (this.activeIndex === "10" && messageInfo.valType === 10) {
+            console.log("page10 messageInfo:", parsedVal);
           }
 
           // Handle data updates when conditions are met
           if (
-            ["0", "11", "13", "15"].includes(this.activeIndex) &&
+            ["0", "10", "11", "13", "15"].includes(this.activeIndex) &&
             messageInfo.valType === Number(this.activeIndex)
           ) {
             this.loading = false;
@@ -18209,6 +18594,87 @@ export default {
     },
 
     timeSettingIsSet(key1, key2) {
+      let role = this.userInfo.roles[0];
+      if (role == "1") {
+        if (this.subList[key1][key2 + "canSet"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "2") {
+        if (this.subList[key1][key2 + "installerCanSet"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "3") {
+        if (this.subList[key1][key2 + "consumerCanSet"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "4") {
+        if (this.subList[key1][key2 + "installerCanSet"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "5") {
+        if (this.subList[key1][key2 + "canSet"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      return true;
+    },
+
+    //电池设置信息配置
+    batterySetInfoIsDisplay(key1, key2) {
+      let role = this.userInfo.roles[0];
+      if (role == "1") {
+        if (this.subList[key1][key2 + "isShow"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "2") {
+        if (this.subList[key1][key2 + "installerIsShow"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "3") {
+        if (this.subList[key1][key2 + "consumerIsShow"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "4") {
+        if (this.subList[key1][key2 + "installerIsShow"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      if (role == "5") {
+        if (this.subList[key1][key2 + "isShow"]) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      return true;
+    },
+
+    batterySetInfoIsSet(key1, key2) {
       let role = this.userInfo.roles[0];
       if (role == "1") {
         if (this.subList[key1][key2 + "canSet"]) {

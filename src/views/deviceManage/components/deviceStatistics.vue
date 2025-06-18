@@ -318,6 +318,22 @@
                     >
                   </div>
 
+                  <!-- 左下角 PV1 -->
+                  <div class="flow-item bottom-left">
+                    <span class="flow-text">PV1</span>
+                    <span class="flow-value"
+                      >{{ energyFlowData.pv1Power }} W</span
+                    >
+                  </div>
+
+                  <!-- 右下角 PV2 -->
+                  <div class="flow-item bottom-right">
+                    <span class="flow-text">PV2</span>
+                    <span class="flow-value"
+                      >{{ energyFlowData.pv2Power }} W</span
+                    >
+                  </div>
+
                   <!-- 图片 -->
                   <img
                     :src="currentGif"
@@ -1781,6 +1797,33 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.flow-item {
+  position: absolute;
+  font-size: 18px; /* 默认字体放大 */
+  font-weight: 500;
+}
+
+.flow-item.bottom-left,
+.flow-item.bottom-right {
+  .flow-text {
+    font-size: 16px; // 字体比默认的13px大
+  }
+
+  .flow-value {
+    font-size: 16px; // 数值比默认的12px大
+  }
+}
+
+.flow-item.bottom-left {
+  bottom: 10px;
+  left: 10px;
+}
+
+.flow-item.bottom-right {
+  bottom: 10px;
+  right: 10px;
+}
+
 .export-container {
   position: relative;
   margin-top: 20px;

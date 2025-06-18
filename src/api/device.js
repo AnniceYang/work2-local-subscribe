@@ -365,7 +365,7 @@ export function qryPage11ConfigDataShow(query) {
   });
 }
 
-// 单相-定时设置配置以及澳洲选配电表配置-新增或修改
+// 单相-定时设置配置以及澳洲选配电表配置以及电池设置Info-新增或修改
 export function Page11ConfigModify(data) {
   return request({
     url: "/admin/config/hm6/modify",
@@ -462,6 +462,33 @@ export function savePage48ConfigData(data) {
 export function savePage49ConfigData(data) {
   return request({
     url: "/admin/param/set/updatePage49",
+    method: "post",
+    data,
+  });
+}
+
+// 保存三相系统的BCU研发设定 50
+export function savePage50ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage50",
+    method: "post",
+    data,
+  });
+}
+
+// 保存三相系统的BMS研发设定 51
+export function savePage51ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage51",
+    method: "post",
+    data,
+  });
+}
+
+// 保存Page10电池设置信息设置
+export function savePage10ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage10",
     method: "post",
     data,
   });
