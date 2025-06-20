@@ -100,13 +100,20 @@ export default {
             this.$t("deviceManage.electricitySalesRevenue"),
             this.$t("deviceManage.totalRevenue"),
           ],
+          type: "scroll",
+          top: 0,
+          textStyle: {
+            fontSize: 12,
+            width: 80, // 设置宽度，便于换行
+            overflow: "break", // 强制英文自动换行
+          },
         },
         tooltip: {
           trigger: "axis",
         },
         grid: {
-          top: 20,
-          bottom: 35,
+          top: 75,
+          bottom: 30,
           right: 10,
           left: 50,
         },

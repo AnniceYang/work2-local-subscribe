@@ -1,5 +1,9 @@
 export default {
   common: {
+    antiBackflowRange: "Please enter a value between 0 and 150",
+    antiBackflowWarning:
+      "If the value is greater than 100%, it only takes effect when 'AC coupling' is enabled",
+
     resetSuccess: "Reset successful",
     resetFailed: "Reset failed",
 
@@ -472,6 +476,15 @@ export default {
     alarmInfo: "Alarm Info",
     snCode: "SN code",
   },
+  weekdays: {
+    monday: "Monday",
+    tuesday: "Tuesday",
+    wednesday: "Wednesday",
+    thursday: "Thursday",
+    friday: "Friday",
+    saturday: "Saturday",
+    sunday: "Sunday",
+  },
 
   //三相系统配置中文
   threePhase: {
@@ -810,6 +823,7 @@ export default {
     //V2.3
     TP_0X04_1081: "Battery maintenance status",
     TP_0X04_1045: "CPU1 software version mismatch ID",
+    noDifference: "No difference",
     TP_0X04_1046: "CPU2 software version mismatch ID",
     TP_0X04_1056: "AC auxiliary power status",
     ACpower0: "AC auxiliary power ON",
@@ -959,6 +973,7 @@ export default {
     TP_0X04_4131: "Sample battery current 1",
     TP_0X04_4132: "Sample battery current 2",
     TP_0X04_4133: "BMS1 upgrade status",
+    notUpgraded: "Not upgraded",
     TP_0X04_4134: "BMS2 upgrade status",
     TP_0X04_4135: "BMS3 upgrade status",
     TP_0X04_4136: "BMS4 upgrade status",
@@ -1127,9 +1142,11 @@ export default {
     TP_0X04_5702: "ENV temperature",
     TP_0X04_5703: "Maximum allowable charging current",
     TP_0X04_5704: "Maximum allowable discharge current",
-    TP_0X04_5705: "Battery Working Status",
-    batteryWork1: "Battery Not Working",
-    batteryWork2: "Battery Working Normally",
+    TP_0X04_5705: "Battery Operating Status",
+    batteryWork0: "Charge and Discharge Allowed",
+    batteryWork1: "Charging and Discharging Prohibited",
+    batteryWork2: "Charging Allowed, Discharging Prohibited",
+    batteryWork3: "Discharging Allowed, Charging Prohibited",
 
     TP_0X04_5713: "BMS SolfVer",
     TP_0X04_5714: "Fan state",
@@ -1199,6 +1216,8 @@ export default {
     TP_0X03_53: "Bluetooth Connect Status",
     TP_0X03_54: "App Start",
     TP_0X03_55: "Buzzer Response Time",
+    alarmAlwaysOn: "Always On",
+    TP_0X03_55Tip: "Enter 0~60, where 60 means always on",
     TP_0X03_56: "USB Setting",
     TP_0X03_57: "Clear Meter Energy",
     TP_0X03_58: "Self-check Enable",
@@ -2141,7 +2160,11 @@ export default {
     protocolAddress158: "Total Self-Use Elec Percentage",
     protocolAddress159: "Total On-Grid Elec Percentage",
     PROTOCOL_ADDR_250: "Battery charging voltage",
-    protocolAddress194: "Australian IEEE standard",
+    protocolAddress194: "Meter Model",
+    noMeter: "None",
+    meter1: "YADA",
+    meter2: "Catch",
+    meter3: "CHINT",
 
     protocolAddress313: "Cell over discharge protection",
     protocolAddress358: "Power down voltage",
@@ -3466,7 +3489,11 @@ export default {
     protocolAddress159: "Total On-Grid Elec Percentage",
     PROTOCOL_ADDR_250: "Battery charging voltage",
     wifiStrength: "WiFi Strength",
-    protocolAddress194: "Australian IEEE standard",
+    protocolAddress194: "Meter Model",
+    noMeter: "None",
+    meter1: "YADA",
+    meter2: "Catch",
+    meter3: "CHINT",
 
     protocolAddress313: "Cell over discharge protection",
     protocolAddress358: "Power down voltage",
@@ -4261,6 +4288,7 @@ export default {
     //V2.3
     TP_0X04_1081: "Battery maintenance status",
     TP_0X04_1045: "CPU1 software version mismatch ID",
+    noDifference: "No difference",
     TP_0X04_1046: "CPU2 software version mismatch ID",
     TP_0X04_1056: "AC auxiliary power status",
 
@@ -4409,6 +4437,7 @@ export default {
     TP_0X04_4131: "Sample battery current 1",
     TP_0X04_4132: "Sample battery current 2",
     TP_0X04_4133: "BMS1 upgrade status",
+    notUpgraded: "Not upgraded",
     TP_0X04_4134: "BMS2 upgrade status",
     TP_0X04_4135: "BMS3 upgrade status",
     TP_0X04_4136: "BMS4 upgrade status",
@@ -4571,9 +4600,11 @@ export default {
     TP_0X04_5702: "ENV temperature",
     TP_0X04_5703: "Maximum allowable charging current",
     TP_0X04_5704: "Maximum allowable discharge current",
-    TP_0X04_5705: "Battery Working Status",
-    batteryWork1: "Battery Not Working",
-    batteryWork2: "Battery Working Normally",
+    TP_0X04_5705: "Battery Operating Status",
+    batteryWork0: "Charge and Discharge Allowed",
+    batteryWork1: "Charging and Discharging Prohibited",
+    batteryWork2: "Charging Allowed, Discharging Prohibited",
+    batteryWork3: "Discharging Allowed, Charging Prohibited",
 
     TP_0X04_5713: "BMS SolfVer",
     TP_0X04_5714: "Fan state",
@@ -4639,6 +4670,8 @@ export default {
     TP_0X03_53: "Bluetooth Connect Status",
     TP_0X03_54: "App Start",
     TP_0X03_55: "Buzzer Response Time",
+    alarmAlwaysOn: "Always On",
+    TP_0X03_55Tip: "Enter 0~60, where 60 means always on",
     TP_0X03_56: "USB Setting",
     TP_0X03_57: "Clear Meter Energy",
     TP_0X03_58: "Self-check Enable",

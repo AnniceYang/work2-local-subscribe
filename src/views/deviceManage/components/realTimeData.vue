@@ -2739,14 +2739,18 @@
               "
             >
               <div style="display: flex">
-                <el-input
-                  v-model="
-                    systemSet.advancedSetObj.antiBackflowPowerPercentageVal
-                  "
-                  :placeholder="$t('common.inputPrompt')"
-                >
-                  <template slot="append">%</template>
-                </el-input>
+                <el-tooltip content="Range: 0-150%" placement="top">
+                  <el-input
+                    v-model="
+                      systemSet.advancedSetObj.antiBackflowPowerPercentageVal
+                    "
+                    :placeholder="$t('common.inputPrompt')"
+                    style="width: 100%"
+                  >
+                    <template slot="append">%</template>
+                  </el-input>
+                </el-tooltip>
+
                 <el-button
                   v-if="
                     systemSetBtnIsDisplay(
@@ -2756,12 +2760,7 @@
                   "
                   type="text"
                   style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'antiBackflowPowerPercentage',
-                      systemSet.advancedSetObj.antiBackflowPowerPercentageVal
-                    )
-                  "
+                  @click="handleAntiBackflowSave"
                   >{{ $t("common.save") }}</el-button
                 >
               </div>
@@ -7776,10 +7775,7 @@
             </el-descriptions-item>
             <el-descriptions-item
               :label="$t('deviceManage.protocolAddress194')"
-              v-if="
-                systemSetIsDisplay('otherSetObj', 'protocolAddress194') &&
-                systemSet.otherSetObj.countryCodeVal == '3'
-              "
+              v-if="systemSetIsDisplay('otherSetObj', 'protocolAddress194')"
             >
               <div style="display: flex">
                 <el-select
@@ -7787,8 +7783,10 @@
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
-                  <el-option :label="$t('deviceManage.prohibit')" value="1" />
-                  <el-option :label="$t('deviceManage.enable')" value="2" />
+                  <el-option :label="$t('deviceManage.noMeter')" value="0" />
+                  <el-option :label="$t('deviceManage.meter1')" value="1" />
+                  <el-option :label="$t('deviceManage.meter2')" value="2" />
+                  <el-option :label="$t('deviceManage.meter3')" value="3" />
                 </el-select>
                 <el-button
                   v-if="
@@ -11150,7 +11148,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_4679Val"
+                  v-model="subList.page10AllObj.HM_0X03_4679Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11167,7 +11165,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_4679',
-                      systemSet.page10AllObj.HM_0X03_4679Val
+                      subList.page10AllObj.HM_0X03_4679Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11185,7 +11183,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_4682Val"
+                  v-model="subList.page10AllObj.HM_0X03_4682Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11203,7 +11201,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_4682',
-                      systemSet.page10AllObj.HM_0X03_4682Val
+                      subList.page10AllObj.HM_0X03_4682Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11221,7 +11219,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_4683Val"
+                  v-model="subList.page10AllObj.HM_0X03_4683Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11239,7 +11237,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_4683',
-                      systemSet.page10AllObj.HM_0X03_4683Val
+                      subList.page10AllObj.HM_0X03_4683Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11257,7 +11255,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_4718Val"
+                  v-model="subList.page10AllObj.HM_0X03_4718Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11275,7 +11273,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_4718',
-                      systemSet.page10AllObj.HM_0X03_4718Val
+                      subList.page10AllObj.HM_0X03_4718Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11293,7 +11291,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_4719Val"
+                  v-model="subList.page10AllObj.HM_0X03_4719Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11311,7 +11309,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_4719',
-                      systemSet.page10AllObj.HM_0X03_4719Val
+                      subList.page10AllObj.HM_0X03_4719Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11329,7 +11327,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_60003Val"
+                  v-model="subList.page10AllObj.HM_0X03_60003Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11350,7 +11348,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_60003',
-                      systemSet.page10AllObj.HM_0X03_60003Val
+                      subList.page10AllObj.HM_0X03_60003Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11368,7 +11366,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_60006Val"
+                  v-model="subList.page10AllObj.HM_0X03_60006Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11389,7 +11387,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_60006',
-                      systemSet.page10AllObj.HM_0X03_60006Val
+                      subList.page10AllObj.HM_0X03_60006Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11407,7 +11405,7 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_60015Val"
+                  v-model="subList.page10AllObj.HM_0X03_60015Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
@@ -11423,7 +11421,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_60015',
-                      systemSet.page10AllObj.HM_0X03_60015Val
+                      subList.page10AllObj.HM_0X03_60015Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -11441,12 +11439,11 @@
               <div style="display: flex">
                                
                 <el-select
-                  v-model="systemSet.page10AllObj.HM_0X03_60016Val"
+                  v-model="subList.page10AllObj.HM_0X03_60016Val"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
                 >
-                                    <el-option label="0" value="0" />          
-                         
+                  <el-option label="0" value="0" />                  
                   <el-option :label="$t('deviceManage.confirm')" value="111" />
                                  
                 </el-select>
@@ -11458,7 +11455,7 @@
                   @click="
                     handleSave10(
                       'HM_0X03_60016',
-                      systemSet.page10AllObj.HM_0X03_60016Val
+                      subList.page10AllObj.HM_0X03_60016Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button
@@ -12899,10 +12896,19 @@
               v-if="timeSettingIsDisplay('quarterOneObj', 'HM6_0X03_130')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterOneObj.HM6_0X03_130Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterOneObj', 'HM6_0X03_130')"
                   type="text"
@@ -12922,10 +12928,19 @@
               v-if="timeSettingIsDisplay('quarterOneObj', 'HM6_0X03_131')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterOneObj.HM6_0X03_131Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterOneObj', 'HM6_0X03_131')"
                   type="text"
@@ -13396,10 +13411,19 @@
               v-if="timeSettingIsDisplay('quarterTwoObj', 'HM6_0X03_146')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterTwoObj.HM6_0X03_146Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterTwoObj', 'HM6_0X03_146')"
                   type="text"
@@ -13419,10 +13443,19 @@
               v-if="timeSettingIsDisplay('quarterTwoObj', 'HM6_0X03_147')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterTwoObj.HM6_0X03_147Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterTwoObj', 'HM6_0X03_147')"
                   type="text"
@@ -13847,10 +13880,19 @@
               v-if="timeSettingIsDisplay('quarterThreeObj', 'HM6_0X03_160')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterThreeObj.HM6_0X03_160Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterThreeObj', 'HM6_0X03_160')"
                   type="text"
@@ -13874,6 +13916,19 @@
                   v-model="subList.quarterThreeObj.HM6_0X03_161Val"
                   :placeholder="$t('common.inputPrompt')"
                 />
+                <el-select
+                  v-model="subList.quarterThreeObj.HM6_0X03_161Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterThreeObj', 'HM6_0X03_161')"
                   type="text"
@@ -13893,10 +13948,19 @@
               v-if="timeSettingIsDisplay('quarterThreeObj', 'HM6_0X03_162')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterThreeObj.HM6_0X03_162Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterThreeObj', 'HM6_0X03_162')"
                   type="text"
@@ -13916,10 +13980,19 @@
               v-if="timeSettingIsDisplay('quarterThreeObj', 'HM6_0X03_163')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterThreeObj.HM6_0X03_163Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterThreeObj', 'HM6_0X03_163')"
                   type="text"
@@ -14390,10 +14463,19 @@
               v-if="timeSettingIsDisplay('quarterFourObj', 'HM6_0X03_178')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterFourObj.HM6_0X03_178Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterFourObj', 'HM6_0X03_178')"
                   type="text"
@@ -14413,10 +14495,19 @@
               v-if="timeSettingIsDisplay('quarterFourObj', 'HM6_0X03_179')"
             >
               <div style="display: flex">
-                <el-input
+                <el-select
                   v-model="subList.quarterFourObj.HM6_0X03_179Val"
-                  :placeholder="$t('common.inputPrompt')"
-                />
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('weekdays.monday')" value="1" />
+                  <el-option :label="$t('weekdays.tuesday')" value="2" />
+                  <el-option :label="$t('weekdays.wednesday')" value="3" />
+                  <el-option :label="$t('weekdays.thursday')" value="4" />
+                  <el-option :label="$t('weekdays.friday')" value="5" />
+                  <el-option :label="$t('weekdays.saturday')" value="6" />
+                  <el-option :label="$t('weekdays.sunday')" value="7" />
+                </el-select>
                 <el-button
                   v-if="timeSettingIsSet('quarterFourObj', 'HM6_0X03_179')"
                   type="text"
@@ -17905,6 +17996,26 @@ export default {
   },
 
   methods: {
+    handleAntiBackflowSave() {
+      const val = Number(
+        this.systemSet.advancedSetObj.antiBackflowPowerPercentageVal
+      );
+      const acCouplingVal = this.systemSet.otherSetObj.acCouplingVal;
+
+      if (isNaN(val) || val < 0 || val > 150) {
+        this.$message.warning(this.$t("common.antiBackflowRange"));
+        return;
+      }
+
+      if (val > 100 && acCouplingVal !== 2) {
+        this.$message.warning(this.$t("common.antiBackflowWarning"));
+        return;
+      }
+
+      // 通过校验后再调用原本的 handleSave
+      this.handleSave("antiBackflowPowerPercentage", val);
+    },
+
     //stupid request：判断vppJoin
     checkVppControl() {
       const roles = this.$store.state.user.roles || [];

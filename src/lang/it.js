@@ -1,5 +1,9 @@
 export default {
   common: {
+    antiBackflowRange: "Inserisci un valore compreso tra 0 e 150",
+    antiBackflowWarning:
+      "Se il valore supera il 100%, è valido solo quando il 'collegamento in AC' è attivo",
+
     resetSuccess: "Ripristino riuscito",
     resetFailed: "Ripristino fallito",
     noUserbind: "Utente mancante. Impossibile rinominare.",
@@ -471,6 +475,16 @@ export default {
     alarmStatus: "Stato Allarme",
     alarmInfo: "Informazioni Allarme",
   },
+  weekdays: {
+    monday: "Lunedì",
+    tuesday: "Martedì",
+    wednesday: "Mercoledì",
+    thursday: "Giovedì",
+    friday: "Venerdì",
+    saturday: "Sabato",
+    sunday: "Domenica",
+  },
+
   //三相系统配置中文
   threePhase: {
     // Page 41 监控数据
@@ -809,6 +823,7 @@ export default {
     //V2.3
     TP_0X04_1081: "Stato manutenzione batteria",
     TP_0X04_1045: "ID versione software CPU1 diversa",
+    noDifference: "Nessuna differenza",
     TP_0X04_1046: "ID versione software CPU2 diversa",
     TP_0X04_1056: "AC auxiliary power statusStato alimentazione ausiliaria AC",
     ACpower0: "Alimentazione AC attiva",
@@ -958,6 +973,7 @@ export default {
     TP_0X04_4131: "Corrente Batteria Campionamento 1",
     TP_0X04_4132: "Corrente Batteria Campionamento 2",
     TP_0X04_4133: "Stato Aggiornamento BMS1",
+    notUpgraded: "Non aggiornato",
     TP_0X04_4134: "Stato Aggiornamento BMS2",
     TP_0X04_4135: "Stato Aggiornamento BMS3",
     TP_0X04_4136: "Stato Aggiornamento BMS4",
@@ -1129,10 +1145,11 @@ export default {
     TP_0X04_5702: "Temp. ambiente",
     TP_0X04_5703: "Max corrente carica",
     TP_0X04_5704: "Max corrente scarica",
-    TP_0X04_5705: "Stato batteria",
-
-    batteryWork1: "Batteria non attiva",
-    batteryWork2: "Batteria attiva",
+    TP_0X04_5705: "Stato operativo della batteria",
+    batteryWork0: "Carica e scarica consentite",
+    batteryWork1: "Carica e scarica vietate",
+    batteryWork2: "Solo carica consentita",
+    batteryWork3: "Solo scarica consentita",
 
     TP_0X04_5713: "Versione BMS",
     TP_0X04_5714: "Stato ventola",
@@ -1202,6 +1219,8 @@ export default {
     TP_0X03_53: "Connessione Bluetooth",
     TP_0X03_54: "Avvio APP",
     TP_0X03_55: "Tempo Risposta Buzzer",
+    alarmAlwaysOn: "Sempre attivo",
+    TP_0X03_55Tip: "Inserisci 0~60, 60 indica sempre attivo",
     TP_0X03_56: "Operazione USB",
     TP_0X03_57: "Cancella Energia Misuratore",
     TP_0X03_58: "Autotest",
@@ -2145,7 +2164,11 @@ export default {
     protocolAddress158: "% Auto-utilizzo totale",
     protocolAddress159: "% ON-GRID totale",
     PROTOCOL_ADDR_250: "Tensione di carica della batteria",
-    protocolAddress194: "Standard IEEE australiano",
+    protocolAddress194: "Modello del Contatore",
+    noMeter: "Nessuno",
+    meter1: "YADA",
+    meter2: "Catch",
+    meter3: "CHINT",
 
     protocolAddress313: "Protezione da sovrascarica delle celle della batteria",
     protocolAddress358: "Tensione di spegnimento",
@@ -3490,7 +3513,12 @@ export default {
     protocolAddress159: "% ON-GRID totale",
     PROTOCOL_ADDR_250: "Tensione di carica della batteria",
     wifiStrength: "Potenza del segnale WiFi",
-    protocolAddress194: "Standard IEEE in Australia",
+    protocolAddress194: "Modello del Contatore",
+    noMeter: "Nessuno",
+    meter1: "YADA",
+    meter2: "Catch",
+    meter3: "CHINT",
+
     protocolAddress313: "Protezione da sovrascarica delle celle della batteria",
     protocolAddress358: "Tensione di spegnimento",
     protocolAddress195: "Attivazione nella regione australiana",
@@ -4252,6 +4280,7 @@ export default {
     //V2.3
     TP_0X04_1081: "Stato manutenzione batteria",
     TP_0X04_1045: "ID versione software CPU1 diversa",
+    noDifference: "Nessuna differenza",
     TP_0X04_1046: "ID versione software CPU2 diversa",
     TP_0X04_1056: "AC auxiliary power statusStato alimentazione ausiliaria AC",
 
@@ -4385,6 +4414,7 @@ export default {
     TP_0X04_4131: "Corrente Batteria Campionamento 1",
     TP_0X04_4132: "Corrente Batteria Campionamento 2",
     TP_0X04_4133: "Stato Aggiornamento BMS1",
+    notUpgraded: "Non aggiornato",
     TP_0X04_4134: "Stato Aggiornamento BMS2",
     TP_0X04_4135: "Stato Aggiornamento BMS3",
     TP_0X04_4136: "Stato Aggiornamento BMS4",
@@ -4545,7 +4575,11 @@ export default {
     TP_0X04_5702: "Temp. ambiente",
     TP_0X04_5703: "Max corrente carica",
     TP_0X04_5704: "Max corrente scarica",
-    TP_0X04_5705: "Stato batteria",
+    TP_0X04_5705: "Stato operativo della batteria",
+    batteryWork0: "Carica e scarica consentite",
+    batteryWork1: "Carica e scarica vietate",
+    batteryWork2: "Solo carica consentita",
+    batteryWork3: "Solo scarica consentita",
 
     TP_0X04_5713: "Versione BMS",
     TP_0X04_5714: "Stato ventola",
@@ -4608,6 +4642,8 @@ export default {
     TP_0X03_53: "Connessione Bluetooth",
     TP_0X03_54: "Avvio APP",
     TP_0X03_55: "Tempo Risposta Buzzer",
+    alarmAlwaysOn: "Sempre attivo",
+    TP_0X03_55Tip: "Inserisci 0~60, 60 indica sempre attivo",
     TP_0X03_56: "Operazione USB",
     TP_0X03_57: "Cancella Energia Misuratore",
     TP_0X03_58: "Autotest",

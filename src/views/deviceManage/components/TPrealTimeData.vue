@@ -268,18 +268,36 @@
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_57_58')"
                 v-if="CCIsDisplay('41', 'TP_0X04_57_58')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ voListMap["41"]["TP_0X04_57_58"].val }}kWh
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_59_60')"
                 v-if="CCIsDisplay('41', 'TP_0X04_59_60')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ voListMap["41"]["TP_0X04_59_60"].val }}kWh
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_61_62')"
                 v-if="CCIsDisplay('41', 'TP_0X04_61_62')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ voListMap["41"]["TP_0X04_61_62"].val }}kWh
               </el-descriptions-item>
@@ -322,12 +340,24 @@
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_69')"
                 v-if="CCIsDisplay('41', 'TP_0X04_69')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ voListMap["41"]["TP_0X04_69"].val }}%
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_70')"
                 v-if="CCIsDisplay('41', 'TP_0X04_70')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ voListMap["41"]["TP_0X04_70"].val }}%
               </el-descriptions-item>
@@ -335,6 +365,12 @@
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_77')"
                 v-if="CCIsDisplay('41', 'TP_0X04_77')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ voListMap["41"]["TP_0X04_77"].val }}d
               </el-descriptions-item>
@@ -589,13 +625,39 @@
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1032')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1032')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'break-word',
+                  'max-width': '160px', // 稍微放宽一点点，防止中文过早换行
+                  'line-height': '1.2', // 行距更紧凑一点，美观
+                  'text-align': 'left', // label左对齐更整洁
+                }"
+                :content-style="{
+                  'white-space': 'normal',
+                  'word-break': 'break-word',
+                  'line-height': '1.4',
+                }"
               >
-                {{ voListMap["42"]["TP_0X04_1032"].val }}V
+                <div style="white-space: normal; word-break: break-word">
+                  {{ voListMap["42"]["TP_0X04_1032"].val }}V
+                </div>
               </el-descriptions-item>
 
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1033')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1033')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'break-word',
+                  'max-width': '160px', // 稍微放宽一点点，防止中文过早换行
+                  'line-height': '1.2', // 行距更紧凑一点，美观
+                  'text-align': 'left', // label左对齐更整洁
+                }"
+                :content-style="{
+                  'white-space': 'normal',
+                  'word-break': 'break-word',
+                  'line-height': '1.4',
+                }"
               >
                 {{ voListMap["42"]["TP_0X04_1033"].val }}W
               </el-descriptions-item>
@@ -610,6 +672,12 @@
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1035')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1035')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'keep-all',
+                  'max-width': '120px',
+                }"
+                :content-style="{ 'white-space': 'normal' }"
               >
                 {{ controlSourceFilter[voListMap["42"]["TP_0X04_1035"].val] }}
               </el-descriptions-item>
@@ -1756,17 +1824,31 @@
                 :label="$t('threePhase.TP_0X04_1045')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1045')"
               >
-                {{ voListMap["42"]["TP_0X04_1045"].val }}
+                {{
+                  Number(voListMap["42"]["TP_0X04_1045"].val) === 0
+                    ? $t("threePhase.noDifference")
+                    : voListMap["42"]["TP_0X04_1045"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1046')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1046')"
               >
-                {{ voListMap["42"]["TP_0X04_1046"].val }}
+                {{
+                  Number(voListMap["42"]["TP_0X04_1046"].val) === 0
+                    ? $t("threePhase.noDifference")
+                    : voListMap["42"]["TP_0X04_1046"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1056')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1056')"
+                :label-style="{
+                  'white-space': 'normal',
+                  'word-break': 'break-word',
+                  'max-width': '150px',
+                  'line-height': '1.4',
+                }"
               >
                 {{ ACpowerFilter[voListMap["42"]["TP_0X04_1056"].val] }}
               </el-descriptions-item>
@@ -2557,50 +2639,82 @@
                 :label="$t('threePhase.TP_0X04_4133')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4133')"
               >
-                {{ voListMap["44"]["TP_0X04_4133"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4133"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4133"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4134')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4134')"
               >
-                {{ voListMap["44"]["TP_0X04_4134"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4134"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4134"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4135')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4135')"
               >
-                {{ voListMap["44"]["TP_0X04_4135"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4135"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4135"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4136')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4136')"
               >
-                {{ voListMap["44"]["TP_0X04_4136"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4136"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4136"].val
+                }}
               </el-descriptions-item>
 
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4137')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4137')"
               >
-                {{ voListMap["44"]["TP_0X04_4137"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4137"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4137"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4138')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4138')"
               >
-                {{ voListMap["44"]["TP_0X04_4138"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4138"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4138"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4139')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4139')"
               >
-                {{ voListMap["44"]["TP_0X04_4139"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4139"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4139"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4140')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4140')"
               >
-                {{ voListMap["44"]["TP_0X04_4140"].val }}
+                {{
+                  voListMap["44"]["TP_0X04_4140"].val == 0
+                    ? $t("threePhase.notUpgraded")
+                    : voListMap["44"]["TP_0X04_4140"].val
+                }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4141')"
@@ -4192,15 +4306,22 @@
               </el-descriptions-item>
 
               <el-descriptions-item :label="$t('threePhase.TP_0X03_55')">
-                <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_55Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                    v-if="CCIsDisplay('47', 'TP_0X03_55')"
-                    style="width: 100%"
+                <div style="display: flex; align-items: center">
+                  <el-tooltip
+                    class="item"
+                    effect="dark"
+                    :content="$t('threePhase.TP_0X03_55Tip')"
+                    placement="top"
                   >
-                    <template slot="append">Min</template>
-                  </el-input>
+                    <el-input
+                      v-model="settingList['TP_0X03_55Val']"
+                      v-if="CCIsDisplay('47', 'TP_0X03_55')"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template #append>Min</template>
+                    </el-input>
+                  </el-tooltip>
+
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4208,10 +4329,12 @@
                     @click="
                       handleSave1('TP_0X03_55', settingList['TP_0X03_55Val'])
                     "
-                    >{{ $t("common.save") }}</el-button
                   >
+                    {{ $t("common.save") }}
+                  </el-button>
                 </div>
               </el-descriptions-item>
+
               <el-descriptions-item :label="$t('threePhase.TP_0X03_56')">
                 <div style="display: flex">
                   <el-select
@@ -5111,21 +5234,21 @@
                 :label="$t('threePhase.TP_0X03_1045')"
                 v-if="CCIsDisplay('48', 'TP_0X03_1045')"
               >
-                <div style="display: flex">
+                <div style="display: flex; align-items: center">
                   <el-select
                     v-model="settingList['TP_0X03_1045Val']"
                     :placeholder="$t('common.selectPrompt')"
                     style="width: 100%"
                   >
-                    <el-option :label="208" value="208" />
-                    <el-option :label="220" value="220" />
-                    <el-option :label="230" value="230" />
-                    <el-option :label="240" value="240" />
-                    <template slot="append">V</template>
+                    <el-option label="208V" value="208" />
+                    <el-option label="220V" value="220" />
+                    <el-option label="230V" value="230" />
+                    <el-option label="240V" value="240" />
                   </el-select>
+
                   <el-button
                     type="text"
-                    style="margin-left: 5px"
+                    style="margin-left: 8px"
                     v-if="CCIsSetting('48', 'TP_0X03_1045')"
                     @click="
                       handleSave2(
@@ -5133,24 +5256,28 @@
                         settingList['TP_0X03_1045Val']
                       )
                     "
-                    >{{ $t("common.save") }}</el-button
                   >
+                    {{ $t("common.save") }}
+                  </el-button>
                 </div>
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_1046')"
                 v-if="CCIsDisplay('48', 'TP_0X03_1046')"
               >
-                <div style="display: flex">
-                  <el-input
+                <div style="display: flex; align-items: center">
+                  <el-select
                     v-model="settingList['TP_0X03_1046Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                    <template slot="append">Hz</template>
-                  </el-input>
+                    <el-option label="50Hz" value="50" />
+                    <el-option label="60Hz" value="60" />
+                  </el-select>
                   <el-button
                     type="text"
-                    style="margin-left: 5px"
+                    style="margin-left: 8px"
                     v-if="CCIsSetting('48', 'TP_0X03_1046')"
                     @click="
                       handleSave2(
@@ -5158,10 +5285,12 @@
                         settingList['TP_0X03_1046Val']
                       )
                     "
-                    >{{ $t("common.save") }}</el-button
                   >
+                    {{ $t("common.save") }}
+                  </el-button>
                 </div>
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_1047')"
                 v-if="CCIsDisplay('48', 'TP_0X03_1047')"
@@ -6332,7 +6461,7 @@
                   >
                 </div>
               </el-descriptions-item>
-              <!-- <el-descriptions-item
+              <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_1092')"
                 v-if="CCIsDisplay('48', 'TP_0X03_1092')"
               >
@@ -6451,7 +6580,7 @@
                     >{{ $t("common.save") }}</el-button
                   >
                 </div>
-              </el-descriptions-item> -->
+              </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_1096')"
                 v-if="CCIsDisplay('48', 'TP_0X03_1096')"
@@ -7426,11 +7555,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_78')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_78Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7438,20 +7575,30 @@
                     @click="
                       handleSave3('TP_0X03_78', settingList['TP_0X03_78Val'])
                     "
-                    >{{ $t("common.save") }}</el-button
                   >
+                    {{ $t("common.save") }}
+                  </el-button>
                 </div>
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_79')"
                 v-if="CCIsDisplay('49', 'TP_0X03_79')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_79Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7459,10 +7606,12 @@
                     @click="
                       handleSave3('TP_0X03_79', settingList['TP_0X03_79Val'])
                     "
-                    >{{ $t("common.save") }}</el-button
                   >
+                    {{ $t("common.save") }}
+                  </el-button>
                 </div>
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_80')"
                 v-if="CCIsDisplay('49', 'TP_0X03_80')"
@@ -7912,11 +8061,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_94')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_94Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7933,11 +8090,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_95')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_95Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -8396,11 +8561,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_110')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_110Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -8417,11 +8590,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_111')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_111Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -8880,11 +9061,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_126')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_126Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -8901,11 +9090,19 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_127')"
               >
                 <div style="display: flex">
-                  <el-input
+                  <el-select
                     v-model="settingList['TP_0X03_127Val']"
-                    :placeholder="$t('common.inputPrompt')"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
                   >
-                  </el-input>
+                    <el-option :label="$t('weekdays.monday')" value="1" />
+                    <el-option :label="$t('weekdays.tuesday')" value="2" />
+                    <el-option :label="$t('weekdays.wednesday')" value="3" />
+                    <el-option :label="$t('weekdays.thursday')" value="4" />
+                    <el-option :label="$t('weekdays.friday')" value="5" />
+                    <el-option :label="$t('weekdays.saturday')" value="6" />
+                    <el-option :label="$t('weekdays.sunday')" value="7" />
+                  </el-select>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -12390,6 +12587,32 @@
                   </el-button>
                 </div>
               </el-descriptions-item>
+              <el-descriptions-item :label="$t('threePhase.TP_0X03_4719')">
+                <div style="display: flex">
+                  <el-select
+                    v-model="settingList['TP_0X03_4719Val']"
+                    :placeholder="$t('common.selectPrompt')"
+                    v-if="CCIsDisplay('50', 'TP_0X03_4719')"
+                    style="width: 100%"
+                  >
+                    <el-option :label="$t('deviceManage.allow')" value="0" />
+                    <el-option :label="$t('deviceManage.notallow')" value="1" />
+                  </el-select>
+                  <el-button
+                    type="text"
+                    style="margin-left: 5px"
+                    v-if="CCIsSetting('50', 'TP_0X03_4719')"
+                    @click="
+                      handleSave4(
+                        'TP_0X03_4719',
+                        settingList['TP_0X03_4719Val']
+                      )
+                    "
+                  >
+                    {{ $t("common.save") }}
+                  </el-button>
+                </div>
+              </el-descriptions-item>
             </el-descriptions>
           </el-card>
         </template>
@@ -12610,8 +12833,10 @@ export default {
         1: this.$t("threePhase.fuseStatus1"),
       },
       batteryWorkFilter: {
-        0: this.$t("threePhase.batteryWork1"),
-        1: this.$t("threePhase.batteryWork2"),
+        0: this.$t("threePhase.batteryWork0"),
+        1: this.$t("threePhase.batteryWork1"),
+        2: this.$t("threePhase.batteryWork2"),
+        3: this.$t("threePhase.batteryWork3"),
       },
       totalStatusFilter: {
         0: this.$t("threePhase.totalStatus0"),

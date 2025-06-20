@@ -103,14 +103,27 @@ export default {
             this.$t("deviceManage.sellingElectricity"),
             this.$t("deviceManage.buyingElectricity"),
           ],
+          type: "plain", // 使用普通图例，允许自动换行
+          top: 0,
+          itemGap: 10,
+          textStyle: {
+            fontSize: 12,
+            overflow: "break",
+            width: 100, // 控制文字区域宽度，触发换行
+            lineHeight: 16,
+            rich: {
+              overflow: "break", // 强制英文也能换行
+            },
+          },
         },
+
         tooltip: {
           trigger: "axis",
           // formatter: '{b0}<br />负载量：{c0}kWh<br />光伏发电量：{c1}kWh<br />卖电量：{c2}kWh<br />买电量：{c3}kWh'
         },
         grid: {
-          top: 30,
-          bottom: 35,
+          top: 75,
+          bottom: 30,
           right: 10,
           left: 50,
         },

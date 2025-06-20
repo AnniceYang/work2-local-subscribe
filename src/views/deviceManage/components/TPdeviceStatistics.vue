@@ -110,6 +110,18 @@
                   )}49)`"
                   value="tpPage49"
                 ></el-option>
+                <el-option
+                  :label="`${$t('threePhase.BCU_RD_Configuration')}(${$t(
+                    'common.page'
+                  )}50)`"
+                  value="tpPage50"
+                ></el-option>
+                <el-option
+                  :label="`${$t('threePhase.BMS_RD_Configuration')}(${$t(
+                    'common.page'
+                  )}51)`"
+                  value="tpPage51"
+                ></el-option>
 
                 <el-option
                   :label="$t('faultInfo.alarmInfo')"
