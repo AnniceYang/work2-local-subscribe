@@ -83,7 +83,7 @@ export default {
   },
   mounted() {},
   computed: {
-    ...mapGetters(["website", "tagWel"]),
+    ...mapGetters(["website", "tagWel", "language"]),
   },
   methods: {
     handleCommand(command) {

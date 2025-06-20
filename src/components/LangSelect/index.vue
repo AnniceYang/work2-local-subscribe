@@ -46,14 +46,25 @@ export default {
   },
   methods: {
     handleSetLanguage(lang) {
+      // 触发自定义事件传给父组件
+      this.$emit("language-change", lang);
+
+      //设置语言
       this.$i18n.locale = lang;
       this.$store.commit("SET_LANGUAGE", lang);
+      localStorage.setItem("user_lang", lang); // 可选：用于初始化默认语言
+
       // this.$store.dispatch('common/setLanguage', lang)
+      //成功提示
       this.$message({
         message: "Switch Language Success",
         type: "success",
       });
-      window.location.reload();
+
+      // 延迟刷新，确保写入生效
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
     },
     // handleSetLanguage(lang) {
     //   this.$i18n.locale = lang

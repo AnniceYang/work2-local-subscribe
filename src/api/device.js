@@ -294,7 +294,7 @@ export function qryDevicePowerData(query) {
   });
 }
 
-//日志查时间段重复bug
+//日志查bug
 export function bugRecord(data) {
   return request({
     url: "/admin/aaa/save",
