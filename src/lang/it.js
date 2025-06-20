@@ -1506,8 +1506,8 @@ export default {
     TP_0X03_214: "Gestione Uso Abilita",
 
     // V2.6 意大利语简短版
-    BCU_RD_Configuration: "Config BCU R&S",
-    BMS_RD_Configuration: "Config BMS R&S",
+    BCU_RD_Configuration: "Impostazioni utente BCU",
+    BMS_RD_Configuration: "Impostazioni utente BMS",
 
     TP_0X03_4134: "Assegnaz. IP BCU",
     static: "Statico",
@@ -2441,8 +2441,10 @@ export default {
 
     // 单相 V5.2协议新增
     batterySettingInfo: "Info Batteria",
-    HM_0X03_30: "CT Rete Invertito",
-    HM_0X03_31: "CT FV Invertito",
+    HM_0X03_30: "Ramo 1 (Rete) CT Invertito",
+    defaultInstall: "Direz. Installaz. Predef.",
+    ctDiverse: "CT invertito",
+    HM_0X03_31: "Ramo 2 (PV) CT Invertito",
     HM_0X03_564: "Seleziona Modello",
     model6k: "Modello 6K",
     model5k: "Modello 5K",
@@ -3637,8 +3639,10 @@ export default {
 
     // 单相 V5.2协议新增
     batterySettingInfo: "Info Batteria",
-    HM_0X03_30: "CT Rete Invertito",
-    HM_0X03_31: "CT FV Invertito",
+    HM_0X03_30: "Ramo 1 (Rete) CT Invertito",
+    defaultInstall: "Direz. Installaz. Predef.",
+    ctDiverse: "CT invertito",
+    HM_0X03_31: "Ramo 2 (PV) CT Invertito",
     HM_0X03_564: "Seleziona Modello",
     model6k: "Modello 6K",
     model5k: "Modello 5K",
@@ -4917,8 +4921,8 @@ export default {
     TP_0X03_214: "Gestione Uso Abilita",
 
     // V2.6 意大利语简短版
-    BCU_RD_Configuration: "Config BCU R&S",
-    BMS_RD_Configuration: "Config BMS R&S",
+    BCU_RD_Configuration: "Impostazioni utente BCU",
+    BMS_RD_Configuration: "Impostazioni utente BMS",
 
     TP_0X03_4134: "Assegnaz. IP BCU",
     static: "Statico",

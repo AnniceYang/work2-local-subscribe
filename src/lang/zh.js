@@ -1499,9 +1499,16 @@ export default {
     TP_0X03_213: "用电模式SOC下限",
     TP_0X03_214: "用电模式管理使能",
 
+    // V2.9 6.20新增
+    TP_0X03_215: "发电机定时控制使能",
+    TP_0X03_216: "发电机开启起始时间_ 时",
+    TP_0X03_217: "发电机开启起始时间_ 分",
+    TP_0X03_218: "发电机开启结束时间_ 时",
+    TP_0X03_219: "发电机开启结束时间_ 分",
+
     // V2.6 Page50
-    BCU_RD_Configuration: "BCU研发设置",
-    BMS_RD_Configuration: "BMS研发设置",
+    BCU_RD_Configuration: "BCU用户设置",
+    BMS_RD_Configuration: "BMS用户设置",
 
     TP_0X03_4134: "BCU_IP地址分配方式",
     static: "静态",
@@ -2424,6 +2431,8 @@ export default {
     // 单相 V5.2协议新增
     batterySettingInfo: "电池设置信息",
     HM_0X03_30: "支路1(电网)CT反向",
+    defaultInstall: "默认安装方向",
+    ctDiverse: "CT反向",
     HM_0X03_31: "支路2(光伏)CT反向",
     HM_0X03_564: "机型选择",
     model6k: "6K机型",
@@ -4214,6 +4223,13 @@ export default {
     TP_0X03_213: "用电模式SOC下限",
     TP_0X03_214: "用电模式管理使能",
 
+    // V2.9 6.20新增
+    TP_0X03_215: "发电机定时控制使能",
+    TP_0X03_216: "发电机开启起始时间_ 时",
+    TP_0X03_217: "发电机开启起始时间_ 分",
+    TP_0X03_218: "发电机开启结束时间_ 时",
+    TP_0X03_219: "发电机开启结束时间_ 分",
+
     // V2.6 Page50
     BCU_RD_Configuration: "BCU研发设置",
     BMS_RD_Configuration: "BMS研发设置",
@@ -4533,6 +4549,8 @@ export default {
 
     // 单相 V5.2协议新增
     HM_0X03_30: "支路1(电网)CT反向",
+    defaultInstall: "默认安装方向",
+    ctDiverse: "CT反向",
     HM_0X03_31: "支路2(光伏)CT反向",
     HM_0X03_564: "机型选择",
     model6k: "6K机型",

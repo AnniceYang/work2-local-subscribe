@@ -2274,6 +2274,66 @@
                 >
               </div>
             </el-descriptions-item>
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_30')"
+              v-if="systemSetIsDisplay('commonSetObj', 'HM_0X03_30')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.commonSetObj.HM_0X03_30Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option
+                    :label="$t('deviceManage.defaultInstall')"
+                    value="1"
+                  />
+                  <el-option :label="$t('deviceManage.ctDiverse')" value="-1" />
+                </el-select>
+                <el-button
+                  v-if="systemSetBtnIsDisplay('commonSetObj', 'HM_0X03_30')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'HM_0X03_30',
+                      systemSet.commonSetObj.HM_0X03_30Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+            <el-descriptions-item
+              :label="$t('deviceManage.HM_0X03_31')"
+              v-if="systemSetIsDisplay('commonSetObj', 'HM_0X03_31')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.commonSetObj.HM_0X03_31Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option
+                    :label="$t('deviceManage.defaultInstall')"
+                    value="1"
+                  />
+                  <el-option :label="$t('deviceManage.ctDiverse')" value="-1" />
+                </el-select>
+                <el-button
+                  v-if="systemSetBtnIsDisplay('commonSetObj', 'HM_0X03_31')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'HM_0X03_31',
+                      systemSet.commonSetObj.HM_0X03_31Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
 
             <el-descriptions-item
               :label="$t('deviceManage.clearBatteryData')"
@@ -4423,6 +4483,224 @@
             :column="3"
             border
           >
+            <!-- 更正后微调顺序 -->
+            <el-descriptions-item
+              :label="$t('deviceManage.countryCode')"
+              v-if="systemSetIsDisplay('otherSetObj', 'countryCode')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.countryCodeVal"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('deviceManage.China')" value="0" />
+                  <el-option :label="$t('deviceManage.Italy')" value="1" />
+                  <el-option :label="$t('deviceManage.Germany')" value="2" />
+                  <el-option :label="$t('deviceManage.Australia')" value="3" />
+                  <el-option :label="$t('deviceManage.Belgium')" value="4" />
+                  <el-option
+                    :label="$t('deviceManage.SouthAfrica')"
+                    value="5"
+                  />
+                  <el-option :label="$t('deviceManage.England')" value="6" />
+                  <el-option :label="$t('deviceManage.Spain')" value="7" />
+                  <!-- <el-option
+                      :label="$t('deviceManage.Europe50549')"
+                      value="8"
+                    /> -->
+                  <el-option :label="$t('deviceManage.Ireland')" value="9" />
+                  <el-option :label="$t('deviceManage.France')" value="10" />
+                  <el-option :label="$t('deviceManage.Greece')" value="11" />
+                </el-select>
+                <el-button
+                  v-if="systemSetBtnIsDisplay('otherSetObj', 'countryCode')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'countryCode',
+                      systemSet.otherSetObj.countryCodeVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+
+            <el-descriptions-item
+              :label="$t('deviceManage.australianRegionSelection')"
+              v-if="
+                systemSetIsDisplay(
+                  'otherSetObj',
+                  'australianRegionSelection'
+                ) && systemSet.otherSetObj.countryCodeVal == '3'
+              "
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.australianRegionSelectionVal"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option
+                    :label="$t('deviceManage.AustraliaZoneA')"
+                    value="0"
+                  />
+                  <el-option
+                    :label="$t('deviceManage.AustralianZoneB')"
+                    value="1"
+                  />
+                  <el-option
+                    :label="$t('deviceManage.AustralianZoneC')"
+                    value="2"
+                  />
+                  <el-option :label="$t('deviceManage.NewZealand')" value="3" />
+                </el-select>
+                <el-button
+                  v-if="
+                    systemSetBtnIsDisplay(
+                      'otherSetObj',
+                      'australianRegionSelection'
+                    )
+                  "
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'australianRegionSelection',
+                      systemSet.otherSetObj.australianRegionSelectionVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+            <el-descriptions-item
+              :label="$t('deviceManage.electricityMeterCT')"
+              v-if="systemSetIsDisplay('otherSetObj', 'electricityMeterCt')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.electricityMeterCtVal"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option label="NULL" value="0" />
+                  <el-option
+                    :label="$t('deviceManage.electricityMeter')"
+                    value="1"
+                  />
+                  <el-option label="CT" value="2" />
+                </el-select>
+                <el-button
+                  v-if="
+                    systemSetBtnIsDisplay('otherSetObj', 'electricityMeterCt')
+                  "
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'electricityMeterCt',
+                      systemSet.otherSetObj.electricityMeterCtVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+
+            <el-descriptions-item
+              :label="$t('deviceManage.ACCoupling')"
+              v-if="systemSetIsDisplay('otherSetObj', 'acCoupling')"
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.acCouplingVal"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('deviceManage.prohibit')" value="1" />
+                  <el-option :label="$t('deviceManage.enable')" value="2" />
+                </el-select>
+                <el-button
+                  v-if="systemSetBtnIsDisplay('otherSetObj', 'acCoupling')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'acCoupling',
+                      systemSet.otherSetObj.acCouplingVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+
+            <el-descriptions-item
+              :label="$t('deviceManage.activationInAustralia')"
+              v-if="
+                systemSetIsDisplay('otherSetObj', 'protocolAddress195') &&
+                systemSet.otherSetObj.countryCodeVal == '3'
+              "
+            >
+              <div style="display: flex">
+                <el-select
+                  v-model="systemSet.otherSetObj.protocolAddress195Val"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option :label="$t('deviceManage.inactive')" value="0" />
+                  <el-option :label="$t('deviceManage.activate')" value="1" />
+                </el-select>
+                <!-- <el-input v-model="systemSet.otherSetObj.protocolAddress195Val" :placeholder="$t('common.inputPrompt')" /> -->
+                <el-button
+                  v-if="
+                    systemSetBtnIsDisplay('otherSetObj', 'protocolAddress195')
+                  "
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'protocolAddress195',
+                      systemSet.otherSetObj.protocolAddress195Val
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+
+            <el-descriptions-item
+              :label="$t('deviceManage.inverterRestart')"
+              v-if="systemSetIsDisplay('otherSetObj', 'inverterRestart')"
+            >
+              <div style="display: flex">
+                <!-- <el-input v-model="systemSet.otherSetObj.inverterRestartVal" :placeholder="$t('common.inputPrompt')" /> -->
+                <el-select
+                  v-model="systemSet.otherSetObj.inverterRestartVal"
+                  :placeholder="$t('common.selectPrompt')"
+                  style="width: 100%"
+                >
+                  <el-option label="0" value="0" />
+                  <el-option :label="$t('common.confirm')" value="65535" />
+                </el-select>
+                <el-button
+                  v-if="systemSetBtnIsDisplay('otherSetObj', 'inverterRestart')"
+                  type="text"
+                  style="margin-left: 5px"
+                  @click="
+                    handleSave(
+                      'inverterRestart',
+                      systemSet.otherSetObj.inverterRestartVal
+                    )
+                  "
+                  >{{ $t("common.save") }}</el-button
+                >
+              </div>
+            </el-descriptions-item>
+
             <el-descriptions-item
               :label="$t('deviceManage.resetDeviceInitialValues')"
               v-if="
@@ -4520,34 +4798,7 @@
                 >
               </div>
             </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.inverterRestart')"
-              v-if="systemSetIsDisplay('otherSetObj', 'inverterRestart')"
-            >
-              <div style="display: flex">
-                <!-- <el-input v-model="systemSet.otherSetObj.inverterRestartVal" :placeholder="$t('common.inputPrompt')" /> -->
-                <el-select
-                  v-model="systemSet.otherSetObj.inverterRestartVal"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option label="0" value="0" />
-                  <el-option :label="$t('common.confirm')" value="65535" />
-                </el-select>
-                <el-button
-                  v-if="systemSetBtnIsDisplay('otherSetObj', 'inverterRestart')"
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'inverterRestart',
-                      systemSet.otherSetObj.inverterRestartVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
+
             <el-descriptions-item
               :label="$t('deviceManage.selfCheckEnable')"
               v-if="systemSetIsDisplay('otherSetObj', 'selfCheckEnable')"
@@ -4901,49 +5152,7 @@
                 >
               </div>
             </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.countryCode')"
-              v-if="systemSetIsDisplay('otherSetObj', 'countryCode')"
-            >
-              <div style="display: flex">
-                <el-select
-                  v-model="systemSet.otherSetObj.countryCodeVal"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option :label="$t('deviceManage.China')" value="0" />
-                  <el-option :label="$t('deviceManage.Italy')" value="1" />
-                  <el-option :label="$t('deviceManage.Germany')" value="2" />
-                  <el-option :label="$t('deviceManage.Australia')" value="3" />
-                  <el-option :label="$t('deviceManage.Belgium')" value="4" />
-                  <el-option
-                    :label="$t('deviceManage.SouthAfrica')"
-                    value="5"
-                  />
-                  <el-option :label="$t('deviceManage.England')" value="6" />
-                  <el-option :label="$t('deviceManage.Spain')" value="7" />
-                  <!-- <el-option
-                      :label="$t('deviceManage.Europe50549')"
-                      value="8"
-                    /> -->
-                  <el-option :label="$t('deviceManage.Ireland')" value="9" />
-                  <el-option :label="$t('deviceManage.France')" value="10" />
-                  <el-option :label="$t('deviceManage.Greece')" value="11" />
-                </el-select>
-                <el-button
-                  v-if="systemSetBtnIsDisplay('otherSetObj', 'countryCode')"
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'countryCode',
-                      systemSet.otherSetObj.countryCodeVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
+
             <!-- <el-descriptions-item :label="$t('deviceManage.systemTimeSetting')" v-if="systemSetIsDisplay('otherSetObj', 'systemTimeSetting')">
               <div style="display: flex;">
                 <el-input v-model="systemSet.otherSetObj.systemTimeSettingVal" :placeholder="$t('common.inputPrompt')" />
@@ -5139,54 +5348,7 @@
                 >
               </div>
             </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.australianRegionSelection')"
-              v-if="
-                systemSetIsDisplay(
-                  'otherSetObj',
-                  'australianRegionSelection'
-                ) && systemSet.otherSetObj.countryCodeVal == '3'
-              "
-            >
-              <div style="display: flex">
-                <el-select
-                  v-model="systemSet.otherSetObj.australianRegionSelectionVal"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option
-                    :label="$t('deviceManage.AustraliaZoneA')"
-                    value="0"
-                  />
-                  <el-option
-                    :label="$t('deviceManage.AustralianZoneB')"
-                    value="1"
-                  />
-                  <el-option
-                    :label="$t('deviceManage.AustralianZoneC')"
-                    value="2"
-                  />
-                  <el-option :label="$t('deviceManage.NewZealand')" value="3" />
-                </el-select>
-                <el-button
-                  v-if="
-                    systemSetBtnIsDisplay(
-                      'otherSetObj',
-                      'australianRegionSelection'
-                    )
-                  "
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'australianRegionSelection',
-                      systemSet.otherSetObj.australianRegionSelectionVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
+
             <el-descriptions-item
               :label="$t('deviceManage.bluetoothConnectionFlag')"
               v-if="
@@ -7679,66 +7841,7 @@
                 >
               </div>
             </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.ACCoupling')"
-              v-if="systemSetIsDisplay('otherSetObj', 'acCoupling')"
-            >
-              <div style="display: flex">
-                <el-select
-                  v-model="systemSet.otherSetObj.acCouplingVal"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option :label="$t('deviceManage.prohibit')" value="1" />
-                  <el-option :label="$t('deviceManage.enable')" value="2" />
-                </el-select>
-                <el-button
-                  v-if="systemSetBtnIsDisplay('otherSetObj', 'acCoupling')"
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'acCoupling',
-                      systemSet.otherSetObj.acCouplingVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.electricityMeterCT')"
-              v-if="systemSetIsDisplay('otherSetObj', 'electricityMeterCt')"
-            >
-              <div style="display: flex">
-                <el-select
-                  v-model="systemSet.otherSetObj.electricityMeterCtVal"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option label="NULL" value="0" />
-                  <el-option
-                    :label="$t('deviceManage.electricityMeter')"
-                    value="1"
-                  />
-                  <el-option label="CT" value="2" />
-                </el-select>
-                <el-button
-                  v-if="
-                    systemSetBtnIsDisplay('otherSetObj', 'electricityMeterCt')
-                  "
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'electricityMeterCt',
-                      systemSet.otherSetObj.electricityMeterCtVal
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
+
             <el-descriptions-item
               :label="$t('deviceManage.emptyElectricityMeterEnergy')"
               v-if="
@@ -7848,39 +7951,6 @@
                     handleSave(
                       'protocolAddress358',
                       systemSet.otherSetObj.protocolAddress358Val
-                    )
-                  "
-                  >{{ $t("common.save") }}</el-button
-                >
-              </div>
-            </el-descriptions-item>
-            <el-descriptions-item
-              :label="$t('deviceManage.activationInAustralia')"
-              v-if="
-                systemSetIsDisplay('otherSetObj', 'protocolAddress195') &&
-                systemSet.otherSetObj.countryCodeVal == '3'
-              "
-            >
-              <div style="display: flex">
-                <el-select
-                  v-model="systemSet.otherSetObj.protocolAddress195Val"
-                  :placeholder="$t('common.selectPrompt')"
-                  style="width: 100%"
-                >
-                  <el-option :label="$t('deviceManage.inactive')" value="0" />
-                  <el-option :label="$t('deviceManage.activate')" value="1" />
-                </el-select>
-                <!-- <el-input v-model="systemSet.otherSetObj.protocolAddress195Val" :placeholder="$t('common.inputPrompt')" /> -->
-                <el-button
-                  v-if="
-                    systemSetBtnIsDisplay('otherSetObj', 'protocolAddress195')
-                  "
-                  type="text"
-                  style="margin-left: 5px"
-                  @click="
-                    handleSave(
-                      'protocolAddress195',
-                      systemSet.otherSetObj.protocolAddress195Val
                     )
                   "
                   >{{ $t("common.save") }}</el-button

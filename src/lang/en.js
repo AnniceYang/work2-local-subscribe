@@ -1504,8 +1504,8 @@ export default {
     TP_0X03_214: "Use-Elec Management Enable",
 
     // V2.6 Page50
-    BCU_RD_Configuration: "BCU R&D Config",
-    BMS_RD_Configuration: "BMS R&D Config",
+    BCU_RD_Configuration: "BCU User Settings",
+    BMS_RD_Configuration: "BMS User Settings",
 
     TP_0X03_4134: "IP address allocate method",
     static: "Static",
@@ -2443,8 +2443,10 @@ export default {
 
     // 单相 V5.2协议新增
     batterySettingInfo: "Battery Setup Info",
-    HM_0X03_30: "Grid CT Reversed",
-    HM_0X03_31: "PV CT Reversed",
+    HM_0X03_30: "Branch 1 (Grid) CT Reversed",
+    defaultInstall: "Default Install Dir",
+    ctDiverse: "CT Reversed",
+    HM_0X03_31: "Branch 2 (PV) CT Reversed",
     HM_0X03_564: "Model Select",
     model6k: "6K Model",
     model5k: "5K Model",
@@ -3615,8 +3617,10 @@ export default {
 
     // 单相 V5.2协议新增
     batterySettingInfo: "Battery Setup Info",
-    HM_0X03_30: "Grid CT Reversed",
-    HM_0X03_31: "PV CT Reversed",
+    HM_0X03_30: "Branch 1 (Grid) CT Reversed",
+    defaultInstall: "Default Install Dir",
+    ctDiverse: "CT Reversed",
+    HM_0X03_31: "Branch 2 (PV) CT Reversed",
     HM_0X03_564: "Model Select",
     model6k: "6K Model",
     model5k: "5K Model",
@@ -4949,8 +4953,8 @@ export default {
     TP_0X03_214: "Use-Elec Management Enable",
 
     // V2.6 Page50
-    BCU_RD_Configuration: "BCU R&D Config",
-    BMS_RD_Configuration: "BMS R&D Config",
+    BCU_RD_Configuration: "BCU User Settings",
+    BMS_RD_Configuration: "BMS User Settings",
 
     TP_0X03_4134: "IP address allocate method",
     static: "Static",
