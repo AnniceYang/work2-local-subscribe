@@ -949,7 +949,9 @@ export default {
     TP_0X04_4102_6: "Allarme 2 - Sovracorrente batteria",
     TP_0X04_4102_7: "Allarme 2 - Timeout precarica",
 
-    TP_0X04_4103: "Parola Allarme BCU 3",
+    TP_0X04_4103: "Parola di allarme BCU 3",
+    TP_0X04_4104: "ID aggiornamento in corso EAST-BCU",
+    TP_0X04_4105: "ID registrato per errore di aggiornamento EAST-BCU",
 
     TP_0X04_4106: "Versione Principale SW BCU",
     TP_0X04_4107: "Versione Secondaria SW BCU",
@@ -1282,6 +1284,9 @@ export default {
     //page45 v1.6新增
     TP_0X04_4610: "Conteggio online ESY-BMS",
     TP_0X04_4611: "Quantità Massima ESY-BMS",
+
+    TP_0X04_4612: "ID aggiornamento in corso EAST-BMS",
+    TP_0X04_4613: "ID registrato per errore di aggiornamento EAST-BMS",
 
     // page46 Device Information
     TP_0X04_32768: "Ver. ModbusDecode",
@@ -4508,7 +4513,10 @@ export default {
 
     TP_0X04_4101: "Allarme BCU 1",
     TP_0X04_4102: "Allarme BCU 2",
-    TP_0X04_4103: "Allarme BCU 3",
+
+    TP_0X04_4103: "Parola di allarme BCU 3",
+    TP_0X04_4104: "ID aggiornamento in corso EAST-BCU",
+    TP_0X04_4105: "ID registrato per errore di aggiornamento EAST-BCU",
 
     TP_0X04_4106: "Versione Principale SW BCU",
     TP_0X04_4107: "Versione Secondaria SW BCU",
@@ -4718,6 +4726,9 @@ export default {
     //page45 v1.6新增
     TP_0X04_4610: "Conteggio online ESY-BMS",
     TP_0X04_4611: "Quantità Massima ESY-BMS",
+
+    TP_0X04_4612: "ID aggiornamento in corso EAST-BMS",
+    TP_0X04_4613: "ID registrato per errore di aggiornamento EAST-BMS",
 
     // page46 Device Information
     TP_0X04_32768: "Ver. ModbusDecode",

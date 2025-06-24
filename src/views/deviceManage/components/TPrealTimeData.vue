@@ -2478,6 +2478,17 @@
               >
 
               <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_4104')"
+                v-if="CCIsDisplay('44', 'TP_0X04_4104')"
+                >{{ voListMap["44"]["TP_0X04_4104"].val }}</el-descriptions-item
+              >
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_4105')"
+                v-if="CCIsDisplay('44', 'TP_0X04_4105')"
+                >{{ voListMap["44"]["TP_0X04_4105"].val }}</el-descriptions-item
+              >
+
+              <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4106')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4106')"
                 >{{ voListMap["44"]["TP_0X04_4106"].val }}</el-descriptions-item
@@ -2789,6 +2800,18 @@
                 :label="$t('threePhase.TP_0X04_4611')"
                 v-if="CCIsDisplay('45', 'TP_0X04_4611')"
                 >{{ voListMap["45"]["TP_0X04_4611"].val }}</el-descriptions-item
+              >
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_4612')"
+                v-if="CCIsDisplay('45', 'TP_0X04_4612')"
+                >{{ voListMap["45"]["TP_0X04_4612"].val }}</el-descriptions-item
+              >
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_4613')"
+                v-if="CCIsDisplay('45', 'TP_0X04_4613')"
+                >{{ voListMap["45"]["TP_0X04_4613"].val }}</el-descriptions-item
               >
 
               <el-descriptions-item

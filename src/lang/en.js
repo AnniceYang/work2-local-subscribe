@@ -950,6 +950,8 @@ export default {
     TP_0X04_4102_7: "BCU Alarm 2 - Precharge Timeout",
 
     TP_0X04_4103: "BCU Alarm Word 3",
+    TP_0X04_4104: "EAST-BCU Upgrade In Progress ID",
+    TP_0X04_4105: "EAST-BCU Upgrade Failure ID Record",
 
     TP_0X04_4106: "BCU SW Main Ver",
     TP_0X04_4107: "BCU SW Sub Ver",
@@ -1279,6 +1281,9 @@ export default {
     //page45 v1.6新增
     TP_0X04_4610: "ESY-BMS online count",
     TP_0X04_4611: "ESY-BMS Maximum Quantity",
+
+    TP_0X04_4612: "EAST-BMS Upgrade In Progress ID",
+    TP_0X04_4613: "EAST-BMS Upgrade Failure ID Record",
 
     //page46 Device Information
     TP_0X04_32768: "ModbusDecode Ver.",
@@ -4519,7 +4524,9 @@ export default {
 
     TP_0X04_4101: "BCU Alarm 1",
     TP_0X04_4102: "BCU Alarm 2",
-    TP_0X04_4103: "BCU Alarm 3",
+    TP_0X04_4103: "BCU Alarm Word 3",
+    TP_0X04_4104: "EAST-BCU Upgrade In Progress ID",
+    TP_0X04_4105: "EAST-BCU Upgrade Failure ID Record",
 
     TP_0X04_4106: "BCU SW Main Ver",
     TP_0X04_4107: "BCU SW Sub Ver",
@@ -4744,6 +4751,9 @@ export default {
     //page45 v1.6新增
     TP_0X04_4610: "ESY-BMS online count",
     TP_0X04_4611: "ESY-BMS Maximum Quantity",
+
+    TP_0X04_4612: "EAST-BMS Upgrade In Progress ID",
+    TP_0X04_4613: "EAST-BMS Upgrade Failure ID Record",
 
     //page46 Device Information
     TP_0X04_32768: "ModbusDecode Ver.",

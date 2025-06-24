@@ -938,6 +938,8 @@ export default {
     TP_0X04_4102_7: "BCU告警字2-预充超时",
 
     TP_0X04_4103: "BCU告警字3",
+    TP_0X04_4104: "EAST-BCU升级中ID",
+    TP_0X04_4105: "EAST-BCU升级失败ID记录",
 
     TP_0X04_4106: "BCU软件主版本",
     TP_0X04_4107: "BCU软件子版本",
@@ -1274,6 +1276,9 @@ export default {
     //page45 v1.6新增
     TP_0X04_4610: "ESY-BMS在线数量",
     TP_0X04_4611: "ESY-BMS最大数量",
+
+    TP_0X04_4612: "EAST-BMS升级中ID",
+    TP_0X04_4613: "EAST-BMS升级失败ID记录",
 
     //page46 设备信息
     TP_0X04_32768: "ModbusDecode Ver.",
@@ -3802,6 +3807,8 @@ export default {
     TP_0X04_4101: "BCU告警字1",
     TP_0X04_4102: "BCU告警字2",
     TP_0X04_4103: "BCU告警字3",
+    TP_0X04_4104: "EAST-BCU升级中ID",
+    TP_0X04_4105: "EAST-BCU升级失败ID记录",
 
     TP_0X04_4106: "BCU软件主版本",
     TP_0X04_4107: "BCU软件子版本",
@@ -4009,6 +4016,9 @@ export default {
     //page45 v1.6新增
     TP_0X04_4610: "ESY-BMS在线数量",
     TP_0X04_4611: "ESY-BMS最大数量",
+
+    TP_0X04_4612: "EAST-BMS升级中ID",
+    TP_0X04_4613: "EAST-BMS升级失败ID记录",
 
     //page46 设备信息
     TP_0X04_32768: "ModbusDecode Ver.",
