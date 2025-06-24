@@ -150,7 +150,7 @@ export default {
 
   referralCode: {
     customerList: "Customer List Using Referral Code",
-    number: "Serial Number",
+    number: "No.",
     referralAccount: "Referrer Account",
     referralCode: "Referral Code",
     referralBsbNumber: "Referrer BSB",
@@ -165,7 +165,7 @@ export default {
     cashOutState: "Cash Out Status",
     cashOut0: "Not Cashed Out",
     cashOut1: "Cashed Out",
-    cashOutWarning: "Please confirm the change of cashOut status?",
+    cashOutWarning: "Please confirm the change of cashout status?",
   },
   ieee: {
     index: "No.",
@@ -926,9 +926,29 @@ export default {
     BCUdisplay2: "Manual Switch",
     TP_0X04_4098: "ESY-BCU Exist Number",
 
-    TP_0X04_4101: "BCU Alarm 1",
-    TP_0X04_4102: "BCU Alarm 2",
-    TP_0X04_4103: "BCU Alarm 3",
+    has: "Yes",
+    none: "No",
+    TP_0X04_4101: "BCU Alarm Word 1",
+    TP_0X04_4101_0: "BCU Alarm 1 - BMU1 Comm. Error",
+    TP_0X04_4101_1: "BCU Alarm 1 - BMU2 Comm. Error",
+    TP_0X04_4101_2: "BCU Alarm 1 - BMU3 Comm. Error",
+    TP_0X04_4101_3: "BCU Alarm 1 - BMU4 Comm. Error",
+    TP_0X04_4101_4: "BCU Alarm 1 - BMU5 Comm. Error",
+    TP_0X04_4101_5: "BCU Alarm 1 - BMU6 Comm. Error",
+    TP_0X04_4101_6: "BCU Alarm 1 - BMU7 Comm. Error",
+    TP_0X04_4101_7: "BCU Alarm 1 - BMU8 Comm. Error",
+
+    TP_0X04_4102: "BCU Alarm Word 2",
+    TP_0X04_4102_0: "BCU Alarm 2 - Contactor Close Fault",
+    TP_0X04_4102_1: "BCU Alarm 2 - Contactor Stick Fault",
+    TP_0X04_4102_2: "BCU Alarm 2 - Bus Overvoltage",
+    TP_0X04_4102_3: "BCU Alarm 2 - Bus Undervoltage",
+    TP_0X04_4102_4: "BCU Alarm 2 - DC Overvoltage",
+    TP_0X04_4102_5: "BCU Alarm 2 - DC Undervoltage",
+    TP_0X04_4102_6: "BCU Alarm 2 - Battery Overcurrent",
+    TP_0X04_4102_7: "BCU Alarm 2 - Precharge Timeout",
+
+    TP_0X04_4103: "BCU Alarm Word 3",
 
     TP_0X04_4106: "BCU SW Main Ver",
     TP_0X04_4107: "BCU SW Sub Ver",

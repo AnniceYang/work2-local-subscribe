@@ -2443,20 +2443,29 @@
                 >{{ voListMap["44"]["TP_0X04_4099"].val }}</el-descriptions-item
               >
 
+              <!-- BCU告警字1 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4101')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4101')"
-                >{{
-                  getFormattedAlarms(voListMap["44"]["TP_0X04_4101"].val)
-                }}</el-descriptions-item
+                v-for="item in getBits(voListMap['44']['TP_0X04_4101'].val)"
+                :key="`TP_0X04_4101_${item.index}`"
+                :label="$t(`threePhase.TP_0X04_4101_${item.index}`)"
               >
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
+              </el-descriptions-item>
+
+              <!-- BCU告警字2 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4102')"
                 v-if="CCIsDisplay('44', 'TP_0X04_4102')"
-                >{{
-                  getFormattedFaults(voListMap["44"]["TP_0X04_4102"].val)
-                }}</el-descriptions-item
+                v-for="item in getBits(voListMap['44']['TP_0X04_4102'].val)"
+                :key="`TP_0X04_4102_${item.index}`"
+                :label="$t(`threePhase.TP_0X04_4102_${item.index}`)"
               >
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
+              </el-descriptions-item>
 
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4103')"
@@ -13520,28 +13529,6 @@ export default {
       return this.getFormattedData(val, descriptions);
     },
 
-    getFormattedFaults(val) {
-      const faults = [
-        "主接触器闭合故障",
-        "主接触器粘连故障",
-        "母线过压",
-        "母线欠压",
-        "DC 过压",
-        "DC 欠压",
-        "电池过流",
-        "预充超时",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-      ];
-      return this.getFormattedData(val, faults);
-    },
-
     getFormattedFaultsAndWarnings(val) {
       const descriptions = [
         "BMS1 故障",
@@ -13564,26 +13551,15 @@ export default {
       return this.getFormattedData(val, descriptions);
     },
 
-    getFormattedAlarms(val) {
-      const alarms = [
-        "BMU1 通信异常",
-        "BMU2 通信异常",
-        "BMU3 通信异常",
-        "BMU4 通信异常",
-        "BMU5 通信异常",
-        "BMU6 通信异常",
-        "BMU7 通信异常",
-        "BMU8 通信异常",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-        "预留",
-      ];
-      return this.getFormattedData(val, alarms);
+    getBits(val, maxIndex = 8) {
+      if (!val) return [];
+      return val
+        .replace(/[\[\]\s]/g, "")
+        .split(",")
+        .map(Number)
+        .reverse()
+        .map((bit, index) => ({ bit, index }))
+        .filter((item) => item.index < maxIndex);
     },
 
     handleSave1(key, val) {

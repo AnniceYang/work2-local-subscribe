@@ -10,7 +10,7 @@
           <el-table-column
             align="center"
             :label="$t('referralCode.number')"
-            width="30"
+            width="50"
           >
             <template slot-scope="scope">
               {{ scope.$index + 1 }}
@@ -90,6 +90,7 @@
             <template #default="scope">
               <el-button
                 type="text"
+                class="cashout-btn"
                 :style="{
                   color: scope.row.cashOutState === 1 ? 'green' : 'red',
                   cursor: 'pointer',
@@ -243,6 +244,30 @@ export default {
 <style lang="scss" scoped>
 .table-pagination {
   margin-top: 20px;
+}
+
+/deep/ .el-table__header-wrapper .cell {
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.4;
+  text-align: center;
+  display: inline-block;
+  width: 100%;
+  padding: 4px 8px;
+}
+
+.cashout-btn {
+  white-space: normal !important; // 允许换行
+  word-break: keep-all !important; // 不拆单词
+  line-height: 1.4;
+  text-align: center;
+  padding: 0 !important; // 避免按钮太高撑不下
+}
+
+.warning-text span {
+  word-break: keep-all;
+  white-space: normal;
+  line-height: 1.6;
 }
 
 .custom-dialog {

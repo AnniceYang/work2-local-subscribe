@@ -337,26 +337,24 @@ export default {
   .el-form-item {
     display: flex;
     align-items: center;
-    margin-right: 20px;
-    margin-bottom: 0;
 
-    // 让 label 不占额外空间、固定宽度不换行
     .el-form-item__label {
-      width: 100px; // 或根据你文字定宽，避免label太长拉扯结构
-      white-space: nowrap;
-      line-height: 32px; // 统一高度
-      padding-right: 8px;
+      width: auto; // 或保持你原来的宽度
+      min-width: 100px; // 保持最小宽度，避免太窄
+      max-width: 160px; // 限制最大宽度
+      white-space: nowrap; // 不换行
+      padding-right: 20px; // 加大右边距，让输入框离标签远点
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .el-form-item__content {
-      display: flex;
-      align-items: center;
+      flex-grow: 1;
     }
 
     .el-input,
     .el-select {
-      width: 200px;
-      line-height: 32px;
+      width: 100%; // 占满内容区域
     }
   }
 }
