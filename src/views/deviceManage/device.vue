@@ -1842,6 +1842,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+::v-deep .el-table th .cell {
+  white-space: normal !important;
+  word-break: keep-all !important;
+}
+
 .limit-export-form {
   .limit-row {
     display: flex;

@@ -2933,38 +2933,61 @@
               >
                 {{ voListMap["45"]["TP_0X04_4638"].val }}
               </el-descriptions-item>
+              <!-- 告警事件：TP_0X04_4639 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4639')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_4639'].val, 16)"
+                :key="`TP_0X04_4639_${item.index}`"
                 v-if="CCIsDisplay('45', 'TP_0X04_4639')"
-                >{{
-                  getFormattedWarnings(voListMap["45"]["TP_0X04_4639"].val)
-                }}</el-descriptions-item
+                :label="$t(`threePhase.TP_0X04_4639_${item.index}`)"
               >
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
+              </el-descriptions-item>
 
+              <!-- 一级保护事件：TP_0X04_4640 拆分显示 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4640')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_4640'].val, 16)"
+                :key="`TP_0X04_4640_${item.index}`"
                 v-if="CCIsDisplay('45', 'TP_0X04_4640')"
+                :label="$t(`threePhase.TP_0X04_4640_${item.index}`)"
               >
-                {{ getProtectionLevel(voListMap["45"]["TP_0X04_4640"].val) }}
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
               </el-descriptions-item>
+
+              <!-- TP_0X04_4641 拆分显示：BMS详细自检状态 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4641')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_4641'].val, 6)"
+                :key="`TP_0X04_4641_${item.index}`"
                 v-if="CCIsDisplay('45', 'TP_0X04_4641')"
+                :label="$t(`threePhase.TP_0X04_4641_${item.index}`)"
+                label-class-name="label-wrap"
               >
-                {{ getSelfCheckStatus(voListMap["45"]["TP_0X04_4641"].val) }}
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4642')"
                 v-if="CCIsDisplay('45', 'TP_0X04_4642')"
               >
                 {{ getForcedCharging(voListMap["45"]["TP_0X04_4642"].val) }}
               </el-descriptions-item>
+              <!-- TP_0X04_4643 拆分显示：系统锁事件 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4643')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_4643'].val, 9)"
+                :key="`TP_0X04_4643_${item.index}`"
                 v-if="CCIsDisplay('45', 'TP_0X04_4643')"
+                :label="$t(`threePhase.TP_0X04_4643_${item.index}`)"
               >
-                {{ getLockStatus(voListMap["45"]["TP_0X04_4643"].val) }}
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4644')"
                 v-if="CCIsDisplay('45', 'TP_0X04_4644')"
@@ -2989,14 +3012,19 @@
               >
                 {{ voListMap["45"]["TP_0X04_4647"].val }}
               </el-descriptions-item>
+
+              <!-- 排除 bit6 RFU ,二级保护事件-->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_4648')"
-                v-if="CCIsDisplay('45', 'TP_0X04_4648')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_4648'].val, 16)"
+                v-if="item.index !== 6"
+                :key="`TP_0X04_4648_${item.index}`"
+                :label="$t(`threePhase.TP_0X04_4648_${item.index}`)"
               >
                 {{
-                  getSecondProtectionStatus(voListMap["45"]["TP_0X04_4648"].val)
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
                 }}
               </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_4649')"
                 v-if="CCIsDisplay('45', 'TP_0X04_4649')"
@@ -3398,25 +3426,52 @@
                 {{ voListMap["45"]["TP_0X04_5656_5657"].val }}W
               </el-descriptions-item>
 
+              <!-- TP_0X04_5658 当前告警/状态1拆分显示 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_5658')"
-                v-if="CCIsDisplay('45', 'TP_0X04_5658')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_5658'].val, 16)"
+                v-if="
+                  ![0, 3, 9].includes(item.index) &&
+                  CCIsDisplay('45', 'TP_0X04_5658')
+                "
+                :key="`TP_0X04_5658_${item.index}`"
+                :label="$t(`threePhase.TP_0X04_5658_${item.index}`)"
               >
-                {{ getStatus5658(voListMap["45"]["TP_0X04_5658"].val) }}
-              </el-descriptions-item>
-              <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_5659')"
-                v-if="CCIsDisplay('45', 'TP_0X04_5659')"
-              >
-                {{ getStatus5659(voListMap["45"]["TP_0X04_5659"].val) }}
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
               </el-descriptions-item>
 
+              <!-- TP_0X04_5659 当前告警/状态2拆分显示 -->
               <el-descriptions-item
-                :label="$t('threePhase.TP_0X04_5660')"
-                v-if="CCIsDisplay('45', 'TP_0X04_5660')"
+                v-for="item in getBits(voListMap['45']['TP_0X04_5659'].val, 16)"
+                v-if="
+                  ![3, 4, 7, 8, 9, 11, 13, 14, 15].includes(item.index) &&
+                  CCIsDisplay('45', 'TP_0X04_5659')
+                "
+                :key="`TP_0X04_5659_${item.index}`"
+                :label="$t(`threePhase.TP_0X04_5659_${item.index}`)"
               >
-                {{ getStatus5660(voListMap["45"]["TP_0X04_5660"].val) }}
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
               </el-descriptions-item>
+
+              <!-- TP_0X04_5660 当前告警/状态3拆分显示 -->
+              <el-descriptions-item
+                v-for="item in getBits(voListMap['45']['TP_0X04_5660'].val, 16)"
+                v-if="
+                  ![0, 1, 2, 7, 8, 9, 10, 11, 12, 13, 14].includes(
+                    item.index
+                  ) && CCIsDisplay('45', 'TP_0X04_5660')
+                "
+                :key="`TP_0X04_5660_${item.index}`"
+                :label="$t(`threePhase.TP_0X04_5660_${item.index}`)"
+              >
+                {{
+                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
+                }}
+              </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_5662')"
                 v-if="CCIsDisplay('45', 'TP_0X04_5662')"
@@ -13305,228 +13360,18 @@ export default {
     },
 
     getForcedCharging(val) {
-      if (!val) {
-        return "传回来的数值为空";
-      }
+      if (!val) return this.$t("common.valueEmpty"); // 统一空值提示
 
-      // 去除方括号和空格，并将字符串转换为数字数组
       const valArray = val
         .replace(/[\[\]\s]/g, "")
         .split(",")
         .map(Number)
         .reverse();
 
-      // 检查 bit0 的值并返回相应的描述
-      let result = valArray[0] === 1 ? "强制充电" : "不强制充电";
-
-      // 处理其他位 (bit1 ~ bit15)
-      const descriptions = [
-        "", // bit0 已经处理过
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-      ];
-
-      const additionalBits = valArray
-        .slice(1)
-        .map((bit, index) => (bit === 1 ? descriptions[index + 1] : ""))
-        .filter((item) => item !== "");
-
-      if (additionalBits.length > 0) {
-        result += ", " + additionalBits.join(", ");
-      }
-
-      return result;
-    },
-
-    // 调用时分别传入不同的描述数组
-
-    getStatus5660(val) {
-      const status = [
-        "预留", // bit0
-        "预留", // bit1
-        "预留", // bit2
-        "输入连接异常告警", // bit3
-        "软启失败", // bit4
-        "BMS 通讯异常", // bit5
-        "SPIFlash 异常", // bit6
-        "预留", // bit7
-        "预留", // bit8
-        "预留", // bit9
-        "预留", // bit10
-        "预留", // bit11
-        "预留", // bit12
-        "预留", // bit13
-        "预留", // bit14
-        "充电电池过流", // bit15
-      ];
-      return this.getFormattedData(val, status);
-    },
-
-    getStatus5659(val) {
-      const status = [
-        "LLC 高压侧过压", // bit0
-        "LLC 高压侧过流", // bit1
-        "LLC 高压侧欠压", // bit2
-        "预留", // bit3
-        "预留", // bit4
-        "逐波限流告警", // bit5
-        "模块输入过压", // bit6
-        "预留", // bit7
-        "预留", // bit8
-        "预留", // bit9
-        "模块内部通讯异常告警", // bit10
-        "预留", // bit11
-        "放电输出过流", // bit12
-        "预留", // bit13
-        "预留", // bit14
-        "预留", // bit15
-      ];
-      return this.getFormattedData(val, status);
-    },
-
-    getStatus5658(val) {
-      const status = [
-        "预留", // bit0
-        "环温过温", // bit1
-        "模块故障", // bit2
-        "预留", // bit3
-        "风扇故障", // bit4
-        "输入过流", // bit5
-        "输出过流", // bit6
-        "输出短路", // bit7
-        "低温关机告警", // bit8
-        "预留", // bit9
-        "Buck_Boost 散热器过温", // bit10
-        "LLC 高压侧散热器过温", // bit11
-        "LLC 低压侧散热器过温", // bit12
-        "逐波限流故障", // bit13
-        "输出过压保护", // bit14
-        "DSP 间通讯异常故障", // bit15
-      ];
-      return this.getFormattedData(val, status);
-    },
-
-    getSecondProtectionStatus(val) {
-      const protections = [
-        "整组过压二级保护", // bit0
-        "整组欠压二级保护", // bit1
-        "充电过流二级保护", // bit2
-        "放电过流二级保护", // bit3
-        "充电过温二级保护", // bit4
-        "充电低温二级保护", // bit5
-        "RFU", // bit6
-        "外部保护", // bit7
-        "温度不均衡二级保护", // bit8
-        "绝缘等级低二级保护", // bit9
-        "电芯不均衡二级保护", // bit10
-        "SOC 过低二级保护", // bit11
-        "单体过压二级保护", // bit12
-        "单体欠压二级保护", // bit13
-        "放电温度过高二级保护", // bit14
-        "放电温度过低二级保护", // bit15
-      ];
-      return this.getFormattedData(val, protections);
-    },
-
-    getLockStatus(val) {
-      const statuses = [
-        "充电过压锁", // bit0
-        "放电欠压锁", // bit1
-        "充电过流锁", // bit2
-        "放电一级过流锁", // bit3
-        "放电二级过流锁", // bit4
-        "充电过温锁", // bit5
-        "放电过温锁", // bit6
-        "充电低温锁", // bit7
-        "放电低温锁", // bit8
-        "RFU", // bit9
-        "RFU", // bit10
-        "RFU", // bit11
-        "RFU", // bit12
-        "RFU", // bit13
-        "RFU", // bit14
-        "RFU", // bit15
-      ];
-      return this.getFormattedData(val, statuses);
-    },
-
-    getSelfCheckStatus(val) {
-      const status = [
-        "霍尔传感器自检状态",
-        "以太网自检状态",
-        "存储芯片自检状态",
-        "BMU 供电电压自检状态",
-        "允许充电",
-        "允许放电",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-        "RFU",
-      ];
-      return this.getFormattedData(val, status);
-    },
-
-    getFormattedWarnings(val) {
-      const warnings = [
-        "整组过压告警",
-        "整组欠压告警",
-        "充电过流告警",
-        "放电过流告警",
-        "充电高温告警",
-        "充电低温告警",
-        "BMU 通讯故障告警",
-        "BMS 均衡芯片高温告警",
-        "温度不均衡告警",
-        "电芯不均衡告警",
-        "SOC 过低告警",
-        "绝缘等级低告警",
-        "单体过压告警",
-        "单体欠压告警",
-        "放电温度过高告警",
-        "放电温度过低告警",
-      ];
-      return this.getFormattedData(val, warnings);
-    },
-
-    getProtectionLevel(val) {
-      const descriptions = [
-        "整组过压一级保护",
-        "整组欠压一级保护",
-        "充电过流一级保护",
-        "放电过流一级保护",
-        "充电过温一级保护",
-        "充电低温一级保护",
-        "BMU 通讯故障一级保护",
-        "电芯故障",
-        "温度不均衡一级保护",
-        "绝缘等级低一级保护",
-        "电芯不均衡一级保护",
-        "SOC 过低一级保护",
-        "单体过压一级保护",
-        "单体欠压一级保护",
-        "放电温度过高一级保护",
-        "放电温度过低一级保护",
-      ];
-      return this.getFormattedData(val, descriptions);
+      const isForced = valArray[0] === 1;
+      return isForced
+        ? this.$t("threePhase.TP_0X04_4642_0")
+        : this.$t("threePhase.TP_0X04_4642_0_off");
     },
 
     getFormattedFaultsAndWarnings(val) {
@@ -13893,6 +13738,12 @@ export default {
 </script>
 
 <style lang="scss">
+/* 加在你的全局样式或 scoped 样式文件中 */
+.label-wrap {
+  white-space: normal !important;
+  word-break: break-word;
+}
+
 .el-menu-item.is-active {
   border-bottom: 2px solid #4caf50;
   color: #4caf50 !important;
