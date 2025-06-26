@@ -124,6 +124,13 @@
                 ></el-option>
 
                 <el-option
+                  :label="`${$t('threePhase.gridParams')}(${$t(
+                    'common.page'
+                  )}52)`"
+                  value="tpPage52"
+                ></el-option>
+
+                <el-option
                   :label="$t('faultInfo.alarmInfo')"
                   value="alarm"
                 ></el-option>
@@ -151,6 +158,11 @@
                   :label="$t('common.page48SettingRecord')"
                   value="page48SettingRecord"
                 ></el-option>
+                <el-option
+                  :label="$t('common.page49SettingRecord')"
+                  value="page49SettingRecord"
+                ></el-option>
+
                 <el-option
                   :label="$t('common.page49SettingRecord')"
                   value="page49SettingRecord"

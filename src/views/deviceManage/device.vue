@@ -307,6 +307,7 @@
             </el-form-item>
           </el-form>
         </div>
+
         <el-dialog
           :title="$t('common.deviceSelfcheck')"
           :visible.sync="selfCheckVisible"
@@ -325,36 +326,32 @@
             :key="item.key"
             class="self-check-item"
           >
-            <span>{{ item.label }}</span>
+            <span>
+              {{ item.label }}
+
+              <!-- WiFi信号强度显示在下一行 -->
+              <span
+                v-if="item.key === 'wifiConnectivity'"
+                style="display: block; margin-top: 4px"
+              >
+                {{ getWifiSignalStrength(item.status) }}
+              </span>
+            </span>
+
             <span v-if="item.loading">Loading...</span>
 
             <span v-else-if="item.status !== null">
               <span v-if="item.key === 'wifiConnectivity'" class="wifi-signal">
-                {{ getWifiSignalStrength(item.status) }}</span
-              >
+                <i :class="getStatusIcon(item.onlineStatus)"></i>
+              </span>
               <span v-else-if="item.key === 'pvConnection'">
                 <span v-if="item.status === 2" class="large-text">N/A</span>
-                <i
-                  v-else
-                  :class="{
-                    'el-icon-check status-success large-icon':
-                      item.status === 1,
-                    'el-icon-close status-failure large-icon':
-                      item.status !== 1,
-                  }"
-                ></i>
+                <i :class="getStatusIcon(item.status)"></i>
               </span>
-              <i
-                v-else
-                :class="{
-                  'el-icon-check status-success large-icon': item.status === 1,
-                  'el-icon-close status-failure large-icon': item.status !== 1,
-                }"
-              ></i>
+              <i v-else :class="getStatusIcon(item.status)"></i>
             </span>
 
             <span v-else class="loading-icon">Loading...</span>
-            <!-- Simple loading indicator -->
           </div>
 
           <div
@@ -362,7 +359,7 @@
             :class="{
               'success-message': instructionMessageType === 'msg1',
               'error-message': instructionMessageType === 'msg2',
-              'neutral-message': instructionMessageType === 'msg3', // 新增 msg3 样式
+              'neutral-message': instructionMessageType === 'msg3',
             }"
           >
             {{ isLoading ? "Loading..." : `(${instructionMessage})` }}
@@ -1447,7 +1444,7 @@ export default {
 
       const lowerCaseQuery = query.toLowerCase();
       this.filterInstallUserList = this.installUserList.filter(
-        (item) => item.username.toLowerCase().startsWith(lowerCaseQuery) //根据用户名模糊匹配
+        (item) => item.username.toLowerCase().includes(lowerCaseQuery) //根据用户名模糊匹配
       );
     },
     // 重置过滤列表为完整列表
@@ -1561,6 +1558,11 @@ export default {
 
       return strengthLabel;
     },
+    getStatusIcon(status) {
+      return status === 1
+        ? "el-icon-check status-success large-icon"
+        : "el-icon-close status-failure large-icon";
+    },
 
     handleSelfCheck(id, sn) {
       this.selfCheckVisible = true; // Open dialog
@@ -1570,6 +1572,7 @@ export default {
       //Set loading state to true for all items
       this.selfCheckItems.forEach((item) => {
         item.loading = true;
+        item.onlineStatus = null; // Initialize onlineStatus
       });
 
       checkDevice({ id })
@@ -1578,6 +1581,7 @@ export default {
           this.selfCheckItems.forEach((item) => {
             if (item.key === "wifiConnectivity") {
               item.status = response[item.key]; // Use value directly for wifi
+              item.onlineStatus = response.onlineStatus;
             } else if (item.key === "pvConnection") {
               // 处理 pvConnection 的特殊情况
               item.status = [0, 1, 2].includes(response[item.key])
@@ -1913,18 +1917,37 @@ export default {
   color: blue;
 }
 
+/* WiFi信号强度小字显示 */
+.wifi-container {
+  display: flex;
+  flex-direction: column; /* 使内容垂直排列 */
+  align-items: center;
+}
+/* WiFi信号强度显示在标签下方并靠左对齐 */
+.wifi-strength {
+  font-size: 14px; /* 字体稍微大一点 */
+  color: #333; /* 颜色稍微加深 */
+  margin-top: 5px; /* 为WiFi信号和标签之间增加一点间距 */
+  text-align: left; /* 靠左对齐 */
+}
+
+.status-icon {
+  font-size: 16px;
+  margin-left: 5px;
+}
+
 .status-success {
-  color: green; /* Set color to green for success */
+  color: green;
 }
 
 .status-failure {
-  color: red; /* Set color to red for failure */
+  color: red;
 }
 
+/* 调整WiFi信号和状态的排版 */
 .wifi-signal {
-  font-size: 18px;
-  font-weight: bold;
-  color: green;
+  font-size: 14px;
+  color: #666;
 }
 
 .sn-display {

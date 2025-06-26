@@ -66,7 +66,7 @@
             </el-select>
           </el-form-item>
 
-          <el-form-item :label="$t('faultInfo.raymond')" v-if="isAdmin">
+          <!-- <el-form-item :label="$t('faultInfo.raymond')" v-if="isAdmin">
             <el-select
               v-model="listQuery.raymond"
               :placeholder="$t('common.selectPrompt')"
@@ -74,7 +74,7 @@
               <el-option :label="$t('common.yes')" :value="1"></el-option>
               <el-option :label="$t('common.no')" :value="0"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
 
           <el-form-item>
             <el-button

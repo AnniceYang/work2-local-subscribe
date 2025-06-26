@@ -485,6 +485,15 @@ export function savePage51ConfigData(data) {
   });
 }
 
+// 保存三相系统的奥地利设置
+export function savePage52ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage52",
+    method: "post",
+    data,
+  });
+}
+
 // 保存Page10电池设置信息设置
 export function savePage10ConfigData(data) {
   return request({
