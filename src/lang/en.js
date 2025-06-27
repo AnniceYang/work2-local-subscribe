@@ -1524,6 +1524,9 @@ export default {
 
     TP_0X03_1095: "PF Watt (curve) enable",
     TP_0X03_2265: "PF Watt curve type",
+    TP_0X03_2265_0: "No voltage limit",
+    TP_0X03_2265_1: "voltage limit",
+
     TP_0X03_2266: "PF-Watt curve start power point",
     TP_0X03_2267: "PF Watt curve end power point",
     TP_0X03_2268: "PF-Watt curve start power factor",

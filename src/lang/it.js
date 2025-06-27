@@ -1527,6 +1527,9 @@ export default {
 
     TP_0X03_1095: "Abilita PF-Watt",
     TP_0X03_2265: "Tipo curva PF-Watt",
+    TP_0X03_2265_0: "Nessun limite di tensione",
+    TP_0X03_2265_1: "Limite di tensione",
+
     TP_0X03_2266: "Punto potenza iniziale",
     TP_0X03_2267: "Punto potenza finale",
     TP_0X03_2268: "FP iniziale",

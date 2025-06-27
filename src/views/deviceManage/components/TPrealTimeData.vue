@@ -12997,7 +12997,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2195')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 800-1000" placement="top">
+                  <el-tooltip content="Range: 0.8-1" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2195Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13256,7 +13256,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2206')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 5000-6500" placement="top">
+                  <el-tooltip content="Range: 50-65" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2206Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13285,7 +13285,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2207')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 5000-6500" placement="top">
+                  <el-tooltip content="Range: 50-65" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2207Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13314,7 +13314,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2208')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 5000-6500" placement="top">
+                  <el-tooltip content="Range: 50-65" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2208Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13343,7 +13343,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2209')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 5000-6500" placement="top">
+                  <el-tooltip content="Range: 50-65" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2209Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13401,7 +13401,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2211')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 4500-6000" placement="top">
+                  <el-tooltip content="Range: 45-60" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2211Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13429,7 +13429,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2212')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 4500-6000" placement="top">
+                  <el-tooltip content="Range: 45-60" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2212Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13458,7 +13458,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2213')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 4500-6000" placement="top">
+                  <el-tooltip content="Range: 45-60" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2213Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13486,7 +13486,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2214')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 4500-6000" placement="top">
+                  <el-tooltip content="Range: 45-60" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2214Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13598,7 +13598,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2218')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 0-1000" placement="top">
+                  <el-tooltip content="Range: 0-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2218Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13627,7 +13627,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2219')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 0-1000" placement="top">
+                  <el-tooltip content="Range: 0-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2219Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13802,7 +13802,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2226')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 2080-3000" placement="top">
+                  <el-tooltip content="Range: 208-300" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2226Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13831,7 +13831,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2227')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 2080-3000" placement="top">
+                  <el-tooltip content="Range: 208-300" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2227Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13860,7 +13860,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2228')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2228Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13889,7 +13889,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2229')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2229Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13918,7 +13918,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2230')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 2080-3000" placement="top">
+                  <el-tooltip content="Range: 208-300" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2230Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13947,7 +13947,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2231')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 1000-2400" placement="top">
+                  <el-tooltip content="Range: 100-240" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2231Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -13975,7 +13975,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2232')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 1000-2400" placement="top">
+                  <el-tooltip content="Range: 100-240" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2232Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14004,7 +14004,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2233')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2233Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14032,7 +14032,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2234')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2234Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14087,7 +14087,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2238')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 0-65535" placement="top">
+                  <el-tooltip content="Range: 0-655.35" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2238Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14115,7 +14115,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2239')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 0-65535" placement="top">
+                  <el-tooltip content="Range: 0-655.35" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2239Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14219,7 +14219,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2246')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 2080-3000" placement="top">
+                  <el-tooltip content="Range: 208-300" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2246Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14248,7 +14248,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2247')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 2080-3000" placement="top">
+                  <el-tooltip content="Range: 208-300" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2247Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14277,7 +14277,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2248')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2248Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14306,7 +14306,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2249')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2249Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14335,7 +14335,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2250')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 1000-2400" placement="top">
+                  <el-tooltip content="Range: 100-240" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2250Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14364,7 +14364,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2251')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: 1000-2400" placement="top">
+                  <el-tooltip content="Range: 100-240" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2251Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14392,7 +14392,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2252')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2252Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14421,7 +14421,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2253')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2253Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14449,7 +14449,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2254')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2254Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14477,7 +14477,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2255')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2255Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14552,13 +14552,23 @@
                                
                 <div style="display: flex">
                                    
-                  <el-tooltip content="Range: 0-10" placement="top">
-                    <el-input
-                      v-model="settingList['TP_0X03_2265Val']"
-                      :placeholder="$t('common.inputPrompt')"
-                    >
-                    </el-input>
-                  </el-tooltip>
+                  <el-select
+                    v-model="settingList['TP_0X03_2265Val']"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
+                  >
+                                       
+                    <el-option
+                      :label="$t('threePhase.TP_0X03_2265_0')"
+                      value="0"
+                    />
+                                       
+                    <el-option
+                      :label="$t('threePhase.TP_0X03_2265_1')"
+                      value="1"
+                    />
+                                     
+                  </el-select>
                                    
                   <el-button
                     type="text"
@@ -14641,7 +14651,7 @@
               >
                 <div style="display: flex">
                   <el-tooltip
-                    content="Range: 700~1000/-999~-700"
+                    content="Range: 0.7~1 / -0.999~-0.7"
                     placement="top"
                   >
                     <el-input
@@ -14672,7 +14682,7 @@
               >
                 <div style="display: flex">
                   <el-tooltip
-                    content="Range: 700~1000/-999~-700"
+                    content="Range: 0.7~1 / -0.999~-0.7"
                     placement="top"
                   >
                     <el-input
@@ -14712,7 +14722,7 @@
                                
                 <div style="display: flex">
                                    
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2285Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14743,7 +14753,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2286')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2286Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14772,7 +14782,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2287')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2287Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14801,7 +14811,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2288')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2288Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14830,7 +14840,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2289')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2289Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14858,7 +14868,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2290')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2290Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14887,7 +14897,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2291')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2291Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -14915,7 +14925,7 @@
                 v-if="CCIsDisplay('52', 'TP_0X03_2292')"
               >
                 <div style="display: flex">
-                  <el-tooltip content="Range: -1000-1000" placement="top">
+                  <el-tooltip content="Range: -100-100" placement="top">
                     <el-input
                       v-model="settingList['TP_0X03_2292Val']"
                       :placeholder="$t('common.inputPrompt')"
@@ -16154,7 +16164,7 @@ export default {
 }
 .custom-input {
   width: 100px;
-  margin-right: 10px;
+  margin-r: 10px;
 }
 .save-button {
   border: none;
