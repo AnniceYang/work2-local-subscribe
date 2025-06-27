@@ -229,11 +229,20 @@
             </el-form-item>
 
             <el-form-item :label="$t('common.usernameEmail')">
-              <el-input
-                v-model="listQuery.username"
-                :placeholder="$t('common.inputPrompt')"
-                @input="handleUserNameSearch"
-              />
+              <el-select
+                v-model="listQuery.bindUserId"
+                :placeholder="$t('common.selectPrompt')"
+                filterable
+                :filter-method="filterUser"
+                @focus="resetUserFilter"
+              >
+                <el-option
+                  v-for="item in filterUserList"
+                  :key="item.userId"
+                  :label="item.username"
+                  :value="item.userId"
+                />
+              </el-select>
             </el-form-item>
 
             <el-form-item :label="$t('deviceManage.countryCode')">
@@ -938,7 +947,7 @@
   </div>
 </template>
 <script>
-import { qryAppUser, qryinstallUser } from "@/api/appUser";
+import { qryAppUser, qryinstallUser, qryUser } from "@/api/appUser";
 import {
   qryDevice,
   delDevice,
@@ -1066,6 +1075,9 @@ export default {
       installUserList: [],
       filterInstallUserList: [],
 
+      UserList: [], //所有用户列表
+      filterUserList: [], //过滤后用于展示的数据
+
       devStatusFilter: [
         this.$t("userManage.normal"),
         this.$t("deviceManage.maintenance"),
@@ -1150,6 +1162,13 @@ export default {
       this.installUserList = res;
       this.filterInstallUserList = res;
       console.log("installUserList是：", this.installUserList);
+    });
+
+    // 查询用户
+    qryUser().then((res) => {
+      this.UserList = res;
+      this.filterUserList = res;
+      console.log("UserList是：", this.UserList);
     });
 
     // 解析url
@@ -1447,9 +1466,27 @@ export default {
         (item) => item.username.toLowerCase().includes(lowerCaseQuery) //根据用户名模糊匹配
       );
     },
+
+    //用户模糊查询
+    filterUser(query) {
+      if (!query) {
+        this.filterUserList = this.UserList; //输入为空时，显示完整列表
+        return;
+      }
+
+      const lowerCaseQuery = query.toLowerCase();
+      this.filterUserList = this.UserList.filter(
+        (item) => item.username.toLowerCase().includes(lowerCaseQuery) //根据用户名模糊匹配
+      );
+    },
+
     // 重置过滤列表为完整列表
     resetFilter() {
       this.filterInstallUserList = this.installUserList;
+    },
+
+    resetUserFilter() {
+      this.filterUserList = this.UserList;
     },
 
     //UserSettings dialog巴啦啦

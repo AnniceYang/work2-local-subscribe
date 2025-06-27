@@ -16,6 +16,15 @@ export function qryinstallUser() {
     method: "get",
   });
 }
+
+// 用户列表 查询
+export function qryUser() {
+  return request({
+    url: "/admin/lsydevice/listEndUser",
+    method: "get",
+  });
+}
+
 // 冻结用户
 export function lockAppUser(data) {
   return request({
