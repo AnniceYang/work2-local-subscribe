@@ -1454,6 +1454,7 @@ export default {
     pfWattSetting: "Curva PF-Watt",
     varWattSetting: "Curva Var-Watt",
     lvrtSetting: "Curva LVRT",
+    protectSetting: "Funzione di protezione",
 
     // Page52
     gridParams: "Parametri rete",
@@ -1551,6 +1552,8 @@ export default {
     TP_0X03_2311: "Ripristino potenza attiva",
     TP_0X03_1106: "Abilita LVRT",
     TP_0X03_2312: "Ripristino potenza reattiva",
+
+    TP_0X03_1037: "Abilitazione rilevamento isola",
 
     TP_0X03_1096: "Sett. Potenza Attiva Inv. B (Perc.)",
     TP_0X03_1097: "Sett. Potenza Attiva Inv. C (Perc.)",
@@ -5077,6 +5080,8 @@ export default {
     TP_0X03_2311: "Recupero potenza attiva",
     TP_0X03_1106: "Abilita LVRT",
     TP_0X03_2312: "Recupero potenza reattiva",
+
+    TP_0X03_1037: "Abilitazione rilevamento isola",
 
     TP_0X03_1096: "Sett. Potenza Attiva Inv. B (Perc.)",
     TP_0X03_1097: "Sett. Potenza Attiva Inv. C (Perc.)",

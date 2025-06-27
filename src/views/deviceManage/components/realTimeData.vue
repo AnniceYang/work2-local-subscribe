@@ -11514,7 +11514,7 @@
                   style="width: 100%"
                 >
                   <el-option label="0" value="0" />                  
-                  <el-option :label="$t('deviceManage.confirm')" value="111" />
+                  <el-option :label="$t('common.confirm')" value="111" />
                                  
                 </el-select>
                                
