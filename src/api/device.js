@@ -494,6 +494,35 @@ export function savePage52ConfigData(data) {
   });
 }
 
+export function savePage53ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage53",
+    method: "post",
+    data,
+  });
+}
+export function savePage54ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage54",
+    method: "post",
+    data,
+  });
+}
+export function savePage55ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage55",
+    method: "post",
+    data,
+  });
+}
+export function savePage56ConfigData(data) {
+  return request({
+    url: "/admin/param/set/updatePage56",
+    method: "post",
+    data,
+  });
+}
+
 // 保存Page10电池设置信息设置
 export function savePage10ConfigData(data) {
   return request({

@@ -32,7 +32,7 @@
                     :label="$t('common.exportNecessaryInfo')"
                     value="necessaryInfo"
                   ></el-option> -->
-                <el-option
+                <!-- <el-option
                   :label="`${$t('deviceManage.versionInfo')}(${$t(
                     'common.page'
                   )}31)`"
@@ -55,7 +55,7 @@
                     'common.page'
                   )}35)`"
                   value="tpPage35"
-                ></el-option>
+                ></el-option> -->
                 <el-option
                   :label="`${$t('deviceManage.monitorData')}(${$t(
                     'common.page'
@@ -98,12 +98,12 @@
                   )}47)`"
                   value="tpPage47"
                 ></el-option>
-                <el-option
+                <!-- <el-option
                   :label="`${$t('deviceManage.masterUser')}(${$t(
                     'common.page'
                   )}48)`"
                   value="tpPage48"
-                ></el-option>
+                ></el-option> -->
                 <el-option
                   :label="`${$t('deviceManage.scheduledSettings')}(${$t(
                     'common.page'
@@ -123,11 +123,37 @@
                   value="tpPage51"
                 ></el-option>
 
-                <el-option
+                <!-- <el-option
                   :label="`${$t('threePhase.gridParams')}(${$t(
                     'common.page'
                   )}52)`"
                   value="tpPage52"
+                ></el-option> -->
+
+                <el-option
+                  :label="`${$t('threePhase.bms')}(${$t('common.page')}53)`"
+                  value="tpPage53"
+                ></el-option>
+
+                <el-option
+                  :label="`${$t('threePhase.gridParams')}(${$t(
+                    'common.page'
+                  )}54)`"
+                  value="tpPage54"
+                ></el-option>
+
+                <el-option
+                  :label="`${$t('threePhase.genParams')}(${$t(
+                    'common.page'
+                  )}55)`"
+                  value="tpPage55"
+                ></el-option>
+
+                <el-option
+                  :label="`${$t('threePhase.pvParams')}(${$t(
+                    'common.page'
+                  )}56)`"
+                  value="tpPage56"
                 ></el-option>
 
                 <el-option
@@ -158,11 +184,6 @@
                   :label="$t('common.page48SettingRecord')"
                   value="page48SettingRecord"
                 ></el-option>
-                <el-option
-                  :label="$t('common.page49SettingRecord')"
-                  value="page49SettingRecord"
-                ></el-option>
-
                 <el-option
                   :label="$t('common.page49SettingRecord')"
                   value="page49SettingRecord"

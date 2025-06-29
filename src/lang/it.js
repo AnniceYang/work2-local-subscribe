@@ -1458,6 +1458,11 @@ export default {
 
     // Page52
     gridParams: "Parametri rete",
+    TP_0X03_2180: "Tempo di inattività Tau",
+    TP_0X03_2181: "Tempo di attività Tau",
+    TP_0X03_2180: "Tempo di inattività Tau",
+    TP_0X03_2181: "Tempo di attività Tau",
+
     TP_0X03_2195: "FP minimo",
     TP_0X03_2196: "Blocco potenza FP fisso",
     TP_0X03_2197: "Sblocco potenza FP fisso",
@@ -5005,6 +5010,8 @@ export default {
 
     //Page52 Per certificazione Austria
     gridParams: "Parametri di Rete",
+    TP_0X03_2180: "Tempo di inattività Tau",
+    TP_0X03_2181: "Tempo di attività Tau",
     TP_0X03_2195: "Fattore di potenza minimo",
     TP_0X03_2196: "Punto blocco potenza in modalità FP fissa",
     TP_0X03_2197: "Punto uscita potenza in modalità FP fissa",
