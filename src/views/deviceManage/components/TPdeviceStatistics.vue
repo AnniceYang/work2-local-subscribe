@@ -8,7 +8,7 @@
       </el-page-header>
       <div class="export-container">
         <el-button
-          v-if="isAdmin"
+          v-if="isAdmin || isInstaller"
           class="export"
           type="primary"
           icon="el-icon-download"
@@ -28,107 +28,124 @@
                 v-model="exportOptions.selectedPage"
                 :placeholder="$t('common.selectPrompt')"
               >
-                <!-- <el-option
-                    :label="$t('common.exportNecessaryInfo')"
-                    value="necessaryInfo"
-                  ></el-option> -->
-                <!-- <el-option
+                <el-option
+                  :label="$t('common.exportNecessaryInfo')"
+                  value="necessaryInfo"
+                  v-if="isAdmin"
+                ></el-option>
+                <el-option
                   :label="`${$t('deviceManage.versionInfo')}(${$t(
                     'common.page'
                   )}31)`"
                   value="tpPage31"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.energyFlowChart')}(${$t(
                     'common.page'
                   )}33)`"
                   value="tpPage33"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.electricityInformation')}(${$t(
                     'common.page'
                   )}34)`"
                   value="tpPage34"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.realTimePower')}(${$t(
                     'common.page'
                   )}35)`"
                   value="tpPage35"
-                ></el-option> -->
+                  v-if="isAdmin"
+                ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.monitorData')}(${$t(
                     'common.page'
                   )}41)`"
                   value="tpPage41"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.primaryControlData')}(${$t(
                     'common.page'
                   )}42)`"
                   value="tpPage42"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.meterData')}(${$t(
                     'common.page'
                   )}43)`"
                   value="tpPage43"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.eastBCUData')}(${$t(
                     'common.page'
                   )}44)`"
                   value="tpPage44"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.eastBMSData')}(${$t(
                     'common.page'
                   )}45)`"
                   value="tpPage45"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.deviceInformation')}(${$t(
                     'common.page'
                   )}46)`"
                   value="tpPage46"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.monitorSettings')}(${$t(
                     'common.page'
                   )}47)`"
                   value="tpPage47"
+                  v-if="isAdmin"
                 ></el-option>
-                <!-- <el-option
+                <el-option
                   :label="`${$t('deviceManage.masterUser')}(${$t(
                     'common.page'
                   )}48)`"
                   value="tpPage48"
-                ></el-option> -->
+                  v-if="isAdmin"
+                ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.scheduledSettings')}(${$t(
                     'common.page'
                   )}49)`"
                   value="tpPage49"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('threePhase.BCU_RD_Configuration')}(${$t(
                     'common.page'
                   )}50)`"
                   value="tpPage50"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('threePhase.BMS_RD_Configuration')}(${$t(
                     'common.page'
                   )}51)`"
                   value="tpPage51"
+                  v-if="isAdmin"
                 ></el-option>
 
-                <!-- <el-option
+                <el-option
                   :label="`${$t('threePhase.gridParams')}(${$t(
                     'common.page'
                   )}52)`"
                   value="tpPage52"
-                ></el-option> -->
+                  v-if="isAdmin"
+                ></el-option>
 
                 <el-option
                   :label="`${$t('threePhase.bms')}(${$t('common.page')}53)`"
@@ -159,34 +176,38 @@
                 <el-option
                   :label="$t('faultInfo.alarmInfo')"
                   value="alarm"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="$t('common.onoffline')"
                   value="onoffline"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="$t('common.upgradeResult')"
                   value="upgradeResult"
+                  v-if="isAdmin"
                 ></el-option>
-                <el-option
-                  :label="$t('common.upgradeResult')"
-                  value="upgradeResult"
-                ></el-option>
+
                 <el-option
                   :label="$t('common.patternModify')"
                   value="patternModify"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="$t('common.page47SettingRecord')"
                   value="page47SettingRecord"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="$t('common.page48SettingRecord')"
                   value="page48SettingRecord"
+                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="$t('common.page49SettingRecord')"
                   value="page49SettingRecord"
+                  v-if="isAdmin"
                 ></el-option>
 
                 <!-- <el-option
@@ -232,7 +253,7 @@
           >{{ deviceInfo.sn }}
           <span style="margin-left: 15px"></span>
           <el-button
-            v-if="isAdmin"
+            v-if="isAdmin || isInstaller"
             class="unbind"
             icon="el-icon-more"
             @click="showEnergyFlow"
@@ -415,7 +436,7 @@
 
           <span style="margin-left: 15px"></span>
           <el-button
-            v-if="isAdmin"
+            v-if="isAdmin || isInstaller"
             class="unbind"
             type="danger"
             icon="el-icon-delete"
@@ -444,7 +465,7 @@
             >{{ deviceInfo.installUserName }}
             <span style="margin-left: 15px"></span>
             <el-button
-              v-if="isAdmin"
+              v-if="isAdmin || isInstaller"
               class="unbind"
               type="danger"
               icon="el-icon-delete"
@@ -709,6 +730,10 @@ export default {
   computed: {
     isAdmin() {
       return this.$store.state.user.roles.includes("1");
+    },
+
+    isInstaller() {
+      return this.$store.state.user.roles.includes("2");
     },
 
     requireDateSelection() {

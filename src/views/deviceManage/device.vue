@@ -536,7 +536,7 @@
                   <el-button
                     type="text"
                     @click="handleSelfCheck(scope.row.id, scope.row.sn)"
-                    v-if="permissions.deviceSelfcheck"
+                    v-if="permissions.deviceSelfcheck && scope.row.tpType !== 3"
                   >
                     {{ $t("common.deviceSelfcheck") }}
                   </el-button>
@@ -551,7 +551,7 @@
                     type="text"
                     style="color: red"
                     @click="handleDel(scope.row.id)"
-                    v-if="permissions.admin_lsydevice_del"
+                    v-if="isAdmin"
                   >
                     {{ $t("common.delete") }}
                   </el-button>
@@ -668,6 +668,7 @@
               </el-col> -->
               <el-col>
                 <el-button
+                  v-if="isAdmin"
                   class="dialog-button"
                   type="primary"
                   block
@@ -1148,6 +1149,10 @@ export default {
 
     isAdmin() {
       return this.$store.state.user.roles.includes("1");
+    },
+
+    isInstaller() {
+      return this.$store.state.user.roles.includes("2");
     },
     isUser() {
       return this.$store.state.user.roles.includes("3");

@@ -47,13 +47,13 @@
           <el-menu-item index="43">{{
             $t("deviceManage.meterData")
           }}</el-menu-item>
-          <el-menu-item index="44" v-if="isAdmin">{{
+          <el-menu-item index="44" v-if="isAdmin || isInstaller">{{
             $t("deviceManage.eastBCUData")
           }}</el-menu-item>
-          <el-menu-item index="45" v-if="isAdmin">{{
+          <el-menu-item index="45" v-if="isAdmin || isInstaller">{{
             $t("deviceManage.eastBMSData")
           }}</el-menu-item>
-          <el-menu-item index="46" v-if="isAdmin">{{
+          <el-menu-item index="46" v-if="isAdmin || isInstaller">{{
             $t("deviceManage.deviceInformation")
           }}</el-menu-item>
         </template>
@@ -77,18 +77,18 @@
             $t("threePhase.gridParams")
           }}</el-menu-item> -->
 
-          <el-menu-item index="53" v-if="isAdmin">{{
+          <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
             $t("threePhase.bms")
           }}</el-menu-item>
 
-          <el-menu-item index="54" v-if="isAdmin">{{
+          <el-menu-item index="54" v-if="isAdmin || isInstaller">{{
             $t("threePhase.gridParams")
           }}</el-menu-item>
 
-          <el-menu-item index="55" v-if="isAdmin">{{
+          <el-menu-item index="55" v-if="isAdmin || isInstaller">{{
             $t("threePhase.genParams")
           }}</el-menu-item>
-          <el-menu-item index="56" v-if="isAdmin">{{
+          <el-menu-item index="56" v-if="isAdmin || isInstaller">{{
             $t("threePhase.pvParams")
           }}</el-menu-item>
         </template>
@@ -3506,11 +3506,26 @@
                   ) && CCIsDisplay('45', 'TP_0X04_5660')
                 "
                 :key="`TP_0X04_5660_${item.index}`"
-                :label="$t(`threePhase.TP_0X04_5660_${item.index}`)"
+                :label="''"
               >
-                {{
-                  item.bit === 1 ? $t("threePhase.has") : $t("threePhase.none")
-                }}
+                <span
+                  style="
+                    display: inline-block;
+                    white-space: normal;
+                    word-break: keep-all;
+                    word-wrap: break-word;
+                    max-width: 160px;
+                  "
+                >
+                  {{ $t(`threePhase.TP_0X04_5660_${item.index}`) }}
+                </span>
+                <span style="margin-left: 12px">
+                  {{
+                    item.bit === 1
+                      ? $t("threePhase.has")
+                      : $t("threePhase.none")
+                  }}
+                </span>
               </el-descriptions-item>
 
               <el-descriptions-item
@@ -3841,11 +3856,13 @@
                 v-if="CCIsDisplay('47', 'TP_0X03_1112')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_1112Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                  </el-input>
+                  <el-tooltip content="Range: 0-65535" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_1112Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4026,13 +4043,15 @@
 
               <el-descriptions-item :label="$t('threePhase.TP_0X03_8')">
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_8Val']"
-                    v-if="CCIsDisplay('47', 'TP_0X03_8')"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">Min</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-99" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_8Val']"
+                      v-if="CCIsDisplay('47', 'TP_0X03_8')"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">Min</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4047,13 +4066,16 @@
 
               <el-descriptions-item :label="$t('threePhase.TP_0X03_9')">
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_9Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                    v-if="CCIsDisplay('47', 'TP_0X03_9')"
-                  >
-                    <template slot="append">Min</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-9999" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_9Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                      v-if="CCIsDisplay('47', 'TP_0X03_9')"
+                    >
+                      <template slot="append">Min</template>
+                    </el-input>
+                  </el-tooltip>
+
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4155,11 +4177,13 @@
               </el-descriptions-item>
               <el-descriptions-item :label="$t('threePhase.TP_0X03_27')">
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_27Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                    v-if="CCIsDisplay('47', 'TP_0X03_27')"
-                  />
+                  <el-tooltip content="Range: 1-247" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_27Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                      v-if="CCIsDisplay('47', 'TP_0X03_27')"
+                    />
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4220,11 +4244,13 @@
               </el-descriptions-item>
               <el-descriptions-item :label="$t('threePhase.TP_0X03_32')">
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_32Val']"
-                    v-if="CCIsDisplay('47', 'TP_0X03_32')"
-                    :placeholder="$t('common.inputPrompt')"
-                  />
+                  <el-tooltip content="Range: 1-247" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_32Val']"
+                      v-if="CCIsDisplay('47', 'TP_0X03_32')"
+                      :placeholder="$t('common.inputPrompt')"
+                    />
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4286,13 +4312,15 @@
 
               <el-descriptions-item :label="$t('threePhase.TP_0X03_44')">
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_44Val']"
-                    v-if="CCIsDisplay('47', 'TP_0X03_44')"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append"></template>
-                  </el-input>
+                  <el-tooltip content="Range: 101-107" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_44Val']"
+                      v-if="CCIsDisplay('47', 'TP_0X03_44')"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append"></template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -4335,13 +4363,15 @@
 
               <el-descriptions-item :label="$t('threePhase.TP_0X03_46')">
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_46Val']"
-                    v-if="CCIsDisplay('47', 'TP_0X03_46')"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append"></template>
-                  </el-input>
+                  <el-tooltip content="Range: 1-12" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_46Val']"
+                      v-if="CCIsDisplay('47', 'TP_0X03_46')"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append"></template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7505,12 +7535,14 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_76')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_76Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">Month</template>
-                  </el-input>
+                  <el-tooltip content="Range: 1-12" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_76Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">Month</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7527,12 +7559,14 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_77')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_77Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">Month</template>
-                  </el-input>
+                  <el-tooltip content="Range: 1-12" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_77Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">Month</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7611,12 +7645,14 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_80')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_80Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">h</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-23" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_80Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">h</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7634,12 +7670,14 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_81')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_81Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">min</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-59" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_81Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">min</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -7657,12 +7695,14 @@
                 v-if="CCIsDisplay('49', 'TP_0X03_82')"
               >
                 <div style="display: flex">
-                  <el-input
-                    v-model="settingList['TP_0X03_82Val']"
-                    :placeholder="$t('common.inputPrompt')"
-                  >
-                    <template slot="append">h</template>
-                  </el-input>
+                  <el-tooltip content="Range: 0-23" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_82Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <template slot="append">h</template>
+                    </el-input>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     style="margin-left: 5px"
@@ -15771,7 +15811,7 @@
               v-if="CCIsDisplay('53', 'TP_0X03_1049')"
             >
               <div style="display: flex">
-                <el-tooltip content="Range: 0-1200" placement="top">
+                <el-tooltip content="Range: 0-60" placement="top">
                   <el-input
                     v-model="settingList['TP_0X03_1049Val']"
                     :placeholder="$t('common.inputPrompt')"
@@ -15918,7 +15958,7 @@
               v-if="CCIsDisplay('53', 'TP_0X03_1055')"
             >
               <div style="display: flex">
-                <el-tooltip content="Range: 1-15%" placement="top">
+                <el-tooltip content="Range: 0-15%" placement="top">
                   <el-input
                     v-model.number="settingList['TP_0X03_1055Val']"
                     type="number"
@@ -20978,14 +21018,25 @@ export default {
   data() {
     return {
       validationMap: {
+        TP_0X03_1112: { min: 0, max: 65535 },
+        TP_0X03_8: { min: 0, max: 99 },
+        TP_0X03_9: { min: 0, max: 9999 },
+        TP_0X03_27: { min: 1, max: 247 },
+        TP_0X03_32: { min: 1, max: 247 },
+
+        TP_0X03_44: { min: 101, max: 107 },
+        TP_0X03_46: { min: 1, max: 12 },
+
+        TP_0X03_55: { min: 0, max: 60 },
+
         TP_0X03_1048: { min: 0, max: 1000 },
-        TP_0X03_1049: { min: 0, max: 1200 },
-        TP_0X03_1050: { min: 480, max: 6000 },
-        TP_0X03_1051: { min: 480, max: 6000 },
-        TP_0X03_1052: { min: 480, max: 6000 },
-        TP_0X03_1053: { min: 480, max: 6000 },
+        TP_0X03_1049: { min: 0, max: 60 },
+        TP_0X03_1050: { min: 180, max: 650 },
+        TP_0X03_1051: { min: 180, max: 650 },
+        TP_0X03_1052: { min: 150, max: 600 },
+        TP_0X03_1053: { min: 150, max: 600 },
         TP_0X03_1054: { min: 15, max: 80 },
-        TP_0X03_1055: { min: 1, max: 15 },
+        TP_0X03_1055: { min: 0, max: 15 },
 
         TP_0X03_1089: { min: 0, max: 60000 },
         TP_0X03_1057: { min: -0.999, max: 1 },
@@ -21521,6 +21572,10 @@ export default {
       return roles.includes("1") || roles.includes("5");
     },
 
+    isInstaller() {
+      return this.$store.state.user.roles.includes("2");
+    },
+
     // 计算属性，根据 WiFi 强度值计算强度级别
     getWifiStrengthLevel() {
       return (wifiStrength) => {
@@ -21725,7 +21780,9 @@ export default {
     },
 
     handleSave1(key, val) {
-      this.saveConfigSettings1(this.buildSendData(key, val));
+      this.checkAndSaveWithValidation(key, val, (k, v) => {
+        this.saveConfigSettings1(this.buildSendData(k, v));
+      });
     },
 
     handleSave2(key, val) {
@@ -21824,20 +21881,17 @@ export default {
     checkAndSaveWithValidation(key, val, saveHandler) {
       const rule = this.validationMap[key];
 
-      // 支持 ranges 多段范围
+      // 范围校验（支持 ranges 和 min/max）
       if (rule && rule.ranges && rule.ranges.length > 0) {
         const valid = rule.ranges.some((r) => val >= r.min && val <= r.max);
         if (!valid) {
           const rangeText = rule.ranges
             .map((r) => `${r.min}~${r.max}`)
-            .join(" 或 ");
+            .join(" or ");
           this.$message.error(`${this.$t("common.inputPrompt")} ${rangeText}`);
           return;
         }
-      }
-
-      // 支持单段范围（min/max）
-      else if (
+      } else if (
         rule &&
         typeof rule.min !== "undefined" &&
         typeof rule.max !== "undefined"
@@ -21850,7 +21904,66 @@ export default {
         }
       }
 
-      // 通过校验或不需要校验
+      // 特殊字段之间的逻辑校验
+      const epsilon = 0.0001;
+      const list = this.settingList;
+
+      const bulk = "TP_0X03_1050";
+      const float = "TP_0X03_1051";
+      const dod = "TP_0X03_1053";
+      const eod = "TP_0X03_1052";
+      const gridSOC = "TP_0X03_1054";
+      const offgridSOC = "TP_0X03_1055";
+
+      // Bulk ≥ Float + 1V
+      if (key === bulk) {
+        const floatVal = parseFloat(list[float + "Val"]);
+        if (val < floatVal + 1 - epsilon) {
+          this.$message.error(this.$t("validation.bulkHigherThanFloat"));
+          return;
+        }
+      }
+      if (key === float) {
+        const bulkVal = parseFloat(list[bulk + "Val"]);
+        if (val > bulkVal - 1 + epsilon) {
+          this.$message.error(this.$t("validation.floatLowerThanBulk"));
+          return;
+        }
+      }
+
+      // DOD ≥ EOD + 1
+      if (key === dod) {
+        const eodVal = parseFloat(list[eod + "Val"]);
+        if (val < eodVal + 1 - epsilon) {
+          this.$message.error(this.$t("validation.dodHigherThanEod"));
+          return;
+        }
+      }
+      if (key === eod) {
+        const dodVal = parseFloat(list[dod + "Val"]);
+        if (val > dodVal - 1 + epsilon) {
+          this.$message.error(this.$t("validation.eodLowerThanDod"));
+          return;
+        }
+      }
+
+      // 并网 SOC ≥ 离网 SOC + 10%
+      if (key === gridSOC) {
+        const offVal = parseFloat(list[offgridSOC + "Val"]);
+        if (val < offVal + 10 - epsilon) {
+          this.$message.error(this.$t("validation.gridHigherThanOff"));
+          return;
+        }
+      }
+      if (key === offgridSOC) {
+        const gridVal = parseFloat(list[gridSOC + "Val"]);
+        if (val > gridVal - 10 + epsilon) {
+          this.$message.error(this.$t("validation.offLowerThanGrid"));
+          return;
+        }
+      }
+
+      // 通过全部校验，执行保存
       saveHandler(key, val);
     },
 

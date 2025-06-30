@@ -453,7 +453,7 @@
 
           <span style="margin-left: 15px"></span>
           <el-button
-            v-if="isAdmin"
+            v-if="isAdmin || isInstaller"
             class="unbind"
             type="danger"
             icon="el-icon-delete"
@@ -482,7 +482,7 @@
             >{{ deviceInfo.installUserName }}
             <span style="margin-left: 15px"></span>
             <el-button
-              v-if="isAdmin"
+              v-if="isAdmin || isInstaller"
               class="unbind"
               type="danger"
               icon="el-icon-delete"
@@ -748,6 +748,10 @@ export default {
   computed: {
     isAdmin() {
       return this.$store.state.user.roles.includes("1");
+    },
+
+    isInstaller() {
+      return this.$store.state.user.roles.includes("2");
     },
 
     requireDateSelection() {

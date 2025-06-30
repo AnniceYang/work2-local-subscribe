@@ -496,6 +496,15 @@ export default {
     bit15: "BMS8 告警",
   },
 
+  validation: {
+    dodHigherThanEod: "DOD需至少比EOD高1V。",
+    eodLowerThanDod: "EOD需最多比DOD低1V。",
+    bulkHigherThanFloat: "Bulk需至少比Float高1V。",
+    floatLowerThanBulk: "Float需最多比Bulk低1V。",
+    gridHigherThanOff: "并网SOC需≥离网SOC+10%。",
+    offLowerThanGrid: "离网SOC需≤并网SOC-10%。",
+  },
+
   //三相系统配置中文
   threePhase: {
     //Page41 监控数据
@@ -4225,7 +4234,7 @@ export default {
     TP_0X03_10: "开机命令",
     TP_0X03_11: "关机命令",
 
-    TP_0X03_20_21_22: "设置系统时间(年，月)",
+    TP_0X03_20_21_22: "系统时间",
     TP_0X03_26: "485-1通讯协议类型",
     TP_0X03_27: "485-1通讯地址",
     TP_0X03_28: "485-1通讯波特率",

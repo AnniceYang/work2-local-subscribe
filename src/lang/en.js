@@ -61,7 +61,7 @@ export default {
     unbind: "Unbind",
     exportNecessaryInfo: "Export Necessary Info",
     selectInstaller: "Select Installer",
-    selectDataPage: "Select DataPage",
+    selectDataPage: "Select",
     selectPrompt: "Select Prompt",
     selectDate: "Select Date",
     onoffline: "OnOffline record",
@@ -504,6 +504,22 @@ export default {
     bit13: "BMS6 Warning",
     bit14: "BMS7 Warning",
     bit15: "BMS8 Warning",
+  },
+
+  //特殊参数单独校验
+  validation: {
+    dodHigherThanEod:
+      "The value of Battery DOD must be at least 1V higher than Battery EOD.",
+    eodLowerThanDod:
+      "The value of Battery EOD must be at most 1V lower than Battery DOD.",
+    bulkHigherThanFloat:
+      "Battery Bulk Charge Voltage must be at least 1V higher than Battery Float Charge Voltage.",
+    floatLowerThanBulk:
+      "Battery Float Charge Voltage must be at most 1V lower than Battery Bulk Charge Voltage.",
+    gridHigherThanOff:
+      "Grid-connected SOC value must be at least 10% higher than off-grid SOC value.",
+    offLowerThanGrid:
+      "Off-grid SOC value must be at most 10% lower than grid-connected SOC value.",
   },
 
   //三相系统配置中文
@@ -1245,7 +1261,12 @@ export default {
     TP_0X04_5659_10: "Module Internal Communication Warning",
     TP_0X04_5659_12: "Discharge Output Overcurrent",
 
-    TP_0X04_5660: "Current alarm/status 3",
+    TP_0X04_5660: "Current Alarm/Status 3",
+    TP_0X04_5660_3: "Current Alarm3 - Input Connection Fault",
+    TP_0X04_5660_4: "Current Alarm3 - Soft Start Failure",
+    TP_0X04_5660_5: "Current Alarm3 - BMS Communication Failure",
+    TP_0X04_5660_6: "Current Alarm3 - SPI Flash Error",
+    TP_0X04_5660_15: "Current Alarm3 - Battery Overcurrent during Charging",
 
     TP_0X04_5662: "Battery input voltage",
     TP_0X04_5663: "Battery side bus voltage",
@@ -1337,7 +1358,7 @@ export default {
     TP_0X03_10: "Power On",
     TP_0X03_11: "Power Off",
 
-    TP_0X03_20_21_22: "Set System Time (Year, Month)",
+    TP_0X03_20_21_22: "System Time",
     TP_0X03_26: "485-1 Comm Protocol type",
     TP_0X03_27: "485-1 Comm Addr",
     TP_0X03_28: "485-1 Comm Baud",
