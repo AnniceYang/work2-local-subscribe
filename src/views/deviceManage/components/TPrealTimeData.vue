@@ -15787,7 +15787,7 @@
               v-if="CCIsDisplay('53', 'TP_0X03_1048')"
             >
               <div style="display: flex">
-                <el-tooltip content="Range: 0-1000" placement="top">
+                <el-tooltip content="Range: 0-50" placement="top">
                   <el-input
                     v-model="settingList['TP_0X03_1048Val']"
                     :placeholder="$t('common.inputPrompt')"
@@ -21029,7 +21029,7 @@ export default {
 
         TP_0X03_55: { min: 0, max: 60 },
 
-        TP_0X03_1048: { min: 0, max: 1000 },
+        TP_0X03_1048: { min: 0, max: 50 },
         TP_0X03_1049: { min: 0, max: 60 },
         TP_0X03_1050: { min: 180, max: 650 },
         TP_0X03_1051: { min: 180, max: 650 },

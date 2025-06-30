@@ -18077,7 +18077,7 @@ export default {
         return;
       }
 
-      if (val > 100 && acCouplingVal !== 2) {
+      if (val > 100 && acCouplingVal !== "2") {
         this.$message.warning(this.$t("common.antiBackflowWarning"));
         return;
       }
