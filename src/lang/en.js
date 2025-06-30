@@ -4980,7 +4980,7 @@ export default {
     TP_0X03_10: "Power On",
     TP_0X03_11: "Power Off",
 
-    TP_0X03_20_21_22: "Set System Time (Year, Month)",
+    TP_0X03_20_21_22: "System Time",
     TP_0X03_26: "485-1 Comm Protocol type",
     TP_0X03_27: "485-1 Comm Addr",
     TP_0X03_28: "485-1 Comm Baud",

@@ -108,7 +108,6 @@
                     'common.page'
                   )}47)`"
                   value="tpPage47"
-                  v-if="isAdmin"
                 ></el-option>
                 <el-option
                   :label="`${$t('deviceManage.masterUser')}(${$t(
