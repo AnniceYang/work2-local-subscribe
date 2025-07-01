@@ -1460,7 +1460,7 @@ export default {
     TP_0X03_1086: "Grid Frequency Protection Lower Limit Time 3",
     TP_0X03_1087: "Grid Frequency Protect Recovery Time",
     TP_0X03_1088: "Grid 10min over voltage protect value",
-    TP_0X03_1089: "Grid Connection Wait Time",
+    TP_0X03_1089: "Connect network waiting time",
     TP_0X03_1090: "Reconnection waiting time",
 
     TP_0X03_1091: "Reactive Power Percentage",
@@ -1577,6 +1577,7 @@ export default {
     TP_0X03_2255: "Volt Var curve exit power threshold",
 
     TP_0X03_1095: "PF Watt (curve) enable",
+    disable: "disable",
     TP_0X03_2265: "PF Watt curve type",
     TP_0X03_2265_0: "No voltage limit",
     TP_0X03_2265_1: "voltage limit",
@@ -2806,8 +2807,8 @@ export default {
     twoStageUnderfrequency: "Two stage underfrequency(81<. S2)",
     manuallyClearingFaults: "Clean Fault",
     automaticOperation: "Automatic operation",
-    handMovement: "hand movement",
-    automatic: "automatic",
+    handMovement: "Manual",
+    automatic: "Automatic",
     manuallyLock: "Unlock System Lock",
     deviceCommunicationBaudRate: "Collector COMM BAUD",
     deviceCheckBitSelection: "COMM Parity Bit",
@@ -5079,7 +5080,7 @@ export default {
     TP_0X03_1086: "Grid Frequency Protection Lower Limit Time 3",
     TP_0X03_1087: "Grid Frequency Protect Recovery Time",
     TP_0X03_1088: "Grid 10min over voltage protect value",
-    TP_0X03_1089: "Grid Connection Wait Time",
+    TP_0X03_1089: "Connect network waiting time",
     TP_0X03_1090: "Reconnection waiting time",
 
     TP_0X03_1091: "Reactive Power Percentage",

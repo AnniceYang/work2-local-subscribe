@@ -1455,7 +1455,7 @@ export default {
     TP_0X03_1086: "Tempo Limite Inf. Freq. Rete 3",
     TP_0X03_1087: "Tempo Recupero Freq. Rete",
     TP_0X03_1088: "Sovratensione 10 Minuti Rete",
-    TP_0X03_1089: "Tempo Attesa Conn. Rete",
+    TP_0X03_1089: "Attesa connessione rete",
     TP_0X03_1090: "Tempo Attesa Riconn.",
 
     TP_0X03_1091: "Percentuale Potenza Reatt.",
@@ -1574,6 +1574,7 @@ export default {
     TP_0X03_2255: "Volt-Var esce soglia potenza",
 
     TP_0X03_1095: "Attiva curva PF-Watt",
+    disable: "Disattiva",
     TP_0X03_2265: "Tipo curva PF-Watt",
     TP_0X03_2265_0: "Senza limite tensione",
     TP_0X03_2265_1: "Con limite tensione",
@@ -2800,7 +2801,7 @@ export default {
     twoStageUnderfrequency: "Secondo stadio di sottofrequenza",
     manuallyClearingFaults: "Cancella guasti",
     automaticOperation: "Esecuzione automatica",
-    handMovement: "Movimento manuale",
+    handMovement: "Manuale",
     automatic: "Automatico",
     manuallyLock: "Sblocca sistema",
     deviceCommunicationBaudRate: "Baud COMM",
@@ -5045,7 +5046,7 @@ export default {
     TP_0X03_1086: "Tempo Limite Inf. Freq. Rete 3",
     TP_0X03_1087: "Tempo Recupero Freq. Rete",
     TP_0X03_1088: "Sovratensione 10 Minuti Rete",
-    TP_0X03_1089: "Tempo Attesa Conn. Rete",
+    TP_0X03_1089: "Attesa connessione rete",
     TP_0X03_1090: "Tempo Attesa Riconn.",
 
     TP_0X03_1091: "Percentuale Potenza Reatt.",

@@ -47,13 +47,13 @@
           <el-menu-item index="43">{{
             $t("deviceManage.meterData")
           }}</el-menu-item>
-          <el-menu-item index="44" v-if="isAdmin || isInstaller">{{
+          <el-menu-item index="44" v-if="isAdmin">{{
             $t("deviceManage.eastBCUData")
           }}</el-menu-item>
-          <el-menu-item index="45" v-if="isAdmin || isInstaller">{{
+          <el-menu-item index="45" v-if="isAdmin">{{
             $t("deviceManage.eastBMSData")
           }}</el-menu-item>
-          <el-menu-item index="46" v-if="isAdmin || isInstaller">{{
+          <el-menu-item index="46" v-if="isAdmin">{{
             $t("deviceManage.deviceInformation")
           }}</el-menu-item>
         </template>
@@ -13306,7 +13306,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -13891,7 +13891,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -14309,7 +14309,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -14672,7 +14672,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -15120,7 +15120,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -18015,7 +18015,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -18595,7 +18595,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -19066,7 +19066,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -19425,7 +19425,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    
@@ -20193,7 +20193,7 @@
                     style="width: 100%"
                   >
                                        
-                    <el-option :label="$t('deviceManage.notallow')" value="0" />
+                    <el-option :label="$t('threePhase.disable')" value="0" />
                                        
                     <el-option :label="$t('deviceManage.enable')" value="1" />  
                                    

@@ -28,11 +28,11 @@
                 v-model="exportOptions.selectedPage"
                 :placeholder="$t('common.selectPrompt')"
               >
-                <el-option
+                <!-- <el-option
                   :label="$t('common.exportNecessaryInfo')"
                   value="necessaryInfo"
                   v-if="isAdmin"
-                ></el-option>
+                ></el-option> -->
                 <el-option
                   :label="`${$t('deviceManage.versionInfo')}(${$t(
                     'common.page'
@@ -252,7 +252,7 @@
           >{{ deviceInfo.sn }}
           <span style="margin-left: 15px"></span>
           <el-button
-            v-if="isAdmin || isInstaller"
+            v-if="isAdmin"
             class="unbind"
             icon="el-icon-more"
             @click="showEnergyFlow"

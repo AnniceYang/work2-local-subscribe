@@ -686,6 +686,8 @@
       <el-dialog
         :title="$t('deviceManage.renameDeviceUser')"
         :visible.sync="userRenameDialogVisible"
+        :close-on-click-modal="false"
+        :close-on-press-escape="false"
         width="400px"
       >
         <el-input
@@ -706,6 +708,8 @@
       <el-dialog
         :title="$t('deviceManage.renameDeviceInstaller')"
         :visible.sync="installerRenameDialogVisible"
+        :close-on-click-modal="false"
+        :close-on-press-escape="false"
         width="400px"
       >
         <el-input
