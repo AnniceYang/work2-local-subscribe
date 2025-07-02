@@ -75,12 +75,12 @@
                   value="page9"
                 ></el-option>
 
-                <el-option
+                <!-- <el-option
                   :label="`${$t('deviceManage.batterySettingInfo')}(${$t(
                     'common.page'
                   )}10)`"
                   value="page10"
-                ></el-option>
+                ></el-option> -->
 
                 <el-option
                   :label="`${$t('deviceManage.scheduledSettings')}(${$t(

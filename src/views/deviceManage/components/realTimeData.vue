@@ -21,9 +21,9 @@
           $t("deviceManage.batteryParameters")
         }}</el-menu-item>
 
-        <el-menu-item index="10" v-if="isAdmin">{{
+        <!-- <el-menu-item index="10" v-if="isAdmin">{{
           $t("deviceManage.batterySettingInfo")
-        }}</el-menu-item>
+        }}</el-menu-item> -->
 
         <el-menu-item index="11" v-if="isAdmin">{{
           $t("deviceManage.scheduledSettings")
@@ -11206,7 +11206,7 @@
         </el-card>
       </template>
 
-      <template v-else-if="activeIndex === '10'">
+      <!-- <template v-else-if="activeIndex === '10'">
         <el-card style="margin-top: 10px">
           <el-descriptions
             :title="$t('deviceManage.batterySettingInfo')"
@@ -11536,7 +11536,7 @@
             </el-descriptions-item>
           </el-descriptions>
         </el-card>
-      </template>
+      </template> -->
 
       <template v-else-if="activeIndex === '11'">
         <el-card style="margin-top: 10px">
