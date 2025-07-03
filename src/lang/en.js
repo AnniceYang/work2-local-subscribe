@@ -1506,6 +1506,13 @@ export default {
     TP_0X03_2315: "LVRT curve zero penetration voltage",
     TP_0X03_2316: "LVRT data backup time before curve crossing",
 
+    TP_0X03_2313: "LVRT curve reactive support enable",
+    TP_0X03_2314: "LVRT curve reactive power support coefficient",
+    TP_0X03_1105: "Var-Watt (curve) Enable",
+    TP_0X03_1137: "DRM",
+    TP_0X03_1137_0: "Shielded",
+    TP_0X03_1137_1: "Enabled",
+
     TP_0X03_2180: "Reactive power time constant Tau",
     TP_0X03_2181: "Active power time constant Tau",
     TP_0X03_2195: "Minimum power factor value",
@@ -5125,6 +5132,13 @@ export default {
     TP_0X03_2308: "LVRT curve traversal recovery filtering time",
     TP_0X03_2315: "LVRT curve zero penetration voltage",
     TP_0X03_2316: "LVRT data backup time before curve crossing",
+
+    TP_0X03_2313: "LVRT curve reactive support enable",
+    TP_0X03_2314: "LVRT curve reactive power support coefficient",
+    TP_0X03_1105: "Var-Watt (curve) Enable",
+    TP_0X03_1137: "DRM",
+    TP_0X03_1137_0: "Shielded",
+    TP_0X03_1137_1: "Enabled",
 
     TP_0X03_2180: "Reactive power time constant Tau",
     TP_0X03_2181: "Active power time constant Tau",

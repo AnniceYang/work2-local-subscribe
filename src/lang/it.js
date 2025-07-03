@@ -1504,6 +1504,13 @@ export default {
     TP_0X03_2315: "LVRT tensione penetrazione zero",
     TP_0X03_2316: "LVRT backup dati prima attraversamento",
 
+    TP_0X03_2313: "Abilitazione supporto reattivo curva LVRT",
+    TP_0X03_2314: "Coefficiente supporto potenza reattiva curva LVRT",
+    TP_0X03_1105: "Abilitazione Var-Watt (curva)",
+    TP_0X03_1137: "DRM",
+    TP_0X03_1137_0: "Schermato",
+    TP_0X03_1137_1: "Abilitato",
+
     TP_0X03_2180: "Costante tempo potenza reattiva Tau",
     TP_0X03_2181: "Costante tempo potenza attiva Tau",
     TP_0X03_2195: "Valore minimo fattore potenza",
@@ -5094,6 +5101,13 @@ export default {
     TP_0X03_2308: "LVRT filtro recupero attraversamento",
     TP_0X03_2315: "LVRT tensione penetrazione zero",
     TP_0X03_2316: "LVRT backup dati prima attraversamento",
+
+    TP_0X03_2313: "Abilitazione supporto reattivo curva LVRT",
+    TP_0X03_2314: "Coefficiente supporto potenza reattiva curva LVRT",
+    TP_0X03_1105: "Abilitazione Var-Watt (curva)",
+    TP_0X03_1137: "DRM",
+    TP_0X03_1137_0: "Schermato",
+    TP_0X03_1137_1: "Abilitato",
 
     TP_0X03_2180: "Costante tempo potenza reattiva Tau",
     TP_0X03_2181: "Costante tempo potenza attiva Tau",

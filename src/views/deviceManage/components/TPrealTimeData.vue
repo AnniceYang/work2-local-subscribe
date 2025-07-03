@@ -64,9 +64,9 @@
           <!-- <el-menu-item index="48">{{
             $t("deviceManage.masterUser")
           }}</el-menu-item> -->
-          <el-menu-item index="49" v-if="isAdmin">{{
+          <!-- <el-menu-item index="49" v-if="isAdmin">{{
             $t("deviceManage.scheduledSettings")
-          }}</el-menu-item>
+          }}</el-menu-item> -->
           <el-menu-item index="50" v-if="isAdmin">{{
             $t("threePhase.BCU_RD_Configuration")
           }}</el-menu-item>
@@ -4604,7 +4604,7 @@
                   >
                 </div>
               </el-descriptions-item>
-              <el-descriptions-item :label="$t('threePhase.TP_0X03_71')">
+              <!-- <el-descriptions-item :label="$t('threePhase.TP_0X03_71')">
                 <div style="display: flex">
                   <el-select
                     v-model="settingList['TP_0X03_71Val']"
@@ -4635,7 +4635,7 @@
                     >{{ $t("common.save") }}</el-button
                   >
                 </div>
-              </el-descriptions-item>
+              </el-descriptions-item> -->
               <el-descriptions-item :label="$t('threePhase.TP_0X03_72')">
                 <div style="display: flex">
                   <el-select
@@ -16945,6 +16945,40 @@
                   >
                 </div>
               </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X03_1137')"
+                v-if="CCIsDisplay('54', 'TP_0X03_1137')"
+              >
+                <div style="display: flex">
+                  <el-select
+                    v-model="settingList['TP_0X03_1137Val']"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
+                  >
+                    <el-option
+                      :label="$t('threePhase.TP_0X03_1137_0')"
+                      value="0"
+                    />
+                    <el-option
+                      :label="$t('threePhase.TP_0X03_1137_1')"
+                      value="1"
+                    />
+                  </el-select>
+                  <el-button
+                    type="text"
+                    style="margin-left: 5px"
+                    v-if="CCIsSetting('54', 'TP_0X03_1137')"
+                    @click="
+                      handleSave8(
+                        'TP_0X03_1137',
+                        settingList['TP_0X03_1137Val']
+                      )
+                    "
+                    >{{ $t("common.save") }}</el-button
+                  >
+                </div>
+              </el-descriptions-item>
             </el-descriptions>
           </el-card>
 
@@ -19847,6 +19881,42 @@
           <el-card style="margin-bottom: 20px">
             <el-descriptions :column="3" border>
               <el-descriptions-item
+                :label="$t('threePhase.TP_0X03_1105')"
+                v-if="CCIsDisplay('54', 'TP_0X03_1105')"
+              >
+                               
+                <div style="display: flex">
+                                   
+                  <el-select
+                    v-model="settingList['TP_0X03_1105Val']"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
+                  >
+                                       
+                    <el-option :label="$t('threePhase.disable')" value="0" />
+                                       
+                    <el-option :label="$t('deviceManage.enable')" value="1" />  
+                                   
+                  </el-select>
+                                   
+                  <el-button
+                    type="text"
+                    style="margin-left: 5px"
+                    v-if="CCIsSetting('54', 'TP_0X03_1105')"
+                    @click="
+                      handleSave8(
+                        'TP_0X03_1105',
+                        settingList['TP_0X03_1105Val']
+                      )
+                    "
+                    >{{ $t("common.save") }}</el-button
+                  >
+                                 
+                </div>
+                             
+              </el-descriptions-item>
+
+              <el-descriptions-item
                 :label="$t('threePhase.TP_0X03_2285')"
                 v-if="CCIsDisplay('54', 'TP_0X03_2285')"
               >
@@ -20469,6 +20539,75 @@
                       handleSave8(
                         'TP_0X03_2312',
                         settingList['TP_0X03_2312Val']
+                      )
+                    "
+                    >{{ $t("common.save") }}</el-button
+                  >
+                                 
+                </div>
+                       
+              </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X03_2313')"
+                v-if="CCIsDisplay('54', 'TP_0X03_2313')"
+              >
+                               
+                <div style="display: flex">
+                                   
+                  <el-select
+                    v-model="settingList['TP_0X03_2313Val']"
+                    :placeholder="$t('common.selectPrompt')"
+                    style="width: 100%"
+                  >
+                                       
+                    <el-option :label="$t('threePhase.disable')" value="0" />
+                                       
+                    <el-option :label="$t('deviceManage.enable')" value="1" />  
+                                   
+                  </el-select>
+                                   
+                  <el-button
+                    type="text"
+                    style="margin-left: 5px"
+                    v-if="CCIsSetting('54', 'TP_0X03_2313')"
+                    @click="
+                      handleSave8(
+                        'TP_0X03_2313',
+                        settingList['TP_0X03_2313Val']
+                      )
+                    "
+                    >{{ $t("common.save") }}</el-button
+                  >
+                                 
+                </div>
+                             
+              </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X03_2314')"
+                v-if="CCIsDisplay('54', 'TP_0X03_2314')"
+              >
+                               
+                <div style="display: flex">
+                                   
+                  <el-tooltip content="Range: 0-655.35" placement="top">
+                    <el-input
+                      v-model="settingList['TP_0X03_2314Val']"
+                      :placeholder="$t('common.inputPrompt')"
+                    >
+                      <!-- <template slot="append">V</template> -->
+                    </el-input>
+                  </el-tooltip>
+                                   
+                  <el-button
+                    type="text"
+                    style="margin-left: 5px"
+                    v-if="CCIsSetting('54', 'TP_0X03_2314')"
+                    @click="
+                      handleSave8(
+                        'TP_0X03_2314',
+                        settingList['TP_0X03_2314Val']
                       )
                     "
                     >{{ $t("common.save") }}</el-button
@@ -21174,6 +21313,8 @@ export default {
         TP_0X03_2310: { min: 1, max: 65535 },
         TP_0X03_2311: { min: 1, max: 65535 },
         TP_0X03_2312: { min: 1, max: 65535 },
+
+        TP_0X03_2314: { min: 0, max: 655.35 },
 
         TP_0X03_2180: { min: 0, max: 600 },
         TP_0X03_2181: { min: 0, max: 600 },
