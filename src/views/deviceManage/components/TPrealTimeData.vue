@@ -17898,7 +17898,7 @@
                       v-model="settingList['TP_0X03_2195Val']"
                       :placeholder="$t('common.inputPrompt')"
                     >
-                      <template slot="append">℃</template>
+                      <!-- <template slot="append">℃</template> -->
                     </el-input>
                   </el-tooltip>
                   <el-button
