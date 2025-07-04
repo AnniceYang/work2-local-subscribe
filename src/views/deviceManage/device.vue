@@ -1743,19 +1743,12 @@ export default {
 
     // 新增
     handleForm(info) {
-      this.$nextTick(() => {
-        this.dataForm = {};
-        this.$refs.deviceForm.init(this.listQuery.ilk, info);
-        this.visible = true;
-      });
+      this.$refs.deviceForm.init(this.listQuery.ilk, info, false);
     },
 
     //编辑
     handleForm1(info) {
-      this.$nextTick(() => {
-        this.$refs.deviceForm.init(this.listQuery.ilk, info, true);
-        this.visible = true;
-      });
+      this.$refs.deviceForm.init(this.listQuery.ilk, info, true);
     },
 
     // 提高频率

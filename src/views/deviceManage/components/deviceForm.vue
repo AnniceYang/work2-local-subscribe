@@ -249,9 +249,9 @@ import { qryModel } from "@/api/model";
 import { qryDeviceType } from "@/api/deviceType";
 export default {
   props: {
-    isEditMode: Boolean,
+    // isEditMode: Boolean,
     isRoleExcluded: Boolean,
-    dataForm: Object,
+    // dataForm: Object,
   },
   data() {
     return {
