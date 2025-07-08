@@ -1307,8 +1307,13 @@ export default {
     batteryWork3: "Discharging Allowed, Charging Prohibited",
 
     TP_0X04_5713: "BMS SolfVer",
-    TP_0X04_5714: "Fan state",
-    TP_0X04_5719: "Heating state",
+    TP_0X04_5714: "Fan State",
+    TP_0X04_5714_0: "Fault",
+    TP_0X04_5714_1: "Running",
+    TP_0X04_5714_2: "Stopped",
+    TP_0X04_5719: "Heating State",
+    TP_0X04_5719_0: "Not Started",
+    TP_0X04_5719_1: "Heating",
 
     totalStatus0: "Charge Allowed, Discharge Allowed",
     totalStatus1: "Charge Not Allowed, Discharge Allowed",
@@ -4942,8 +4947,13 @@ export default {
     batteryWork3: "Discharging Allowed, Charging Prohibited",
 
     TP_0X04_5713: "BMS SolfVer",
-    TP_0X04_5714: "Fan state",
-    TP_0X04_5719: "Heating state",
+    TP_0X04_5714: "Fan State",
+    TP_0X04_5714_0: "Fault",
+    TP_0X04_5714_1: "Running",
+    TP_0X04_5714_2: "Stopped",
+    TP_0X04_5719: "Heating State",
+    TP_0X04_5719_0: "Not Started",
+    TP_0X04_5719_1: "Heating",
 
     TP_0X04_5720: "Maximum Charge Voltage",
     TP_0X04_5721: "Maximum Charge Current",

@@ -3703,13 +3703,13 @@
                 :label="$t('threePhase.TP_0X04_5714')"
                 v-if="CCIsDisplay('45', 'TP_0X04_5714')"
               >
-                {{ voListMap["45"]["TP_0X04_5714"].val }}
+                {{ FanState[voListMap["45"]["TP_0X04_5714"].val] }}
               </el-descriptions-item>
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_5719')"
                 v-if="CCIsDisplay('45', 'TP_0X04_5719')"
               >
-                {{ voListMap["45"]["TP_0X04_5719"].val }}
+                {{ HeatState[voListMap["45"]["TP_0X04_5719"].val] }}
               </el-descriptions-item>
             </el-descriptions>
           </el-card>
@@ -21513,6 +21513,15 @@ export default {
         2: this.$t("threePhase.batteryWork2"),
         3: this.$t("threePhase.batteryWork3"),
       },
+      FanState: {
+        0: this.$t("threePhase.TP_0X04_5714_0"),
+        1: this.$t("threePhase.TP_0X04_5714_1"),
+        2: this.$t("threePhase.TP_0X04_5714_2"),
+      },
+      HeatState: {
+        0: this.$t("threePhase.TP_0X04_5719_0"),
+        1: this.$t("threePhase.TP_0X04_5719_1"),
+      },
       totalStatusFilter: {
         0: this.$t("threePhase.totalStatus0"),
         1: this.$t("threePhase.totalStatus1"),
@@ -21694,6 +21703,7 @@ export default {
         threePhaseMeterBasic: false,
         threePhaseMeterBasicObj: {},
       },
+
       settingList: {},
       voListMap: {},
     };
@@ -22134,6 +22144,10 @@ export default {
     handleSelect(index) {
       if (this.deviceInfo.onlineStatus === 1) {
         this.activeIndex = index;
+
+        // 切页时清理settingList，保留当前页对应参数
+        this.clearSettingListExceptPage(index);
+
         if (index === "0") {
           this.$nextTick(() => {
             this.$refs.selfTest.init(this.deviceInfo);
@@ -22145,6 +22159,28 @@ export default {
         this.$message.info(this.$t("common.deviceOffline"));
         console.log("AKB48你是大傻瓜");
       }
+    },
+
+    // 清理 settingList，保留当前页的 key
+    clearSettingListExceptPage(currentPage) {
+      // 先拿所有已经存在的 key 列表
+      const keys = Object.keys(this.settingList);
+
+      keys.forEach((fullKey) => {
+        // fullKey 形如 "TP_0X03_1047Val"
+        // 判断这个 key 是否属于 currentPage ，依据 voListMap 的 pageType 和 key 的关系
+
+        // 这里简单判断：从 voListMap 中寻找是否当前页有这个 key
+        const pageMap = this.voListMap[currentPage] || {};
+
+        // 把 key 转回原 key，去掉尾部 'Val'
+        const originKey = fullKey.replace(/Val$/, "");
+
+        if (!pageMap[originKey]) {
+          // 当前页不存在这个参数，清除
+          this.$delete(this.settingList, fullKey);
+        }
+      });
     },
 
     goBack() {
