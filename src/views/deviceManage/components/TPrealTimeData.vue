@@ -64,19 +64,19 @@
           <el-menu-item index="48" v-if="isAdmin">{{
             $t("deviceManage.masterUser")
           }}</el-menu-item>
-          <!-- <el-menu-item index="49" v-if="isAdmin">{{
+          <el-menu-item index="49" v-if="isAdmin">{{
             $t("deviceManage.scheduledSettings")
-          }}</el-menu-item> -->
-          <!-- <el-menu-item index="50" v-if="isAdmin">{{
+          }}</el-menu-item>
+          <el-menu-item index="50" v-if="isAdmin">{{
             $t("threePhase.BCU_RD_Configuration")
           }}</el-menu-item>
           <el-menu-item index="51" v-if="isAdmin">{{
             $t("threePhase.BMS_RD_Configuration")
-          }}</el-menu-item> -->
+          }}</el-menu-item>
           <!-- <el-menu-item index="52" v-if="isAdmin">{{
             $t("threePhase.gridParams")
           }}</el-menu-item> -->
-          <!-- 
+
           <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
             $t("threePhase.bms")
           }}</el-menu-item>
@@ -90,7 +90,7 @@
           }}</el-menu-item>
           <el-menu-item index="56" v-if="isAdmin || isInstaller">{{
             $t("threePhase.pvParams")
-          }}</el-menu-item> -->
+          }}</el-menu-item>
         </template>
       </el-menu>
 

@@ -116,13 +116,13 @@
                   value="tpPage48"
                   v-if="isAdmin"
                 ></el-option>
-                <!-- <el-option
+                <el-option
                   :label="`${$t('deviceManage.scheduledSettings')}(${$t(
                     'common.page'
                   )}49)`"
                   value="tpPage49"
                   v-if="isAdmin"
-                ></el-option> -->
+                ></el-option>
                 <el-option
                   :label="`${$t('threePhase.BCU_RD_Configuration')}(${$t(
                     'common.page'
