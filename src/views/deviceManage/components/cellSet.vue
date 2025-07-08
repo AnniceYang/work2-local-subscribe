@@ -65,7 +65,10 @@
                 type="primary"
                 icon="el-icon-plus"
                 circle
-                v-if="index === 0 && dataForm.chargeSwitch === 1"
+                v-if="
+                  index === dataForm.chargeTimeQuantum.length - 1 &&
+                  dataForm.chargeSwitch === 1
+                "
               />
               <el-button
                 @click="delChargeTime(index)"
@@ -73,7 +76,10 @@
                 type="danger"
                 icon="el-icon-delete"
                 circle
-                v-else
+                :disabled="
+                  dataForm.chargeSwitch === 0 ||
+                  dataForm.chargeTimeQuantum.length === 1
+                "
               />
             </div>
           </el-form-item>
@@ -135,7 +141,10 @@
                 type="primary"
                 icon="el-icon-plus"
                 circle
-                v-if="index === 0 && dataForm.dischargeSwitch === 1"
+                v-if="
+                  index === dataForm.dischargeTimeQuantum.length - 1 &&
+                  dataForm.dischargeSwitch === 1
+                "
               />
               <el-button
                 @click="delDischargeTime(index)"
@@ -143,7 +152,10 @@
                 type="danger"
                 icon="el-icon-delete"
                 circle
-                v-else
+                :disabled="
+                  dataForm.dischargeSwitch === 0 ||
+                  dataForm.dischargeTimeQuantum.length === 1
+                "
               />
             </div>
           </el-form-item>
@@ -203,7 +215,10 @@
                 type="primary"
                 icon="el-icon-plus"
                 circle
-                v-if="index === 0 && dataForm.releaseSwitch === 1"
+                v-if="
+                  index === dataForm.releaseTimeQuantum.length - 1 &&
+                  dataForm.releaseSwitch === 1
+                "
               />
               <el-button
                 @click="delReleaseTime(index)"
@@ -211,7 +226,10 @@
                 type="danger"
                 icon="el-icon-delete"
                 circle
-                v-else
+                :disabled="
+                  dataForm.releaseSwitch === 0 ||
+                  dataForm.releaseTimeQuantum.length === 1
+                "
               />
             </el-row>
           </el-form-item>
@@ -393,7 +411,8 @@ export default {
 
     // 校验时间段逻辑
     validateTimeSettings() {
-      const errors = [];
+      // const errors = [];
+      const errors = new Set(); // 原来是数组，现在用 Set 自动去重
 
       // 校验转换为分钟后的时间段
       const convertToMinutes = (timeQuantum) => {
@@ -406,8 +425,11 @@ export default {
       // 检查是否填写了起始时间和截止时间
       const validateEmptyStartEnd = (timeQuantum, label) => {
         timeQuantum.forEach((item) => {
+          if (timeQuantum.every((item) => !item.start && !item.end)) {
+            errors.add(this.$t("deviceManage.validateTimeEmpty"));
+          }
           if (item.start === undefined || item.end === undefined) {
-            errors.push(this.$t("deviceManage.timeEmptyError", { label }));
+            errors.add(this.$t("deviceManage.timeEmptyError", { label }));
           }
         });
       };
@@ -417,7 +439,7 @@ export default {
         // 检查每个时间段的起始时间是否大于或等于结束时间
         timeQuantum.forEach((item) => {
           if (item.start >= item.end) {
-            errors.push(this.$t("deviceManage.timeStartEndError"));
+            errors.add(this.$t("deviceManage.timeStartEndError"));
           }
         });
 
@@ -427,7 +449,7 @@ export default {
           .sort((a, b) => a.start - b.start); // 使用数字比较，确保按时间顺序排序
         for (let i = 0; i < sorted.length - 1; i++) {
           if (sorted[i].end > sorted[i + 1].start) {
-            errors.push(this.$t("deviceManage.timeOverlapError"));
+            errors.add(this.$t("deviceManage.timeOverlapError"));
           }
         }
       };
@@ -437,7 +459,7 @@ export default {
         time1.forEach((t1) => {
           time2.forEach((t2) => {
             if (t1.end > t2.start && t1.start < t2.end) {
-              errors.push(this.$t("deviceManage.timeOverlapError"));
+              errors.add(this.$t("deviceManage.timeOverlapError"));
             }
           });
         });
@@ -537,7 +559,7 @@ export default {
         );
       }
 
-      return errors;
+      return Array.from(errors); // 最后返回数组
     },
 
     // 校验时间段重叠
@@ -594,6 +616,39 @@ export default {
       console.log("this.dataForm", this.dataForm);
 
       const errors = this.validateTimeSettings();
+
+      // 额外校验：启用时必须至少有一段时间段
+      if (
+        this.dataForm.chargeSwitch === 1 &&
+        this.dataForm.chargeTimeQuantum.length === 0
+      ) {
+        this.$message.error(
+          this.$t("deviceManage.timePeriodOfCharging") +
+            this.$t("deviceManage.atLeastOnePeriod")
+        );
+        return;
+      }
+      if (
+        this.dataForm.dischargeSwitch === 1 &&
+        this.dataForm.dischargeTimeQuantum.length === 0
+      ) {
+        this.$message.error(
+          this.$t("deviceManage.timePeriodOfElectricitySales") +
+            this.$t("deviceManage.atLeastOnePeriod")
+        );
+        return;
+      }
+      if (
+        this.dataForm.releaseSwitch === 1 &&
+        this.dataForm.releaseTimeQuantum.length === 0
+      ) {
+        this.$message.error(
+          this.$t("deviceManage.timePeriodOfDischarging") +
+            this.$t("deviceManage.atLeastOnePeriod")
+        );
+        return;
+      }
+
       if (errors.length > 0) {
         this.$message.error(errors.join("\n"));
         return;
@@ -699,6 +754,7 @@ export default {
       });
     },
     delChargeTime(index) {
+      if (this.dataForm.chargeTimeQuantum.length <= 1) return;
       this.dataForm.chargeTimeQuantum.splice(index, 1);
     },
     addDischargeTime() {

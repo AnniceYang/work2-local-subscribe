@@ -2254,11 +2254,12 @@ export default {
     timePeriodOfDischarging: "Time period of discharging",
     deviceBatterySettings: "Device battery settings",
     restoreDefaultSettings: "Restore default settings",
-    validateCharge: "Please enter the charging time period until SOC",
-    validateDischarge:
-      "Please enter the selling time period for charging up to SOC",
+    validateCharge: "Please enter the charge cut-off SOC",
+    validateDischarge: "Please enter the electricity selling cut-off SOC",
+
     validateData: "Please fill in the data completely",
     validateTimePeriod: "The time period range cannot overlap",
+    atLeastOnePeriod: "At least one time period must be retained",
 
     validateTimeEmpty:
       "The time period cannot be empty. Please add at least one valid time period.",

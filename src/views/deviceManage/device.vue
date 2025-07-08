@@ -355,7 +355,7 @@
               </span>
               <span v-else-if="item.key === 'pvConnection'">
                 <span v-if="item.status === 2" class="large-text">N/A</span>
-                <i :class="getStatusIcon(item.status)"></i>
+                <i v-else :class="getStatusIcon(item.status)"></i>
               </span>
               <i v-else :class="getStatusIcon(item.status)"></i>
             </span>

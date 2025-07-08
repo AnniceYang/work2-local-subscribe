@@ -109,13 +109,13 @@
                   )}47)`"
                   value="tpPage47"
                 ></el-option>
-                <!-- <el-option
+                <el-option
                   :label="`${$t('deviceManage.masterUser')}(${$t(
                     'common.page'
                   )}48)`"
                   value="tpPage48"
                   v-if="isAdmin"
-                ></el-option> -->
+                ></el-option>
                 <!-- <el-option
                   :label="`${$t('deviceManage.scheduledSettings')}(${$t(
                     'common.page'

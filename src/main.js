@@ -1,6 +1,6 @@
 //  main.js 项目入口文件，vue根实例在这创建
 //定义当前版本号（上线时修改版本号即可）
-const CURRENT_APP_VERSION = "1.0.1";
+const CURRENT_APP_VERSION = "1.0.2";
 
 // 检查本地存储的版本
 const localVersion = localStorage.getItem("app_version");

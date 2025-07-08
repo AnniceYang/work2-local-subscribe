@@ -2252,10 +2252,12 @@ export default {
     timePeriodOfDischarging: "Periodo di scarica",
     deviceBatterySettings: "Impostazioni della batteria del dispositivo",
     restoreDefaultSettings: "Ripristina impostazioni predefinite",
-    validateCharge: "Inserisci SOC di fine carica per il periodo di carica",
-    validateDischarge: "Inserisci SOC di fine vendita per il periodo di carica",
+    validateCharge: "Inserisci il SOC di fine carica",
+    validateDischarge: "Inserisci il SOC di fine vendita di energia",
+
     validateData: "Si prega di compilare tutti i dati",
     validateTimePeriod: "Il periodo non può sovrapporsi",
+    atLeastOnePeriod: "È necessario mantenere almeno un intervallo di tempo",
 
     validateTimeEmpty:
       "Il periodo di tempo non può essere vuoto. Aggiungi almeno un periodo valido.",

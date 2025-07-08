@@ -18607,395 +18607,106 @@ export default {
         }
       );
     },
+
+    // 通用权限获取（展示类）
+    getDisplayPermission(key1, key2, role, data) {
+      const suffixMap = {
+        1: "isShow",
+        2: "installerIsShow",
+        3: "consumerIsShow",
+        4: "installerIsShow",
+        5: "isShow",
+        default: "isShow",
+      };
+      const suffix = suffixMap[role] || suffixMap["default"];
+      try {
+        return !!data[key1][key2 + suffix];
+      } catch (e) {
+        return true; // 默认显示
+      }
+    },
+
+    // 通用权限获取（设置类）
+    getSetPermission(key1, key2, role, data) {
+      const suffixMap = {
+        1: "canSet",
+        2: "installerCanSet",
+        3: "consumerCanSet",
+        4: "installerCanSet",
+        5: "canSet",
+        default: "canSet",
+      };
+      const suffix = suffixMap[role] || suffixMap["default"];
+      try {
+        return !!data[key1][key2 + suffix];
+      } catch (e) {
+        return true;
+      }
+    },
+
     // 运行信息
     operationInformationIsDisplay(key1, key2) {
-      let role = this.userInfo.roles[0];
-      // console.log(
-      //   "运行信息参数配置" + this.operationInformation[key1][key2 + "isShow"]
-      // );
-      if (role == "1") {
-        if (this.operationInformation[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.operationInformation[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.operationInformation[key1][key2 + "consumerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.operationInformation[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.operationInformation[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getDisplayPermission(
+        key1,
+        key2,
+        role,
+        this.operationInformation
+      );
     },
     // 系统设置
     systemSetIsDisplay(key1, key2) {
-      let role = this.userInfo.roles[0];
-      // console.log(this.operationInformation[key1][key2 + 'isShow'])
-      if (role == "1") {
-        if (this.systemSet[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.systemSet[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.systemSet[key1][key2 + "consumerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.systemSet[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.systemSet[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
-    },
-    // 系统设置--保存
-    systemSetBtnIsDisplay(key1, key2) {
-      let role = this.userInfo.roles[0];
-      // console.log(this.operationInformation[key1][key2 + 'isShow'])
-      if (role == "1") {
-        if (this.systemSet[key1][key2 + "canSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.systemSet[key1][key2 + "installerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.systemSet[key1][key2 + "consumerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.systemSet[key1][key2 + "installerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.systemSet[key1][key2 + "canSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getDisplayPermission(key1, key2, role, this.systemSet);
     },
 
-    //单相定时设置配置
+    // 系统设置--保存
+    systemSetBtnIsDisplay(key1, key2) {
+      const role = this.userInfo.roles[0];
+      return this.getSetPermission(key1, key2, role, this.systemSet);
+    },
+
+    // 单相定时设置配置
     timeSettingIsDisplay(key1, key2) {
-      let role = this.userInfo.roles[0];
-      if (role == "1") {
-        if (this.subList[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.subList[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.subList[key1][key2 + "consumerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.subList[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.subList[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getDisplayPermission(key1, key2, role, this.subList);
     },
 
     timeSettingIsSet(key1, key2) {
-      let role = this.userInfo.roles[0];
-      if (role == "1") {
-        if (this.subList[key1][key2 + "canSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.subList[key1][key2 + "installerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.subList[key1][key2 + "consumerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.subList[key1][key2 + "installerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.subList[key1][key2 + "canSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getSetPermission(key1, key2, role, this.subList);
     },
-
-    //电池设置信息配置
+    // 电池设置信息配置
     batterySetInfoIsDisplay(key1, key2) {
-      let role = this.userInfo.roles[0];
-      if (role == "1") {
-        if (this.subList[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.subList[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.subList[key1][key2 + "consumerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.subList[key1][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.subList[key1][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getDisplayPermission(key1, key2, role, this.subList);
     },
 
     batterySetInfoIsSet(key1, key2) {
-      let role = this.userInfo.roles[0];
-      if (role == "1") {
-        if (this.subList[key1][key2 + "canSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.subList[key1][key2 + "installerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.subList[key1][key2 + "consumerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.subList[key1][key2 + "installerCanSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.subList[key1][key2 + "canSet"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getSetPermission(key1, key2, role, this.subList);
     },
 
-    // 电池参数
+    // 电池参数（特殊 key1）
     batteryParameterIsDisplay(key2) {
-      let role = this.userInfo.roles[0];
-      // console.log(this.batteryParameter[key1][key2 + 'isShow'])
-      if (role == "1") {
-        if (this.batteryParameter["batterySetObj"][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (this.batteryParameter["batterySetObj"][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (this.batteryParameter["batterySetObj"][key2 + "consumerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (this.batteryParameter["batterySetObj"][key2 + "installerIsShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (this.batteryParameter["batterySetObj"][key2 + "isShow"]) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getDisplayPermission(
+        "batterySetObj",
+        key2,
+        role,
+        this.batteryParameter
+      );
     },
-    // 三相
+
+    // 三相参数（特殊 key1）
     threePhaseMeterParameterIsDisplay(key2) {
-      let role = this.userInfo.roles[0];
-      // console.log(this.batteryParameter[key1][key2 + 'isShow'])
-      if (role == "1") {
-        if (
-          this.threePhaseMeterParameter["threePhaseMeterBasicObj"][
-            key2 + "isShow"
-          ]
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "2") {
-        if (
-          this.threePhaseMeterParameter["threePhaseMeterBasicObj"][
-            key2 + "installerIsShow"
-          ]
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "3") {
-        if (
-          this.threePhaseMeterParameter["threePhaseMeterBasicObj"][
-            key2 + "consumerIsShow"
-          ]
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "4") {
-        if (
-          this.threePhaseMeterParameter["threePhaseMeterBasicObj"][
-            key2 + "installerIsShow"
-          ]
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      if (role == "5") {
-        if (
-          this.threePhaseMeterParameter["threePhaseMeterBasicObj"][
-            key2 + "isShow"
-          ]
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      return true;
+      const role = this.userInfo.roles[0];
+      return this.getDisplayPermission(
+        "threePhaseMeterBasicObj",
+        key2,
+        role,
+        this.threePhaseMeterParameter
+      );
     },
     // 数据处理转换
     paramsChange(res) {

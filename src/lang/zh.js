@@ -2242,10 +2242,11 @@ export default {
     timePeriodOfDischarging: "放电时间段",
     deviceBatterySettings: "设备电池设置",
     restoreDefaultSettings: "恢复默认设置",
-    validateCharge: "请输入充电时间段充电截至SOC",
-    validateDischarge: "请输入卖电时间段充电截至SOC",
+    validateCharge: "请输入充电截至SOC",
+    validateDischarge: "请输入卖电截至SOC",
     validateData: "请将数据填写完整",
     validateTimePeriod: "时间段范围不能重合",
+    atLeastOnePeriod: "至少需要保留一个时间段",
 
     validateTimeEmpty: "时间段不能为空，请添加至少一个有效时间段。",
     timeEmptyError: "存在未填写起始时间或截止时间，请检查！",
