@@ -17,7 +17,7 @@
         <el-menu-item index="info">{{
           $t("deviceManage.operationInformation")
         }}</el-menu-item>
-        <el-menu-item index="settings">{{
+        <el-menu-item index="settings" v-if="isAdmin || isInstaller">{{
           $t("deviceManage.settingParams")
         }}</el-menu-item>
         <el-menu-item
@@ -58,10 +58,10 @@
           }}</el-menu-item>
         </template>
         <template v-if="activeCategory === 'settings'">
-          <el-menu-item index="47">{{
+          <el-menu-item index="47" v-if="isAdmin || isInstaller">{{
             $t("deviceManage.monitorSettings")
           }}</el-menu-item>
-          <el-menu-item index="48" v-if="isAdmin">{{
+          <el-menu-item index="48" v-if="isAdmin || isInstaller">{{
             $t("deviceManage.masterUser")
           }}</el-menu-item>
           <el-menu-item index="49" v-if="isAdmin">{{
@@ -77,7 +77,7 @@
             $t("threePhase.gridParams")
           }}</el-menu-item> -->
 
-          <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
+          <!-- <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
             $t("threePhase.bms")
           }}</el-menu-item>
 
@@ -90,7 +90,7 @@
           }}</el-menu-item>
           <el-menu-item index="56" v-if="isAdmin || isInstaller">{{
             $t("threePhase.pvParams")
-          }}</el-menu-item>
+          }}</el-menu-item> -->
         </template>
       </el-menu>
 
@@ -21710,6 +21710,13 @@ export default {
   },
 
   computed: {
+    visibleCategories() {
+      const categories = ["info"];
+      if (isAdmin || isInstaller) categories.push("settings");
+      if (systemSet.otherSetObj.countryCodeVal === "1") categories.push("0");
+      return categories;
+    },
+
     isAdmin() {
       const roles = this.$store.state.user.roles;
       return roles.includes("1") || roles.includes("5");
@@ -22132,7 +22139,14 @@ export default {
       }
     },
     handleMainSelect(index) {
-      this.activeCategory = index;
+      // 只有在有权限的情况下才允许进入 settings 菜单
+      if (index === "settings" && !(this.isAdmin || this.isInstaller)) {
+        // 无权限，自动重定向回 info
+        this.activeCategory = "info";
+      } else {
+        this.activeCategory = index;
+      }
+
       if (index === "info") {
         this.activeIndex = "41";
         this.handleSelect("41");

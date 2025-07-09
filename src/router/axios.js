@@ -30,18 +30,25 @@ axios.interceptors.request.use(
     NProgress.start(); // start progress bar
     const TENANT_ID = getStore({ name: "tenantId" });
     const isToken = (config.headers || {}).isToken === false;
-    const token = store.getters.access_token;
+
+    // 这里加个判断：如果前端给请求设置了 config.withCredentials = false，就不带cookie和token
+    if (config.withCredentials === false) {
+      // 不带cookie，也不加token
+      config.withCredentials = false; // 明确关闭
+    } else {
+      // 默认带cookie和token逻辑
+      const token = store.getters.access_token;
+      if (token && !isToken) {
+        config.headers["Authorization"] = "Bearer " + token; // token
+      }
+      if (TENANT_ID) {
+        config.headers["TENANT-ID"] = TENANT_ID; // 租户ID
+      }
+    }
+
+    // 语言头
     const language = store.getters.language;
-    if (token && !isToken) {
-      config.headers["Authorization"] = "Bearer " + token; // token
-    }
-    if (TENANT_ID) {
-      config.headers["TENANT-ID"] = TENANT_ID; // 租户ID
-    }
-    if (language == "en-US") {
-      config.headers["Accept-Language"] = language;
-    }
-    if (language == "it") {
+    if (language == "en-US" || language == "it") {
       config.headers["Accept-Language"] = language;
     }
 
