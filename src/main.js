@@ -116,6 +116,8 @@ new Vue({
 
 //定时检测新版本
 setInterval(() => {
+  console.log("[版本检查] 每分钟轮询一次 version.js");
+
   fetch(`/version.js?t=${Date.now()}`)
     .then((res) => res.text())
     .then((text) => {
@@ -127,7 +129,7 @@ setInterval(() => {
 
         // ✅ 加提示（不影响体验）
         Vue.prototype.$message({
-          message: "系统已更新，页面即将刷新",
+          message: "检测到系统已更新，页面将于 3 秒后自动刷新以载入最新内容~",
           type: "info",
           duration: 3000,
         });
