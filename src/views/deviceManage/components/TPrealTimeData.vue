@@ -77,7 +77,7 @@
             $t("threePhase.gridParams")
           }}</el-menu-item> -->
 
-          <!-- <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
+          <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
             $t("threePhase.bms")
           }}</el-menu-item>
 
@@ -90,7 +90,7 @@
           }}</el-menu-item>
           <el-menu-item index="56" v-if="isAdmin || isInstaller">{{
             $t("threePhase.pvParams")
-          }}</el-menu-item> -->
+          }}</el-menu-item>
         </template>
       </el-menu>
 

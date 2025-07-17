@@ -1,14 +1,31 @@
 //  main.js 项目入口文件，vue根实例在这创建
 //定义当前版本号（上线时修改版本号即可）
-const CURRENT_APP_VERSION = "1.0.2";
+import CURRENT_APP_VERSION from "./version";
 
-// 检查本地存储的版本
-const localVersion = localStorage.getItem("app_version");
+// 检查版本号 + 避免死循环刷新
+const storedVersion = localStorage.getItem("app_version");
+const refreshedFlag = sessionStorage.getItem("refreshed_by_version");
 
-if (localVersion !== CURRENT_APP_VERSION) {
+if (storedVersion !== CURRENT_APP_VERSION && !refreshedFlag) {
   localStorage.setItem("app_version", CURRENT_APP_VERSION);
-  // 强制从服务器刷新页面，避免缓存旧代码导致的问题
-  window.location.reload(true);
+  sessionStorage.setItem("refreshed_by_version", "1"); // 避免多次刷新
+  console.log(`🚀 版本更新，清缓存并刷新页面`);
+
+  // 清理缓存
+  if (window.caches && typeof caches.keys === "function") {
+    caches.keys().then((names) => names.forEach((name) => caches.delete(name)));
+  }
+
+  // 清 storage（除了版本号和刷新标记）
+  Object.keys(localStorage).forEach((key) => {
+    if (key !== "app_version") localStorage.removeItem(key);
+  });
+
+  sessionStorage.clear();
+  sessionStorage.setItem("refreshed_by_version", "1");
+
+  // 推荐使用 replace 避免产生历史记录污染
+  window.location.replace(window.location.origin + window.location.pathname);
 }
 
 import "babel-polyfill";
@@ -96,3 +113,32 @@ new Vue({
   i18n,
   render: (h) => h(App),
 }).$mount("#app");
+
+//定时检测新版本
+setInterval(() => {
+  fetch(`/version.js?t=${Date.now()}`)
+    .then((res) => res.text())
+    .then((text) => {
+      const match = text.match(/"(.+?)"/);
+      const latestVersion = match ? match[1] : null;
+
+      if (latestVersion && latestVersion !== CURRENT_APP_VERSION) {
+        console.log("📢 检测到新版本：", latestVersion);
+
+        // ✅ 加提示（不影响体验）
+        Vue.prototype.$message({
+          message: "系统已更新，页面即将刷新",
+          type: "info",
+          duration: 3000,
+        });
+
+        setTimeout(() => {
+          localStorage.setItem("app_version", latestVersion);
+          window.location.reload();
+        }, 3200); // 给个延迟，不要秒刷
+      }
+    })
+    .catch((err) => {
+      console.warn("版本检查失败", err);
+    });
+}, 60 * 1000);

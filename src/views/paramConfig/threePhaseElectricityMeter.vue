@@ -21,14 +21,11 @@
         </div>
         <el-card
           v-for="(item, index) in info.dataList[3].dataList"
+          :key="item.key || index"
           style="margin-top: 10px"
         >
           <div slot="header">
-            <span>{{
-              $t(
-                "parameterConfiguration." + info.dataList[3].dataList[index].key
-              )
-            }}</span>
+            <span>{{ $t("parameterConfiguration." + item.key) }}</span>
             <el-switch
               style="margin-left: 10px"
               :active-value="1"
@@ -52,16 +49,11 @@
             </div>
             <div
               class="line"
-              v-for="(item2, index2) in info.dataList[3].dataList[index]
-                .dataList"
+              v-for="(item2, index2) in item.dataList"
+              :key="item2.key || index2"
             >
               <div class="item1">
-                {{
-                  $t(
-                    "parameterConfiguration." +
-                      info.dataList[3].dataList[index].dataList[index2].key
-                  )
-                }}
+                {{ $t("parameterConfiguration." + item2.key) }}
               </div>
               <div class="item">
                 <el-switch

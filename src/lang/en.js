@@ -1,5 +1,6 @@
 export default {
   common: {
+    versionCopy: "Version no copied",
     valueEmpty: "No value",
     antiBackflowRange: "Please enter a value between 0 and 150",
     antiBackflowWarning:

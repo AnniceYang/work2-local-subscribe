@@ -11,6 +11,7 @@ Vue.use(VueRouter);
 // 创建路由
 export const createRouter = () =>
   new VueRouter({
+    mode: "hash", // ✅ 这里加上 hash 模式
     routes: [...PageRouter, ...ViewsRouter],
   });
 

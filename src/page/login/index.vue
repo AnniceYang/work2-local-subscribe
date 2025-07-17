@@ -15,13 +15,19 @@
         </div>
       </div>
     </div>
-    <div class="login-copyright">
+    <div class="login-copyright" @click="copyVersion">
       {{ website.copyright }}
+      <div class="app-version">
+        {{ appVersion }}
+      </div>
     </div>
+
     <top-color v-show="false" />
   </div>
 </template>
 <script>
+import CURRENT_APP_VERSION from "@/version";
+
 import { fetchList } from "@/api/admin/tenant";
 import userLogin from "./userlogin";
 import codeLogin from "./codelogin";
@@ -46,6 +52,7 @@ export default {
       active: "",
       activeName: "user",
       socialForm: {},
+      appVersion: CURRENT_APP_VERSION, // 新增
     };
   },
   watch: {
@@ -80,12 +87,18 @@ export default {
     // this.watermark()
     // this.getTenantList()
     this.active = getStore({ name: "tenantId" });
+    console.log(`🚀 当前版本号: ${CURRENT_APP_VERSION}`);
   },
   mounted() {},
   computed: {
     ...mapGetters(["website", "tagWel", "language"]),
   },
   methods: {
+    copyVersion() {
+      navigator.clipboard.writeText(this.appVersion).then(() => {
+        this.$message.success(this.$t("versionCopy"));
+      });
+    },
     handleCommand(command) {
       setStore({ name: "tenantId", content: command });
     },
@@ -133,5 +146,16 @@ export default {
   position: absolute;
   right: 20px;
   top: 20px;
+}
+.app-version {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  font-size: 14px;
+  color: #555; /* 稍微深一点 */
+  user-select: none;
+  z-index: 9999;
+  font-weight: 300;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 </style>

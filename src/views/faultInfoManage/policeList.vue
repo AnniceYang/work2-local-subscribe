@@ -106,7 +106,7 @@
               ref="editForm"
               :model="editForm"
               :rule="editRules"
-              label-width="120px"
+              label-width="140px"
               label-position="right"
               class="edit-form"
             >

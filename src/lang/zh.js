@@ -1,5 +1,6 @@
 export default {
   common: {
+    versionCopy: "版本号已复制",
     valueEmpty: "数据为空",
     antiBackflowRange: "请输入0到150之间的数值",
     antiBackflowWarning: "当值大于100%时，仅在'交流耦合'开启下才能生效",

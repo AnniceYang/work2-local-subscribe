@@ -8,7 +8,7 @@
       </el-page-header>
       <div class="export-container">
         <el-button
-          v-if="isAdmin"
+          v-if="isAdmin || isInstaller"
           class="export"
           type="primary"
           icon="el-icon-download"
@@ -146,7 +146,7 @@
                   v-if="isAdmin"
                 ></el-option> -->
 
-                <!-- <el-option
+                <el-option
                   :label="`${$t('threePhase.bms')}(${$t('common.page')}53)`"
                   value="tpPage53"
                 ></el-option>
@@ -170,7 +170,7 @@
                     'common.page'
                   )}56)`"
                   value="tpPage56"
-                ></el-option> -->
+                ></el-option>
 
                 <el-option
                   :label="$t('faultInfo.alarmInfo')"

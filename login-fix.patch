@@ -1,0 +1,810 @@
+diff --git a/src/.version-meta.json b/src/.version-meta.json
+new file mode 100644
+index 0000000..82b1e0b
+--- /dev/null
++++ b/src/.version-meta.json
+@@ -0,0 +1,4 @@
++{
++  "date": "2025-07-15",
++  "minor": "1.0"
++}
+diff --git a/src/lang/en.js b/src/lang/en.js
+index dcdfc5e..fc0e76f 100644
+--- a/src/lang/en.js
++++ b/src/lang/en.js
+@@ -1,5 +1,6 @@
+ export default {
+   common: {
++    versionCopy: "Version no copied",
+     valueEmpty: "No value",
+     antiBackflowRange: "Please enter a value between 0 and 150",
+     antiBackflowWarning:
+diff --git a/src/lang/it.js b/src/lang/it.js
+index f87469e..2fa3624 100644
+--- a/src/lang/it.js
++++ b/src/lang/it.js
+@@ -1,5 +1,6 @@
+ export default {
+   common: {
++    versionCopy: "Numero di versione copiato",
+     valueEmpty: "Valore assente",
+     antiBackflowRange: "Inserisci un valore compreso tra 0 e 150",
+     antiBackflowWarning:
+diff --git a/src/lang/zh.js b/src/lang/zh.js
+index 839ce72..2cec87d 100644
+--- a/src/lang/zh.js
++++ b/src/lang/zh.js
+@@ -1,5 +1,6 @@
+ export default {
+   common: {
++    versionCopy: "版本号已复制",
+     valueEmpty: "数据为空",
+     antiBackflowRange: "请输入0到150之间的数值",
+     antiBackflowWarning: "当值大于100%时，仅在'交流耦合'开启下才能生效",
+diff --git a/src/main.js b/src/main.js
+index 54f1b04..4b40d9a 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,14 +1,31 @@
+ //  main.js 项目入口文件，vue根实例在这创建
+ //定义当前版本号（上线时修改版本号即可）
+-const CURRENT_APP_VERSION = "1.0.2";
++import CURRENT_APP_VERSION from "./version";
+ 
+-// 检查本地存储的版本
+-const localVersion = localStorage.getItem("app_version");
++// 检查版本号 + 避免死循环刷新
++const storedVersion = localStorage.getItem("app_version");
++const refreshedFlag = sessionStorage.getItem("refreshed_by_version");
+ 
+-if (localVersion !== CURRENT_APP_VERSION) {
++if (storedVersion !== CURRENT_APP_VERSION && !refreshedFlag) {
+   localStorage.setItem("app_version", CURRENT_APP_VERSION);
+-  // 强制从服务器刷新页面，避免缓存旧代码导致的问题
+-  window.location.reload(true);
++  sessionStorage.setItem("refreshed_by_version", "1"); // 避免多次刷新
++  console.log(`🚀 版本更新，清缓存并刷新页面`);
++
++  // 清理缓存
++  if (window.caches && typeof caches.keys === "function") {
++    caches.keys().then((names) => names.forEach((name) => caches.delete(name)));
++  }
++
++  // 清 storage（除了版本号和刷新标记）
++  Object.keys(localStorage).forEach((key) => {
++    if (key !== "app_version") localStorage.removeItem(key);
++  });
++
++  sessionStorage.clear();
++  sessionStorage.setItem("refreshed_by_version", "1");
++
++  // 推荐使用 replace 避免产生历史记录污染
++  window.location.replace(window.location.origin + window.location.pathname);
+ }
+ 
+ import "babel-polyfill";
+@@ -96,3 +113,32 @@ new Vue({
+   i18n,
+   render: (h) => h(App),
+ }).$mount("#app");
++
++//定时检测新版本
++setInterval(() => {
++  fetch(`/version.js?t=${Date.now()}`)
++    .then((res) => res.text())
++    .then((text) => {
++      const match = text.match(/"(.+?)"/);
++      const latestVersion = match ? match[1] : null;
++
++      if (latestVersion && latestVersion !== CURRENT_APP_VERSION) {
++        console.log("📢 检测到新版本：", latestVersion);
++
++        // ✅ 加提示（不影响体验）
++        Vue.prototype.$message({
++          message: "系统已更新，页面即将刷新",
++          type: "info",
++          duration: 3000,
++        });
++
++        setTimeout(() => {
++          localStorage.setItem("app_version", latestVersion);
++          window.location.reload();
++        }, 3200); // 给个延迟，不要秒刷
++      }
++    })
++    .catch((err) => {
++      console.warn("版本检查失败", err);
++    });
++}, 60 * 1000);
+diff --git a/src/page/login/index.vue b/src/page/login/index.vue
+index ca9832e..c79726b 100644
+--- a/src/page/login/index.vue
++++ b/src/page/login/index.vue
+@@ -15,13 +15,19 @@
+         </div>
+       </div>
+     </div>
+-    <div class="login-copyright">
++    <div class="login-copyright" @click="copyVersion">
+       {{ website.copyright }}
++      <div class="app-version">
++        {{ appVersion }}
++      </div>
+     </div>
++
+     <top-color v-show="false" />
+   </div>
+ </template>
+ <script>
++import CURRENT_APP_VERSION from "@/version";
++
+ import { fetchList } from "@/api/admin/tenant";
+ import userLogin from "./userlogin";
+ import codeLogin from "./codelogin";
+@@ -46,6 +52,7 @@ export default {
+       active: "",
+       activeName: "user",
+       socialForm: {},
++      appVersion: CURRENT_APP_VERSION, // 新增
+     };
+   },
+   watch: {
+@@ -80,12 +87,18 @@ export default {
+     // this.watermark()
+     // this.getTenantList()
+     this.active = getStore({ name: "tenantId" });
++    console.log(`🚀 当前版本号: ${CURRENT_APP_VERSION}`);
+   },
+   mounted() {},
+   computed: {
+     ...mapGetters(["website", "tagWel", "language"]),
+   },
+   methods: {
++    copyVersion() {
++      navigator.clipboard.writeText(this.appVersion).then(() => {
++        this.$message.success(this.$t("versionCopy"));
++      });
++    },
+     handleCommand(command) {
+       setStore({ name: "tenantId", content: command });
+     },
+@@ -134,4 +147,15 @@ export default {
+   right: 20px;
+   top: 20px;
+ }
++.app-version {
++  position: fixed;
++  right: 12px;
++  bottom: 12px;
++  font-size: 14px;
++  color: #555; /* 稍微深一点 */
++  user-select: none;
++  z-index: 9999;
++  font-weight: 300;
++  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
++}
+ </style>
+diff --git a/src/router/router.js b/src/router/router.js
+index 713a682..84c99ab 100644
+--- a/src/router/router.js
++++ b/src/router/router.js
+@@ -11,6 +11,7 @@ Vue.use(VueRouter);
+ // 创建路由
+ export const createRouter = () =>
+   new VueRouter({
++    mode: "hash", // ✅ 这里加上 hash 模式
+     routes: [...PageRouter, ...ViewsRouter],
+   });
+ 
+diff --git a/src/version.js b/src/version.js
+new file mode 100644
+index 0000000..3b0c8ac
+--- /dev/null
++++ b/src/version.js
+@@ -0,0 +1 @@
++export default "v2025-07-15-1.8";
+diff --git a/src/views/deviceManage/components/TPdeviceStatistics.vue b/src/views/deviceManage/components/TPdeviceStatistics.vue
+index 6b3687c..17638c6 100644
+--- a/src/views/deviceManage/components/TPdeviceStatistics.vue
++++ b/src/views/deviceManage/components/TPdeviceStatistics.vue
+@@ -8,7 +8,7 @@
+       </el-page-header>
+       <div class="export-container">
+         <el-button
+-          v-if="isAdmin"
++          v-if="isAdmin || isInstaller"
+           class="export"
+           type="primary"
+           icon="el-icon-download"
+@@ -146,7 +146,7 @@
+                   v-if="isAdmin"
+                 ></el-option> -->
+ 
+-                <!-- <el-option
++                <el-option
+                   :label="`${$t('threePhase.bms')}(${$t('common.page')}53)`"
+                   value="tpPage53"
+                 ></el-option>
+@@ -170,7 +170,7 @@
+                     'common.page'
+                   )}56)`"
+                   value="tpPage56"
+-                ></el-option> -->
++                ></el-option>
+ 
+                 <el-option
+                   :label="$t('faultInfo.alarmInfo')"
+diff --git a/src/views/deviceManage/components/TPrealTimeData.vue b/src/views/deviceManage/components/TPrealTimeData.vue
+index 85dca4e..7bba9ec 100644
+--- a/src/views/deviceManage/components/TPrealTimeData.vue
++++ b/src/views/deviceManage/components/TPrealTimeData.vue
+@@ -77,7 +77,7 @@
+             $t("threePhase.gridParams")
+           }}</el-menu-item> -->
+ 
+-          <!-- <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
++          <el-menu-item index="53" v-if="isAdmin || isInstaller">{{
+             $t("threePhase.bms")
+           }}</el-menu-item>
+ 
+@@ -90,7 +90,7 @@
+           }}</el-menu-item>
+           <el-menu-item index="56" v-if="isAdmin || isInstaller">{{
+             $t("threePhase.pvParams")
+-          }}</el-menu-item> -->
++          }}</el-menu-item>
+         </template>
+       </el-menu>
+ 
+diff --git a/src/views/deviceManage/components/generatorSet.vue b/src/views/deviceManage/components/generatorSet.vue
+index 9cebaa2..0658770 100644
+--- a/src/views/deviceManage/components/generatorSet.vue
++++ b/src/views/deviceManage/components/generatorSet.vue
+@@ -496,20 +496,31 @@ export default {
+         qryGenerator({ deviceId: this.form.deviceId })
+           .then((response) => {
+             if (response && response.deviceId === deviceId) {
++              const gridStatus =
++                typeof response.gridStatus !== "undefined"
++                  ? response.gridStatus
++                  : 0;
++
+               this.form = {
+                 deviceId: this.form.deviceId,
+                 ...this.form,
+                 ...response,
++                gridStatus, // ✅ 安全赋值 gridStatus
+                 controlModelDto: {
+                   ...this.form.controlModelDto,
+                   ...response.controlModelDto,
+-                  timeSlotDtoList: response.controlModelDto.timeSlotDtoList.map(
+-                    (timeSlot) => ({
+-                      start: this.convertToTimeFormat(timeSlot.start),
+-                      end: this.convertToTimeFormat(timeSlot.end),
+-                      sort: timeSlot.sort || 1,
+-                    })
+-                  ),
++                  timeSlotDtoList: Array.isArray(
++                    response.controlModelDto &&
++                      response.controlModelDto.timeSlotDtoList
++                  )
++                    ? response.controlModelDto.timeSlotDtoList.map(
++                        (timeSlot) => ({
++                          start: this.convertToTimeFormat(timeSlot.start),
++                          end: this.convertToTimeFormat(timeSlot.end),
++                          sort: timeSlot.sort || 1,
++                        })
++                      )
++                    : [],
+                 },
+                 outputModelDto: {
+                   ...this.form.outputModelDto,
+@@ -558,14 +569,6 @@ export default {
+       };
+     },
+   },
+-
+-  mounted() {
+-    qryGenerator(this.form.deviceId).then((res) => {
+-      this.form.gridStatus = res.gridStatus;
+-    });
+-
+-    this.fetchDropdownOptions();
+-  },
+ };
+ </script>
+ 
+diff --git a/src/views/paramConfig/batteryParameters.vue b/src/views/paramConfig/batteryParameters.vue
+index ee53f1a..ca10fc1 100644
+--- a/src/views/paramConfig/batteryParameters.vue
++++ b/src/views/paramConfig/batteryParameters.vue
+@@ -1,178 +1,169 @@
+ <template>
+-    <div class="container">
+-      <template>
+-        <!-- 运行信息 -->
+-        <el-card>
++  <div class="container">
++    <template>
++      <!-- 运行信息 -->
++      <el-card>
++        <div slot="header">
++          <span>{{ $t("parameterConfiguration.batterySet") }}</span>
++          <el-switch
++            style="margin-left: 10px"
++            v-model="info.dataList[2].isShow"
++            :active-value="1"
++            :inactive-value="0"
++            @change="changeFirstInfo(2)"
++          />
++          <el-button
++            style="float: right; margin-top: -10px"
++            type="primary"
++            @click="handleSave"
++            >{{ $t("common.save") }}</el-button
++          >
++        </div>
++        <el-card
++          v-for="(item, index) in info.dataList[2].dataList"
++          :key="item.key || index"
++          style="margin-top: 10px"
++        >
+           <div slot="header">
+-            <span>{{ $t("parameterConfiguration.batterySet") }}</span>
++            <span>{{ $t("parameterConfiguration." + item.key) }}</span>
+             <el-switch
+               style="margin-left: 10px"
+-              v-model="info.dataList[2].isShow"
+               :active-value="1"
+               :inactive-value="0"
+-              @change="changeFirstInfo(2)"
++              v-model="info.dataList[2].dataList[index].isShow"
++              @change="changeSecondInfo(2, index)"
+             />
+-            <el-button
+-              style="float: right; margin-top: -10px"
+-              type="primary"
+-              @click="handleSave"
+-              >{{ $t("common.save") }}</el-button
+-            >
+           </div>
+-          <el-card
+-            v-for="(item, index) in info.dataList[2].dataList"
+-            style="margin-top: 10px"
+-          >
+-            <div slot="header">
+-              <span>{{
+-                $t(
+-                  "parameterConfiguration." + info.dataList[2].dataList[index].key
+-                )
+-              }}</span>
+-              <el-switch
+-                style="margin-left: 10px"
+-                :active-value="1"
+-                :inactive-value="0"
+-                v-model="info.dataList[2].dataList[index].isShow"
+-                @change="changeSecondInfo(2, index)"
+-              />
++          <div>
++            <div class="line">
++              <div class="item1"></div>
++              <div class="item">
++                {{ $t("parameterConfiguration.webView") }}
++              </div>
++              <div class="item">
++                {{ $t("parameterConfiguration.installerView") }}
++              </div>
++              <div class="item">
++                {{ $t("parameterConfiguration.consumerView") }}
++              </div>
+             </div>
+-            <div>
+-              <div class="line">
+-                <div class="item1"></div>
+-                <div class="item">
+-                  {{ $t("parameterConfiguration.webView") }}
+-                </div>
+-                <div class="item">
+-                  {{ $t("parameterConfiguration.installerView") }}
+-                </div>
+-                <div class="item">
+-                  {{ $t("parameterConfiguration.consumerView") }}
+-                </div>
++            <div
++              class="line"
++              v-for="(item2, index2) in item.dataList"
++              :key="item2.key || index2"
++            >
++              <div class="item1">
++                {{ $t("parameterConfiguration." + item2.key) }}
++              </div>
++              <div class="item">
++                <el-switch
++                  :active-value="1"
++                  :inactive-value="0"
++                  v-model="
++                    info.dataList[2].dataList[index].dataList[index2].isShow
++                  "
++                />
++              </div>
++              <div class="item">
++                <el-switch
++                  :active-value="1"
++                  :inactive-value="0"
++                  v-model="
++                    info.dataList[2].dataList[index].dataList[index2]
++                      .installerIsShow
++                  "
++                />
+               </div>
+-              <div
+-                class="line"
+-                v-for="(item2, index2) in info.dataList[2].dataList[index]
+-                  .dataList"
+-              >
+-                <div class="item1">
+-                  {{
+-                    $t(
+-                      "parameterConfiguration." +
+-                        info.dataList[2].dataList[index].dataList[index2].key
+-                    )
+-                  }}
+-                </div>
+-                <div class="item">
+-                  <el-switch
+-                    :active-value="1"
+-                    :inactive-value="0"
+-                    v-model="
+-                      info.dataList[2].dataList[index].dataList[index2].isShow
+-                    "
+-                  />
+-                </div>
+-                <div class="item">
+-                  <el-switch
+-                    :active-value="1"
+-                    :inactive-value="0"
+-                    v-model="
+-                      info.dataList[2].dataList[index].dataList[index2]
+-                        .installerIsShow
+-                    "
+-                  />
+-                </div>
+-                <div class="item">
+-                  <el-switch
+-                    :active-value="1"
+-                    :inactive-value="0"
+-                    v-model="
+-                      info.dataList[2].dataList[index].dataList[index2]
+-                        .consumerIsShow
+-                    "
+-                  />
+-                </div>
++              <div class="item">
++                <el-switch
++                  :active-value="1"
++                  :inactive-value="0"
++                  v-model="
++                    info.dataList[2].dataList[index].dataList[index2]
++                      .consumerIsShow
++                  "
++                />
+               </div>
+             </div>
+-          </el-card>
++          </div>
+         </el-card>
+-      </template>
+-    </div>
+-  </template>
+-  <script>
+-  import { qryConfigDataShow, saveConfigDataShow } from "@/api/device";
+-  export default {
+-    name: "",
+-    data() {
+-      return {
+-        info: {},
+-      };
+-    },
+-    created() {
+-      qryConfigDataShow().then((res) => {
+-        this.info = res;
+-        console.log("查询", res);
++      </el-card>
++    </template>
++  </div>
++</template>
++<script>
++import { qryConfigDataShow, saveConfigDataShow } from "@/api/device";
++export default {
++  name: "",
++  data() {
++    return {
++      info: {},
++    };
++  },
++  created() {
++    qryConfigDataShow().then((res) => {
++      this.info = res;
++      console.log("查询", res);
++    });
++  },
++  methods: {
++    handleSave() {
++      console.log(this.info);
++      saveConfigDataShow(this.info).then((res) => {
++        this.$message.success("保存成功");
+       });
+     },
+-    methods: {
+-      handleSave() {
+-        console.log(this.info);
+-        saveConfigDataShow(this.info).then((res) => {
+-          this.$message.success("保存成功");
+-        });
+-      },
+-      changeFirstInfo(index) {
+-        let item = this.info.dataList[index];
+-        let value = item.isShow;
+-        item.dataList.map((i) => {
+-          i.isShow = value;
+-          i.dataList.map((i2) => {
+-            for (let key in i2) {
+-              if (key !== "key" && key !== "unit" && key !== "val") {
+-                i2[key] = value;
+-              }
+-            }
+-          });
+-        });
+-      },
+-      changeSecondInfo(firstIndex, secondIndex) {
+-        let currentItem = this.info.dataList[firstIndex].dataList[secondIndex];
+-        let value = currentItem.isShow;
+-        currentItem.dataList.map((item) => {
+-          for (let key in item) {
++    changeFirstInfo(index) {
++      let item = this.info.dataList[index];
++      let value = item.isShow;
++      item.dataList.map((i) => {
++        i.isShow = value;
++        i.dataList.map((i2) => {
++          for (let key in i2) {
+             if (key !== "key" && key !== "unit" && key !== "val") {
+-              item[key] = value;
++              i2[key] = value;
+             }
+           }
+         });
+-      },
++      });
++    },
++    changeSecondInfo(firstIndex, secondIndex) {
++      let currentItem = this.info.dataList[firstIndex].dataList[secondIndex];
++      let value = currentItem.isShow;
++      currentItem.dataList.map((item) => {
++        for (let key in item) {
++          if (key !== "key" && key !== "unit" && key !== "val") {
++            item[key] = value;
++          }
++        }
++      });
+     },
+-  };
+-  </script>
+-  
+-  <style lang="scss" scoped>
+-  .container {
+-    padding: 0 10px;
+-  }
+-  .line {
+-    display: flex;
+-    width: 100%;
+-    height: 40px;
+-    line-height: 40px;
+-  }
+-  .item1 {
+-    width: 55%;
+-    border: 1px solid #eeeeee;
+-    margin-right: 1px;
+-    margin-top: 1px;
+-    text-align: center;
+-  }
+-  .item {
+-    width: 15%;
+-    border: 1px solid #eeeeee;
+-    margin-right: 1px;
+-    margin-top: 1px;
+-    text-align: center;
+-  }
+-  </style>
+-  
+\ No newline at end of file
++  },
++};
++</script>
++
++<style lang="scss" scoped>
++.container {
++  padding: 0 10px;
++}
++.line {
++  display: flex;
++  width: 100%;
++  height: 40px;
++  line-height: 40px;
++}
++.item1 {
++  width: 55%;
++  border: 1px solid #eeeeee;
++  margin-right: 1px;
++  margin-top: 1px;
++  text-align: center;
++}
++.item {
++  width: 15%;
++  border: 1px solid #eeeeee;
++  margin-right: 1px;
++  margin-top: 1px;
++  text-align: center;
++}
++</style>
+diff --git a/src/views/paramConfig/paramConfig.vue b/src/views/paramConfig/paramConfig.vue
+index 01977e3..6785828 100644
+--- a/src/views/paramConfig/paramConfig.vue
++++ b/src/views/paramConfig/paramConfig.vue
+@@ -21,14 +21,11 @@
+         </div>
+         <el-card
+           v-for="(item, index) in info.dataList[0].dataList"
++          :key="item.key || index"
+           style="margin-top: 10px"
+         >
+           <div slot="header">
+-            <span>{{
+-              $t(
+-                "parameterConfiguration." + info.dataList[0].dataList[index].key
+-              )
+-            }}</span>
++            <span>{{ $t("parameterConfiguration." + item.key) }}</span>
+             <el-switch
+               style="margin-left: 10px"
+               :active-value="1"
+@@ -50,14 +47,10 @@
+               <tr
+                 v-for="(item2, index2) in info.dataList[0].dataList[index]
+                   .dataList"
++                :key="item2.key || index2"
+               >
+                 <td>
+-                  {{
+-                    $t(
+-                      "parameterConfiguration." +
+-                        info.dataList[0].dataList[index].dataList[index2].key
+-                    )
+-                  }}
++                  {{ $t("parameterConfiguration." + item2.key) }}
+                 </td>
+                 <td>
+                   <el-switch
+diff --git a/src/views/paramConfig/runInformation.vue b/src/views/paramConfig/runInformation.vue
+index 4c986a8..f815286 100644
+--- a/src/views/paramConfig/runInformation.vue
++++ b/src/views/paramConfig/runInformation.vue
+@@ -21,14 +21,11 @@
+         </div>
+         <el-card
+           v-for="(item, index) in info.dataList[0].dataList"
++          :key="item.key || index"
+           style="margin-top: 10px"
+         >
+           <div slot="header">
+-            <span>{{
+-              $t(
+-                "parameterConfiguration." + info.dataList[0].dataList[index].key
+-              )
+-            }}</span>
++            <span>{{ $t("parameterConfiguration." + item.key) }}</span>
+             <el-switch
+               style="margin-left: 10px"
+               :active-value="1"
+@@ -52,16 +49,11 @@
+             </div>
+             <div
+               class="line"
+-              v-for="(item2, index2) in info.dataList[0].dataList[index]
+-                .dataList"
++              :key="item2.key || index2"
++              v-for="(item2, index2) in item.dataList"
+             >
+               <div class="item1">
+-                {{
+-                  $t(
+-                    "parameterConfiguration." +
+-                      info.dataList[0].dataList[index].dataList[index2].key
+-                  )
+-                }}
++                {{ $t("parameterConfiguration." + item2.key) }}
+               </div>
+               <div class="item">
+                 <el-switch
+diff --git a/src/views/paramConfig/systemSet.vue b/src/views/paramConfig/systemSet.vue
+index 4d6b46f..e0df06c 100644
+--- a/src/views/paramConfig/systemSet.vue
++++ b/src/views/paramConfig/systemSet.vue
+@@ -21,14 +21,11 @@
+         </div>
+         <el-card
+           v-for="(item, index) in info.dataList[1].dataList"
++          :key="item.key || index"
+           style="margin-top: 10px"
+         >
+           <div slot="header">
+-            <span>{{
+-              $t(
+-                "parameterConfiguration." + info.dataList[1].dataList[index].key
+-              )
+-            }}</span>
++            <span>{{ $t("parameterConfiguration." + item.key) }}</span>
+             <el-switch
+               style="margin-left: 10px"
+               :active-value="1"
+@@ -61,16 +58,11 @@
+             </div>
+             <div
+               class="line"
+-              v-for="(item2, index2) in info.dataList[1].dataList[index]
+-                .dataList"
++              v-for="(item2, index2) in item.dataList"
++              :key="item2.key || index2"
+             >
+               <div class="item1">
+-                {{
+-                  $t(
+-                    "parameterConfiguration." +
+-                      info.dataList[1].dataList[index].dataList[index2].key
+-                  )
+-                }}
++                {{ $t("parameterConfiguration." + item2.key) }}
+               </div>
+               <div class="item">
+                 <el-switch
+diff --git a/src/views/paramConfig/threePhaseElectricityMeter.vue b/src/views/paramConfig/threePhaseElectricityMeter.vue
+index d9578bf..4392275 100644
+--- a/src/views/paramConfig/threePhaseElectricityMeter.vue
++++ b/src/views/paramConfig/threePhaseElectricityMeter.vue
+@@ -21,14 +21,11 @@
+         </div>
+         <el-card
+           v-for="(item, index) in info.dataList[3].dataList"
++          :key="item.key || index"
+           style="margin-top: 10px"
+         >
+           <div slot="header">
+-            <span>{{
+-              $t(
+-                "parameterConfiguration." + info.dataList[3].dataList[index].key
+-              )
+-            }}</span>
++            <span>{{ $t("parameterConfiguration." + item.key) }}</span>
+             <el-switch
+               style="margin-left: 10px"
+               :active-value="1"
+@@ -52,16 +49,11 @@
+             </div>
+             <div
+               class="line"
+-              v-for="(item2, index2) in info.dataList[3].dataList[index]
+-                .dataList"
++              v-for="(item2, index2) in item.dataList"
++              :key="item2.key || index2"
+             >
+               <div class="item1">
+-                {{
+-                  $t(
+-                    "parameterConfiguration." +
+-                      info.dataList[3].dataList[index].dataList[index2].key
+-                  )
+-                }}
++                {{ $t("parameterConfiguration." + item2.key) }}
+               </div>
+               <div class="item">
+                 <el-switch

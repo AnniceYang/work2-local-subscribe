@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+message DataParameterSet {
+  int32 regStartAddr = 101;
+  int32 dataVal = 102;
+  int32 regNum = 103;
+}
+
+message Message {
+  int32 msgType = 1;
+  int32 msgCode = 2;
+  int32 timeStamp = 3;
+  string devCode = 5;
+  int32 mcuVersion = 8;
+  int32 dspVersion = 9;
+  uint32 frameNumber = 10;
+  uint32 totalFrame = 11;
+  int64 firmSize = 12;
+  bytes firmDataBytes = 13;
+  string errorMsg = 14;
+  int32 customizeType = 15;
+  uint32 dataType = 16;
+  bytes setParaData = 17;
+  int32 dataPacket_up = 18;
+  int32 uploadDataType = 19;
+  repeated int32 uploadDataVal = 20;
+  repeated DataParameterSet dataParameterSet = 21;
+  string OtaUrl = 22;
+  uint32 OtaType = 23;
+  uint32 OtaVersion = 24;
+  uint32 OtaLength = 25;
+  uint32 OtaCrc = 26;
+  int32 batVersion = 27;
+  int32 netVersion = 28;
+  int32 selfTestProject = 29;
+  int32 selfTestResult = 30;
+  int32 RunStaReport = 31;
+}

@@ -496,20 +496,31 @@ export default {
         qryGenerator({ deviceId: this.form.deviceId })
           .then((response) => {
             if (response && response.deviceId === deviceId) {
+              const gridStatus =
+                typeof response.gridStatus !== "undefined"
+                  ? response.gridStatus
+                  : 0;
+
               this.form = {
                 deviceId: this.form.deviceId,
                 ...this.form,
                 ...response,
+                gridStatus, // ✅ 安全赋值 gridStatus
                 controlModelDto: {
                   ...this.form.controlModelDto,
                   ...response.controlModelDto,
-                  timeSlotDtoList: response.controlModelDto.timeSlotDtoList.map(
-                    (timeSlot) => ({
-                      start: this.convertToTimeFormat(timeSlot.start),
-                      end: this.convertToTimeFormat(timeSlot.end),
-                      sort: timeSlot.sort || 1,
-                    })
-                  ),
+                  timeSlotDtoList: Array.isArray(
+                    response.controlModelDto &&
+                      response.controlModelDto.timeSlotDtoList
+                  )
+                    ? response.controlModelDto.timeSlotDtoList.map(
+                        (timeSlot) => ({
+                          start: this.convertToTimeFormat(timeSlot.start),
+                          end: this.convertToTimeFormat(timeSlot.end),
+                          sort: timeSlot.sort || 1,
+                        })
+                      )
+                    : [],
                 },
                 outputModelDto: {
                   ...this.form.outputModelDto,
@@ -557,14 +568,6 @@ export default {
         batteryChargingPower: null,
       };
     },
-  },
-
-  mounted() {
-    qryGenerator(this.form.deviceId).then((res) => {
-      this.form.gridStatus = res.gridStatus;
-    });
-
-    this.fetchDropdownOptions();
   },
 };
 </script>

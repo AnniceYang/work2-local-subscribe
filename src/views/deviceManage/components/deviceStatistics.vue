@@ -741,6 +741,18 @@ import { mapState, mapActions } from "vuex";
 
 import { baseMqtt } from "@/config/env";
 
+import protobuf from "protobufjs";
+
+import { parsePage3Array } from "@/util/mqttDataParser";
+
+let MessageProto = null;
+
+// 加载 proto 文件（只加载一次）
+protobuf.load("/proto/chuNeng.proto").then((root) => {
+  MessageProto = root.lookupType("Message");
+  console.log("chuNeng.proto 加载完成");
+});
+
 const mqtt = require("mqtt/dist/mqtt.js");
 export default {
   components: { ElectricityData, IncomeData, PowerData, RecordData },
@@ -1301,6 +1313,9 @@ export default {
     },
 
     //初始化能流图数据监听
+    // === 以下为前端直连 MQTT 数据处理逻辑，不经后端解析 ===
+    // 来源：设备端推送 MQTT 消息，/SERVICE/${this.deviceInfo.deviceSn}/NEWS
+
     initEnergyFlow() {
       if (this.deviceInfo.onlineStatus === 1) {
         this.mqttClient = mqtt.connect(baseMqtt, {
@@ -1317,14 +1332,84 @@ export default {
           this.subscribeEnergyFlowInfo(); //初次订阅
           console.log("mqtt连接成功", res);
         });
-
         this.mqttClient.on("message", (topic, message) => {
-          const messageInfo = JSON.parse(message.toString());
+          console.log(`[MQTT 消息] 来自 ${topic}`);
+
+          if (topic.includes("/SERVICE/")) {
+            if (!MessageProto) {
+              console.warn("🚧 proto 文件未加载完成，跳过解析");
+              return;
+            }
+
+            try {
+              const decoded = MessageProto.decode(new Uint8Array(message));
+              const object = MessageProto.toObject(decoded, {
+                longs: Number,
+                enums: String,
+                bytes: String,
+                defaults: true,
+                arrays: true,
+                objects: true,
+              });
+
+              console.log("✅ [MQTT二进制数据解析结果]", object);
+
+              if (
+                object.uploadDataType === 3 &&
+                Array.isArray(object.uploadDataVal)
+              ) {
+                const valData = parsePage3Array(object.uploadDataVal, {
+                  id: this.deviceInfo.id,
+                  sn: this.deviceInfo.sn,
+                });
+
+                if (valData) {
+                  this.updateEnergyFlow(valData);
+                  console.log("✅ [用工具包解析的 valData]:", valData);
+                }
+              } else {
+                console.warn("⚠️ uploadDataType 非 page3 或数据格式异常");
+              }
+
+              return; // 🚨 设备直发走完 return，避免继续执行
+            } catch (e) {
+              console.error("❌ MQTT 二进制消息解析失败:", e);
+              return;
+            }
+          }
+
+          // 后端转发的 JSON 消息解析
+          let messageInfo;
+          try {
+            messageInfo = JSON.parse(message.toString());
+          } catch (e) {
+            console.error("非 JSON 消息解析失败:", message.toString());
+            return;
+          }
 
           if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
-            const valData = JSON.parse(messageInfo.val);
+            let valData;
+            try {
+              const rawVal = messageInfo.val;
+              const parsedVal = JSON.parse(rawVal);
 
-            this.updateEnergyFlow(valData);
+              valData = Array.isArray(parsedVal)
+                ? {
+                    pvPower: parsedVal[0],
+                    gridPower: parsedVal[1],
+                    batteryPower: parsedVal[2],
+                    loadPower: parsedVal[3],
+                    batterySoc: parsedVal[4],
+                    code: parsedVal[5],
+                    deviceSn: parsedVal[6],
+                    flowOne: parsedVal[7],
+                  }
+                : parsedVal;
+
+              this.updateEnergyFlow(valData);
+            } catch (err) {
+              console.error("val 字段解析失败：", messageInfo.val);
+            }
           }
         });
       } else {
@@ -1340,21 +1425,77 @@ export default {
         return;
       }
 
+      const legacyTopic = `/APP/${this.deviceInfo.id}/NEWS`;
+      const directTopic = `/SERVICE/${this.deviceInfo.sn}/NEWS`;
+
       let subscriptionTimeout = setTimeout(() => {
-        console.log("订阅主题超时");
+        console.error("订阅主题超时");
       }, 3000);
 
-      this.mqttClient.subscribe(
-        `/APP/${this.deviceInfo.id}/NEWS`,
-        (err, granted) => {
-          if (!err) {
-            clearTimeout(subscriptionTimeout);
-            console.log("===订阅主题 订阅成功===");
-            // 仅在需要时获取数据
-            this.startFlowUpdate(); // 可选：根据你的逻辑决定是否需要调用
-          }
+      // // 订阅后端转发的老 topic
+      // this.mqttClient.subscribe(legacyTopic, (err) => {
+      //   if (!err) {
+      //     console.log(`[MQTT订阅] 成功订阅后端转发: ${legacyTopic}`);
+      //   } else {
+      //     console.error(`[MQTT订阅] 失败: ${legacyTopic}`, err);
+      //   }
+      // });
+
+      // 新增订阅设备直发的 topic
+      this.mqttClient.subscribe(directTopic, (err) => {
+        clearTimeout(subscriptionTimeout);
+        if (!err) {
+          console.log(` [MQTT订阅] 成功订阅通讯棒直发: ${directTopic}`);
+        } else {
+          console.error(`[MQTT订阅] 失败: ${directTopic}`, err);
         }
-      );
+      });
+
+      // 注意：不移除 this.startFlowUpdate()，可选执行
+      this.startFlowUpdate();
+    },
+    getBits(val) {
+      const bits = [];
+      for (let i = 15; i >= 0; i--) {
+        bits.push((val >> i) & 1);
+      }
+      return bits;
+    },
+
+    getFlowOneFromRaw(val118, val119, val120) {
+      if (
+        typeof val118 !== "number" ||
+        typeof val119 !== "number" ||
+        typeof val120 !== "number"
+      ) {
+        console.warn("⚠️ flowOne 构造失败，值不是 number:", {
+          val118,
+          val119,
+          val120,
+        });
+        return [];
+      }
+
+      const line1to8 = val118
+        .toString(2)
+        .padStart(8, "0")
+        .split("")
+        .map(Number);
+      const line9to16 = val119
+        .toString(2)
+        .padStart(8, "0")
+        .split("")
+        .map(Number);
+      const switch1to16 = val120
+        .toString(2)
+        .padStart(16, "0")
+        .split("")
+        .map(Number);
+
+      const flowOne = [...line1to8, ...line9to16, ...switch1to16];
+
+      console.log("✅ 构造出的 flowOne:", flowOne);
+      return flowOne;
     },
 
     updateEnergyFlow(data) {

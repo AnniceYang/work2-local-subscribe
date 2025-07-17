@@ -1,5 +1,6 @@
 export default {
   common: {
+    versionCopy: "Numero di versione copiato",
     valueEmpty: "Valore assente",
     antiBackflowRange: "Inserisci un valore compreso tra 0 e 150",
     antiBackflowWarning:
