@@ -728,6 +728,7 @@ import {
   getConfigData,
   qryDeviceBind,
   bugRecord,
+  editFeedback,
 } from "@/api/device";
 import ElectricityData from "./electricityData.vue";
 import IncomeData from "./incomeData.vue";
@@ -1258,15 +1259,37 @@ export default {
 
       return statusDisplay;
     },
+    fetchEnergyFlowSwitch() {
+      return editFeedback({ deviceId: this.deviceInfo.id })
+        .then((res) => {
+          // 假设接口返回开关在 res.data.energyFlowSwitch
+          this.deviceInfo.energyFlowSwitch =
+            res.energyFlowSwitch !== undefined ? res.energyFlowSwitch : 1;
+        })
+        .catch((err) => {
+          console.error("获取能流图优化开关失败", err);
+          this.deviceInfo.energyFlowSwitch = 1; // 失败默认开
+        });
+    },
 
     showEnergyFlow() {
-      if (this.deviceInfo.onlineStatus === 1) {
-        this.loading = true;
-        this.showFlowDialog = true; // 显示对话框
-        this.initEnergyFlow(); // 初始化能流图
-      } else {
+      if (this.deviceInfo.onlineStatus !== 1) {
         this.$message.warning(this.$t("energyFlow.faultMessage"));
+        return;
       }
+
+      this.loading = true;
+      this.showFlowDialog = true;
+
+      // 先拿开关，再开始监听
+      this.fetchEnergyFlowSwitch()
+        .then(() => {
+          this.initEnergyFlow();
+        })
+        .catch(() => {
+          this.loading = false;
+          this.$message.error("获取优化开关失败");
+        });
     },
 
     startFlowUpdate() {
@@ -1361,6 +1384,7 @@ export default {
                 const valData = parsePage3Array(object.uploadDataVal, {
                   id: this.deviceInfo.id,
                   sn: this.deviceInfo.sn,
+                  energyFlowSwitch: this.deviceInfo.energyFlowSwitch,
                 });
 
                 if (valData) {

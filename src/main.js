@@ -116,7 +116,7 @@ new Vue({
 
 //定时检测新版本
 setInterval(() => {
-  console.log("[版本检查] 每分钟轮询一次 version.js");
+  console.log("📢 检测到新版本：", latestVersion);
 
   fetch(`/version.js?t=${Date.now()}`)
     .then((res) => res.text())

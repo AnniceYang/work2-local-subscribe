@@ -1,50 +1,53 @@
 /*
- * @Descripttion: 
+ * @Descripttion:
  * @version: 1.0.0
  * @@Company: ZZCYI
  * @Author: liu
  * @Date: 2021-03-09 14:30:19
  * @LastEditors: liu
  * @LastEditTime: 2021-04-07 12:28:43
- * @Update Descripttion: 
+ * @Update Descripttion:
  */
 /**
  * 全站权限配置
  *
  */
-import router from './router/router'
-import store from '@/store'
-import { validatenull } from '@/util/validate'
-import NProgress from 'nprogress' // progress bar
-import 'nprogress/nprogress.css' // progress bar style
-import { editResetPassword } from '@/api/admin/user'
-import { isResetPasswords } from '@/config/env'
+import router from "./router/router";
+import store from "@/store";
+import { validatenull } from "@/util/validate";
+import NProgress from "nprogress"; // progress bar
+import "nprogress/nprogress.css"; // progress bar style
+import { editResetPassword } from "@/api/admin/user";
+import { isResetPasswords } from "@/config/env";
 
-
-import { MessageBox, Message } from 'element-ui'
-NProgress.configure({ showSpinner: false })
+import { MessageBox, Message } from "element-ui";
+NProgress.configure({ showSpinner: false });
 
 router.beforeEach((to, from, next) => {
-  NProgress.start()
-  const meta = to.meta || {}
+  NProgress.start();
+  const meta = to.meta || {};
   if (store.getters.access_token) {
-    if (store.getters.isLock && to.path !== '/lock') {
-      next({ path: '/lock' })
-    } else if (to.path === '/login') {
-      next({ path: '/' })
+    if (store.getters.isLock && to.path !== "/lock") {
+      next({ path: "/lock" });
+    } else if (to.path === "/login") {
+      next({ path: "/" });
     } else {
-      const value = to.query.src || to.fullPath
-      const label = to.query.name || to.name
-      if (meta.isTab !== false && !validatenull(value) && !validatenull(label)) {
-        store.commit('ADD_TAG', {
+      const value = to.query.src || to.fullPath;
+      const label = to.query.name || to.name;
+      if (
+        meta.isTab !== false &&
+        !validatenull(value) &&
+        !validatenull(label)
+      ) {
+        store.commit("ADD_TAG", {
           label: label,
           value: value,
           params: to.params,
           query: to.query,
-          group: router.$avueRouter.group || []
-        })
+          group: router.$avueRouter.group || [],
+        });
       }
-      next()
+      next();
       if (isResetPasswords && store.getters.sfFirst === 0) {
         // MessageBox.prompt('首次登陆请重置密码', '重置密码', {
         //   showClose: false,
@@ -90,7 +93,6 @@ router.beforeEach((to, from, next) => {
         //             duration: 1500
         //           })
         //         }
-
         //       })
         //       setTimeout(() => {
         //         done();
@@ -111,21 +113,21 @@ router.beforeEach((to, from, next) => {
         //   // Message({
         //   //   type: 'info',
         //   //   message: '取消输入'
-        //   // });       
+        //   // });
         // });
       }
     }
   } else {
     if (meta.isAuth === false) {
-      next()
+      next();
     } else {
-      next('/login')
+      next("/login");
     }
   }
-})
+});
 
 router.afterEach(() => {
-  NProgress.done()
-  const title = store.getters.tag.label
-  router.$avueRouter.setTitle(title)
-})
+  NProgress.done();
+  const title = store.getters.tag.label;
+  router.$avueRouter.setTitle(title);
+});

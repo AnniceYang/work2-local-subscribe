@@ -1,88 +1,140 @@
-// 专门处理 MQTT 设备数据解析（可扩展）
 import protocolUtils from "./protocolUtils";
 
-/**
- * 解析 Page3 原始上传数组，输出结构化数据（对应后端转发结构）
- * @param {number[]} arr 原始上传数组（长度应为 22+）
- * @param {Object} deviceInfo 可选，附加设备信息（如 id/sn）
- * @returns {Object|null}
- */
 export function parsePage3Array(arr, deviceInfo = {}) {
   if (!Array.isArray(arr) || arr.length < 22) {
     console.warn("❌ [parsePage3Array] 数据不合法:", arr);
     return null;
   }
 
-  const signed = protocolUtils.one; // 简写
-  const unsigned = (val) => val; // 无符号整数直接返回
+  const { one, zeroPointZeroOne, twoByteHigherLowerToIntWithFactor, getBit16 } =
+    protocolUtils;
 
-  // ⚠️ 向后兼容旧设备：如果新版字段为空，则 fallback 到旧字段
-  //优先新下标（18~21）
-  const safeGet = (primaryIdx, fallbackIdx, defaultVal = 0) => {
-    if (arr[primaryIdx] !== undefined) return signed(arr[primaryIdx]);
-    if (fallbackIdx !== undefined && arr[fallbackIdx] !== undefined)
-      return signed(arr[fallbackIdx]);
-    return signed(defaultVal);
-  };
+  // 原始功率（单位 W）
+  const pv1Power = one(arr[3]);
+  const pv2Power = one(arr[4]);
+  const batteryPowerW = one(arr[10]);
+  const gridPowerW = one(arr[8]);
+  const loadPowerW = one(arr[9]);
 
-  const pv1Power = signed(arr[3]);
-  const pv2Power = signed(arr[4]);
-  const pvPowerRaw = safeGet(18, 3);
+  // 新协议倍率字段（单位 KW）
+  const pvPowerKW = zeroPointZeroOne(arr[18]);
+  const batteryPowerKW = zeroPointZeroOne(arr[19]);
+  const gridPowerKW = zeroPointZeroOne(arr[20]);
+  const loadPowerKW = zeroPointZeroOne(arr[21]);
+
+  // 协议判断（根据 18~21 字段是否非 0 判断是否为新协议）
+  const isNewProtocol = !!(arr[18] || arr[19] || arr[20] || arr[21]);
+
+  // 设备能流图均衡优化开关，默认开启（1开启，0关闭）
+  const enablePowerBalance = deviceInfo.energyFlowSwitch !== 0;
+
+  // 功率字段计算（单位 W）
+  const originalPvPower = pv1Power + pv2Power;
+  const originalBatteryPower = batteryPowerW;
+  const originalGridPower = gridPowerW;
+  const originalLoadPower = loadPowerW;
+
+  const optimizedPvPower = Math.round(pvPowerKW * 1000);
+  const optimizedBatteryPower = Math.round(batteryPowerKW * 1000);
+  const optimizedGridPower = Math.round(gridPowerKW * 1000);
+  const optimizedLoadPower = Math.round(loadPowerKW * 1000);
+
+  // 根据开关和协议状态决定使用哪套数据
   const pvPower =
-    Math.abs(pvPowerRaw - (pv1Power + pv2Power)) < 100
-      ? pvPowerRaw
-      : pv1Power + pv2Power;
+    enablePowerBalance && isNewProtocol ? optimizedPvPower : originalPvPower;
+  const batteryPower =
+    enablePowerBalance && isNewProtocol
+      ? optimizedBatteryPower
+      : originalBatteryPower;
+  const rawGridPower =
+    enablePowerBalance && isNewProtocol
+      ? optimizedGridPower
+      : originalGridPower;
+  const loadPower =
+    enablePowerBalance && isNewProtocol
+      ? optimizedLoadPower
+      : originalLoadPower;
 
-  if (pvPower !== pvPowerRaw) {
-    console.warn(
-      `⚠️ [parsePage3Array] pvPower 与 pv1+pv2 不一致，采用合并值: ${pv1Power} + ${pv2Power} = ${pvPower}`
+  // 电网功率非负（UI展示）
+  const gridPower = rawGridPower < 0 ? 0 : rawGridPower;
+
+  // 打印优化前后数据（仅开关开启时打印）
+  if (enablePowerBalance && isNewProtocol) {
+    console.info(
+      `[${deviceInfo.sn || "unknown"}] 能流图优化开关已开启，功率对比：`
+    );
+    console.info("PV功率：原始 =", originalPvPower, "优化 =", optimizedPvPower);
+    console.info(
+      "电池功率：原始 =",
+      originalBatteryPower,
+      "优化 =",
+      optimizedBatteryPower
+    );
+    console.info(
+      "电网功率：原始 =",
+      originalGridPower,
+      "优化 =",
+      optimizedGridPower
+    );
+    console.info(
+      "负载功率：原始 =",
+      originalLoadPower,
+      "优化 =",
+      optimizedLoadPower
     );
   }
 
-  let batteryPower = safeGet(19, 10);
-  if (arr[1] !== 5) {
-    batteryPower = -batteryPower;
-  } // 优先 arr[19]，否则 arr[10]
-  const gridPowerRaw = safeGet(20, 8);
-  const gridPower = gridPowerRaw < 0 ? 0 : gridPowerRaw; // ✅ 电网负值置0
-  const loadPower = safeGet(21, 9); // ✅ 负载保留原始值，不再置0
-
-  const dailyLow = arr[15];
-  const dailyHigh = arr[16];
-  const dailyPowerGeneration = protocolUtils.twoByteHigherLowerToIntWithFactor(
-    dailyHigh,
-    dailyLow,
-    0.001 // 单位 kWh
+  // 日发电量 kWh
+  const dailyPowerGeneration = twoByteHigherLowerToIntWithFactor(
+    arr[16],
+    arr[15],
+    0.001
   );
 
-  const flowOne = protocolUtils
-    .getBit16(arr[5])
-    .concat(protocolUtils.getBit16(arr[6]))
-    .concat(protocolUtils.getBit16(arr[7]));
-
-  // 裁剪前 16 项，保证兼容 APP 接口
-  const flowOneClipped = flowOne.slice(0, 16);
+  // flowOne，拼接 3 个 16bit，取前 16 位
+  const flowOne = getBit16(arr[5])
+    .concat(getBit16(arr[6]))
+    .concat(getBit16(arr[7]))
+    .slice(0, 16);
 
   return {
-    ratedPower: signed(arr[14]),
-    batterySoc: signed(arr[2]),
+    protocolType: isNewProtocol ? "new" : "old",
+
+    // 原始字段
     pv1Power,
     pv2Power,
+    batteryPowerW,
+    gridPowerW,
+    loadPowerW,
+
+    // 图功率字段（单位 W）
     pvPower,
     batteryPower,
     gridPower,
     loadPower,
-    code: unsigned(arr[11]),
-    wifiStrength: signed(arr[17]),
-    dailyPowerGeneration,
-    flowOne: flowOneClipped,
-    deviceSn: deviceInfo.sn || "",
-    deviceId: deviceInfo.id || "",
-    batteryStatus: unsigned(arr[1]),
-    batteryNum: unsigned(arr[0]),
-    systemRunStatus: unsigned(arr[13]),
 
+    ratedPower: one(arr[14]),
+    batterySoc: one(arr[2]),
+    dailyPowerGeneration,
+
+    flowOne,
     flowTwo: Array(16).fill(0),
     flowThree: Array(16).fill(0),
+
+    code: arr[11],
+    wifiStrength: arr[17],
+    batteryStatus: arr[1],
+    batteryNum: arr[0],
+    systemRunStatus: arr[13],
+    hm_0X04_125: arr[22],
+
+    // 补充设备信息
+    deviceSn: deviceInfo.sn || "",
+    deviceId: deviceInfo.id || "",
+    energyFlowSwitch:
+      typeof deviceInfo.energyFlowSwitch !== "undefined"
+        ? deviceInfo.energyFlowSwitch
+        : 1,
+    // 返回开关状态
   };
 }
