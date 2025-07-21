@@ -188,10 +188,10 @@ export default {
   methods: {
     getData() {
       this.listLoading = true;
-      qryReferralList()
+      qryReferralList(this.listQuery)
         .then((res) => {
-          this.dataList = res;
-          this.total = res.length;
+          this.dataList = res.records;
+          this.total = parseInt(res.total);
         })
         .finally(() => {
           this.listLoading = false;

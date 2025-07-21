@@ -1359,81 +1359,14 @@ export default {
           console.log(`[MQTT 消息] 来自 ${topic}`);
 
           if (topic.includes("/SERVICE/")) {
-            if (!MessageProto) {
-              console.warn("🚧 proto 文件未加载完成，跳过解析");
-              return;
-            }
-
-            try {
-              const decoded = MessageProto.decode(new Uint8Array(message));
-              const object = MessageProto.toObject(decoded, {
-                longs: Number,
-                enums: String,
-                bytes: String,
-                defaults: true,
-                arrays: true,
-                objects: true,
-              });
-
-              console.log("✅ [MQTT二进制数据解析结果]", object);
-
-              if (
-                object.uploadDataType === 3 &&
-                Array.isArray(object.uploadDataVal)
-              ) {
-                const valData = parsePage3Array(object.uploadDataVal, {
-                  id: this.deviceInfo.id,
-                  sn: this.deviceInfo.sn,
-                  energyFlowSwitch: this.deviceInfo.energyFlowSwitch,
-                });
-
-                if (valData) {
-                  this.updateEnergyFlow(valData);
-                  console.log("✅ [用工具包解析的 valData]:", valData);
-                }
-              } else {
-                console.warn("⚠️ uploadDataType 非 page3 或数据格式异常");
-              }
-
-              return; // 🚨 设备直发走完 return，避免继续执行
-            } catch (e) {
-              console.error("❌ MQTT 二进制消息解析失败:", e);
-              return;
-            }
-          }
-
-          // 后端转发的 JSON 消息解析
-          let messageInfo;
-          try {
-            messageInfo = JSON.parse(message.toString());
-          } catch (e) {
-            console.error("非 JSON 消息解析失败:", message.toString());
+            // === 设备直发：二进制处理逻辑 ===
+            this.handleDirectBinaryMessage(message);
             return;
           }
 
-          if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
-            let valData;
-            try {
-              const rawVal = messageInfo.val;
-              const parsedVal = JSON.parse(rawVal);
-
-              valData = Array.isArray(parsedVal)
-                ? {
-                    pvPower: parsedVal[0],
-                    gridPower: parsedVal[1],
-                    batteryPower: parsedVal[2],
-                    loadPower: parsedVal[3],
-                    batterySoc: parsedVal[4],
-                    code: parsedVal[5],
-                    deviceSn: parsedVal[6],
-                    flowOne: parsedVal[7],
-                  }
-                : parsedVal;
-
-              this.updateEnergyFlow(valData);
-            } catch (err) {
-              console.error("val 字段解析失败：", messageInfo.val);
-            }
+          if (topic.includes("/APP/")) {
+            // === 后端转发：JSON 处理逻辑 ===
+            this.handleLegacyJsonMessage(message);
           }
         });
       } else {
@@ -1456,14 +1389,14 @@ export default {
         console.error("订阅主题超时");
       }, 3000);
 
-      // // 订阅后端转发的老 topic
-      // this.mqttClient.subscribe(legacyTopic, (err) => {
-      //   if (!err) {
-      //     console.log(`[MQTT订阅] 成功订阅后端转发: ${legacyTopic}`);
-      //   } else {
-      //     console.error(`[MQTT订阅] 失败: ${legacyTopic}`, err);
-      //   }
-      // });
+      // 订阅后端转发的老 topic
+      this.mqttClient.subscribe(legacyTopic, (err) => {
+        if (!err) {
+          console.log(`[MQTT订阅] 成功订阅后端转发: ${legacyTopic}`);
+        } else {
+          console.error(`[MQTT订阅] 失败: ${legacyTopic}`, err);
+        }
+      });
 
       // 新增订阅设备直发的 topic
       this.mqttClient.subscribe(directTopic, (err) => {
@@ -1478,48 +1411,85 @@ export default {
       // 注意：不移除 this.startFlowUpdate()，可选执行
       this.startFlowUpdate();
     },
-    getBits(val) {
-      const bits = [];
-      for (let i = 15; i >= 0; i--) {
-        bits.push((val >> i) & 1);
+
+    // ✅ 处理设备直发的二进制消息
+    handleDirectBinaryMessage(message) {
+      if (!MessageProto) {
+        console.warn("🚧 proto 文件未加载完成，跳过解析");
+        return;
       }
-      return bits;
+
+      try {
+        const decoded = MessageProto.decode(new Uint8Array(message));
+        const object = MessageProto.toObject(decoded, {
+          longs: Number,
+          enums: String,
+          bytes: String,
+          defaults: true,
+          arrays: true,
+          objects: true,
+        });
+
+        console.log("✅ [二进制解析结果]", object);
+
+        if (
+          object.uploadDataType === 3 &&
+          Array.isArray(object.uploadDataVal)
+        ) {
+          // 传入energyFlowSwitch，parsePage3Array内部根据开关决定是否优化
+          const valData = parsePage3Array(object.uploadDataVal, {
+            id: this.deviceInfo.id,
+            sn: this.deviceInfo.sn,
+            energyFlowSwitch: this.deviceInfo.energyFlowSwitch,
+          });
+
+          if (valData) {
+            this.updateEnergyFlow(valData);
+            console.log("✅ [解析后能流数据]:", valData);
+          }
+        } else {
+          console.warn("⚠️ 非能流数据：uploadDataType ≠ 3");
+        }
+      } catch (e) {
+        console.error("❌ 二进制消息解析失败:", e);
+      }
     },
 
-    getFlowOneFromRaw(val118, val119, val120) {
-      if (
-        typeof val118 !== "number" ||
-        typeof val119 !== "number" ||
-        typeof val120 !== "number"
-      ) {
-        console.warn("⚠️ flowOne 构造失败，值不是 number:", {
-          val118,
-          val119,
-          val120,
-        });
-        return [];
+    // ✅ 处理后端转发的 JSON 消息
+    handleLegacyJsonMessage(message) {
+      let messageInfo;
+      try {
+        messageInfo = JSON.parse(message.toString());
+      } catch (e) {
+        console.error("❌ 非 JSON 消息解析失败:", message.toString());
+        return;
       }
 
-      const line1to8 = val118
-        .toString(2)
-        .padStart(8, "0")
-        .split("")
-        .map(Number);
-      const line9to16 = val119
-        .toString(2)
-        .padStart(8, "0")
-        .split("")
-        .map(Number);
-      const switch1to16 = val120
-        .toString(2)
-        .padStart(16, "0")
-        .split("")
-        .map(Number);
+      if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
+        try {
+          const parsedVal = JSON.parse(messageInfo.val);
+          const valData = Array.isArray(parsedVal)
+            ? {
+                pvPower: parsedVal[0],
+                gridPower: parsedVal[1],
+                batteryPower: parsedVal[2],
+                loadPower: parsedVal[3],
+                batterySoc: parsedVal[4],
+                code: parsedVal[5],
+                deviceSn: parsedVal[6],
+                flowOne: parsedVal[7],
+              }
+            : parsedVal;
 
-      const flowOne = [...line1to8, ...line9to16, ...switch1to16];
+          console.log("✅ [JSON转发解析后能流数据]:", valData);
 
-      console.log("✅ 构造出的 flowOne:", flowOne);
-      return flowOne;
+          this.updateEnergyFlow(valData);
+        } catch (err) {
+          console.error("❌ val 字段 JSON 解析失败：", messageInfo.val);
+        }
+      } else {
+        console.warn("⚠️ 忽略无效 JSON 消息:", messageInfo);
+      }
     },
 
     updateEnergyFlow(data) {

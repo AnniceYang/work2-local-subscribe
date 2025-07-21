@@ -45,10 +45,11 @@ export function delInstallUser(data) {
 }
 
 //推荐码列表查询
-export function qryReferralList() {
+export function qryReferralList(params) {
   return request({
     url: "/aus/referral/ausReferralCashback/list",
     method: "get",
+    params,
   });
 }
 
