@@ -611,3 +611,12 @@ export function qryIeeeDeviceList(data) {
     params: data,
   });
 }
+
+// vpp设备列表
+export function qryVppList(data) {
+  return request({
+    url: "/aus/evergen/page",
+    method: "get",
+    params: data,
+  });
+}

@@ -192,11 +192,127 @@
           </div>
         </el-tab-pane>
 
-        <!-- VPP 管理中心 页签 -->
-        <el-tab-pane :label="$t('ieee.vpp')" name="vpp">
-          <div class="placeholder">
-            <i class="el-icon-info"></i>
-            <span>{{ $t("ieee.vpp") }} 管理中心内容开发中...</span>
+        <!-- Evergen 管理中心 页签 -->
+        <el-tab-pane :label="'Evergen'" name="vpp">
+          <div
+            class="table-actions"
+            style="margin-bottom: 10px; text-align: right"
+          >
+            <el-button type="primary" @click="exportAllVppDevices">
+              {{ $t("ieee.exportAll") }}
+            </el-button>
+          </div>
+
+          <el-table
+            border
+            :data="vppList"
+            fit
+            v-loading="loadingVpp"
+            class="custom-table"
+          >
+            <el-table-column label="#" type="index" width="50" align="center" />
+            <el-table-column
+              :label="$t('ieee.deviceSn')"
+              prop="esyDeviceSn"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.username')"
+              prop="bindUsername"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.contacts')"
+              prop="contacts"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.onTime')"
+              prop="onTime"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.offTime')"
+              prop="offTime"
+              align="center"
+            />
+            <el-table-column :label="$t('ieee.status')" align="center">
+              <template slot-scope="scope">
+                <el-tag
+                  :type="scope.row.onlineStatus === 1 ? 'success' : 'info'"
+                >
+                  {{
+                    scope.row.onlineStatus === 1
+                      ? $t("ieee.online")
+                      : $t("ieee.offline")
+                  }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column
+              :label="'Evergen ID'"
+              prop="vppDeviceId"
+              align="center"
+            />
+            <el-table-column :label="$t('ieee.evergenStatus')" align="center">
+              <template slot-scope="scope">
+                <el-tag :type="scope.row.vppOnline === 1 ? 'success' : 'info'">
+                  {{
+                    scope.row.vppOnline === 1
+                      ? $t("ieee.online")
+                      : $t("ieee.offline")
+                  }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column
+              :label="$t('ieee.patternOneCount')"
+              prop="patternOneCount"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.patternThreeCount')"
+              prop="patternThreeCount"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.patternFourCount')"
+              prop="patternFourCount"
+              align="center"
+            />
+            <el-table-column
+              :label="$t('ieee.patternSixCount')"
+              prop="patternSixCount"
+              align="center"
+            />
+
+            <el-table-column
+              :label="$t('ieee.operation')"
+              align="center"
+              width="160"
+            >
+              <template slot-scope="scope">
+                <el-button
+                  type="text"
+                  size="mini"
+                  @click="exportVppDevice(scope.row)"
+                >
+                  {{ $t("ieee.export") }}
+                </el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+
+          <div class="table-pagination">
+            <el-pagination
+              @size-change="handleVppSizeChange"
+              @current-change="handleVppPageChange"
+              :current-page="vppPagination.currentPage"
+              :page-size="vppPagination.pageSize"
+              :page-sizes="[10, 20, 50]"
+              layout="total, sizes, prev, pager, next"
+              :total="vppPagination.total"
+            />
           </div>
         </el-tab-pane>
       </el-tabs>
@@ -205,7 +321,7 @@
 </template>
 
 <script>
-import { qryIeeeDeviceList, listPowerGrid } from "@/api/device";
+import { qryIeeeDeviceList, listPowerGrid, qryVppList } from "@/api/device";
 import moment from "moment";
 import { baseUrl } from "@/config/env";
 
@@ -231,6 +347,14 @@ export default {
         selectedPage: "receive",
       },
       activeTab: "ieee",
+
+      vppList: [],
+      loadingVpp: false,
+      vppPagination: {
+        currentPage: 1,
+        pageSize: 10,
+        total: 0,
+      },
     };
   },
 
@@ -242,7 +366,47 @@ export default {
   methods: {
     handleTabChange(tab) {
       this.activeTab = tab.name;
+      if (tab.name === "vpp") {
+        this.fetchVppList();
+      }
     },
+
+    fetchVppList() {
+      this.loadingVpp = true;
+      qryVppList({
+        current: this.vppPagination.currentPage,
+        size: this.vppPagination.pageSize,
+      })
+        .then((res) => {
+          this.vppList = res.records || [];
+          this.vppPagination.total = res.total || 0;
+          this.vppPagination.currentPage = res.current || 1;
+        })
+        .finally(() => {
+          this.loadingVpp = false;
+        });
+    },
+
+    handleVppPageChange(page) {
+      this.vppPagination.currentPage = page;
+      this.fetchVppList();
+    },
+
+    handleVppSizeChange(size) {
+      this.vppPagination.pageSize = size;
+      this.fetchVppList();
+    },
+
+    exportVppDevice(row) {
+      const url = `${baseUrl}/aus/evergen/export/receiver/${row.vppDeviceId}`;
+      window.open(url, "_blank");
+    },
+
+    exportAllVppDevices() {
+      const url = `${baseUrl}/aus/evergen/export/device`;
+      window.open(url, "_blank");
+    },
+
     getPowerGridList() {
       listPowerGrid()
         .then((response) => {
@@ -262,8 +426,8 @@ export default {
       const params = {
         sn: this.searchForm.sn || null,
         powerGrid: this.searchForm.powerGrid || null,
-        current: this.pagination.currentPage,
-        size: this.pagination.pageSize,
+        current: this.pagination.currentPage, // 页码
+        size: this.pagination.pageSize, // 每页条数
         created:
           this.searchForm.created !== "" ? this.searchForm.created : null,
       };
@@ -271,7 +435,7 @@ export default {
         .then((res) => {
           this.deviceList = res.records;
           this.pagination.total = res.total;
-          this.pagination.currentPage = res.current || 1;
+          this.pagination.currentPage = res.current;
         })
         .finally(() => {
           this.loading = false;
@@ -321,6 +485,18 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+/* 仅作用于本页面的表格表头，英文可换行但不拆词 */
+.ieee-device-container ::v-deep .el-table th .cell {
+  white-space: normal !important; /* 允许换行 */
+  word-break: break-word !important; /* 中文自动断行，英文单词保持完整 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px; /* 控制最大宽度，触发换行 */
+  line-height: 1.4;
+  padding: 6px 8px;
+  text-align: center;
+}
+
 .app-container {
   display: flex;
   justify-content: center;

@@ -189,6 +189,18 @@ export default {
     sendRequestList: "发送列表",
     commandRecords: "IEEE 指令记录",
     exportConfirmMessage: "确认导出 IEEE 指令记录？",
+
+    exportAll: "导出所有",
+    username: "用户名",
+    contacts: "联系人",
+    onTime: "上线时间",
+    offTime: "下线时间",
+    status: "通讯棒状态",
+    evergenStatus: "Evergen状态",
+    patternOneCount: "常规模式次数",
+    patternThreeCount: "卖电模式次数",
+    patternFourCount: "应急模式次数",
+    patternSixCount: "纯PV模式次数",
   },
   generator: {
     onOff: "启用发电机",
