@@ -52,6 +52,7 @@ import Avue from "@smallwei/avue";
 import "@smallwei/avue/lib/index.css";
 import Cookies from "js-cookie";
 import i18n from "./lang"; // internationalization
+
 Vue.use(ElementUI, {
   size: Cookies.get("size") || "medium", // set element-ui default size
   i18n: (key, value) => i18n.t(key, value),
@@ -59,6 +60,9 @@ Vue.use(ElementUI, {
 // 全局混入图片加载错误
 import failImg from "@/mixins/failImg.js";
 Vue.mixin(failImg);
+
+import VersionChecker from "./util/version-checker"; //  加这一行
+Vue.use(VersionChecker); //  加这一行
 
 // import VueAMap from 'vue-amap'
 // Vue.use(VueAMap)
@@ -113,34 +117,3 @@ new Vue({
   i18n,
   render: (h) => h(App),
 }).$mount("#app");
-
-//定时检测新版本
-setInterval(() => {
-  console.log("📢 检测到新版本：", latestVersion);
-
-  fetch(`/version.js?t=${Date.now()}`)
-    .then((res) => res.text())
-    .then((text) => {
-      const match = text.match(/"(.+?)"/);
-      const latestVersion = match ? match[1] : null;
-
-      if (latestVersion && latestVersion !== CURRENT_APP_VERSION) {
-        console.log("📢 检测到新版本：", latestVersion);
-
-        // ✅ 加提示（不影响体验）
-        Vue.prototype.$message({
-          message: "检测到系统已更新，页面将于 3 秒后自动刷新以载入最新内容~",
-          type: "info",
-          duration: 3000,
-        });
-
-        setTimeout(() => {
-          localStorage.setItem("app_version", latestVersion);
-          window.location.reload();
-        }, 3200); // 给个延迟，不要秒刷
-      }
-    })
-    .catch((err) => {
-      console.warn("版本检查失败", err);
-    });
-}, 60 * 1000);

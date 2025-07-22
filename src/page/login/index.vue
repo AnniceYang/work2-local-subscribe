@@ -73,6 +73,11 @@ export default {
         this.$store
           .dispatch("LoginBySocial", this.socialForm)
           .then(() => {
+            if (!this.$router.$avueRouter.routesAdded) {
+              this.$router.$avueRouter.formatRoutes(dynamicRoutes);
+              this.$router.$avueRouter.routesAdded = true;
+            }
+
             loading.close();
             this.$router.push({ path: this.tagWel.value });
           })

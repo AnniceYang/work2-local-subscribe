@@ -19,12 +19,17 @@ import NProgress from "nprogress"; // progress bar
 import "nprogress/nprogress.css"; // progress bar style
 import { editResetPassword } from "@/api/admin/user";
 import { isResetPasswords } from "@/config/env";
+import { checkVersionOnce } from "@/util/version-checker";
 
 import { MessageBox, Message } from "element-ui";
 NProgress.configure({ showSpinner: false });
 
 router.beforeEach((to, from, next) => {
   NProgress.start();
+
+  // 触发版本检测（异步调用，不阻塞路由）
+  checkVersionOnce();
+
   const meta = to.meta || {};
   if (store.getters.access_token) {
     if (store.getters.isLock && to.path !== "/lock") {

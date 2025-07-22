@@ -21989,11 +21989,27 @@ export default {
         .then((res) => {
           console.log("Config saved: ", res);
           this.$message.success(this.$t("common.savesuccessfully"));
+
+          // 保存成功后执行轮询
+          this.pollCurrentPageData(3, 3000); // 轮询3次，每次间隔3000ms
         })
         .catch((err) => {
           console.error("Save error: ", err);
           this.$message.error(this.$t("common.savefailed"));
         });
+    },
+
+    pollCurrentPageData() {
+      const delays = [0, 3000, 5000, 10000]; // ms
+      delays.forEach((delay, index) => {
+        setTimeout(() => {
+          // index 从 0 开始，所以 +1
+          console.log(
+            `轮询第 ${index + 1} 次（${delay / 1000}s 后）：刷新当前页数据`
+          );
+          this.getData();
+        }, delay);
+      });
     },
 
     saveConfigSettings1(sendData) {

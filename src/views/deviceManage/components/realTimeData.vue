@@ -18168,6 +18168,8 @@ export default {
         .then((response) => {
           console.log("使能设置已更新");
           this.$message.success(this.$t("common.savesuccessfully"));
+          // ✅ 保存成功后轮询当前页面 3 次
+          this.pollCurrentPageData();
         })
         .catch((error) => {
           console.error("更新使能设置时出错： ", error);
@@ -18189,6 +18191,8 @@ export default {
       batterySetCustom(sendData)
         .then((response) => {
           this.$message.success(this.$t("common.savesuccessfully"));
+          // ✅ 保存成功后轮询当前页面 3 次
+          this.pollCurrentPageData();
         })
         .catch((error) => {
           console.error("Error saving settings: ", error);
@@ -18210,6 +18214,8 @@ export default {
       batterySetCustom(sendData)
         .then((response) => {
           this.$message.success(this.$t("common.savesuccessfully"));
+          // ✅ 保存成功后轮询当前页面 3 次
+          this.pollCurrentPageData();
         })
         .catch((error) => {
           console.error("Error saving settings: ", error);
@@ -18351,9 +18357,13 @@ export default {
             }
 
             this.$message.success(this.$t("common.savesuccessfully"));
+
+            // ✅ 保存成功后轮询当前页面 3 次
+            this.pollCurrentPageData();
           } else {
             console.log("response format from the backend");
             this.$message.success(this.$t("common.savesuccessfully"));
+            this.pollCurrentPageData();
           }
         })
         .catch((error) => {
@@ -18389,6 +18399,8 @@ export default {
           // ...
 
           this.$message.success(this.$t("common.savesuccessfully"));
+          // ✅ 添加轮询
+          this.pollCurrentPageData();
         })
         .catch((error) => {
           console.error("Error saving config settings: ", error);
@@ -18432,11 +18444,26 @@ export default {
           // ...
 
           this.$message.success(this.$t("common.savesuccessfully"));
+          // ✅ 添加轮询
+          this.pollCurrentPageData();
         })
         .catch((error) => {
           console.error("Error saving config settings: ", error);
           this.$message.error(this.$t("common.savefailed"));
         });
+    },
+
+    pollCurrentPageData() {
+      const delays = [0, 3000, 5000, 10000]; // ms
+      delays.forEach((delay, index) => {
+        setTimeout(() => {
+          // index 从 0 开始，所以 +1
+          console.log(
+            `轮询第 ${index + 1} 次（${delay / 1000}s 后）：刷新当前页数据`
+          );
+          this.getData();
+        }, delay);
+      });
     },
 
     saveConfigSettings(sendData) {
@@ -18450,6 +18477,8 @@ export default {
           // ...
 
           this.$message.success(this.$t("common.savesuccessfully"));
+          // ✅ 保存成功后轮询当前页面 3 次
+          this.pollCurrentPageData();
         })
         .catch((error) => {
           console.error("Error saving config settings: ", error);
