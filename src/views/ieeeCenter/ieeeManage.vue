@@ -194,13 +194,81 @@
 
         <!-- Evergen 管理中心 页签 -->
         <el-tab-pane :label="'Evergen'" name="vpp">
-          <div
-            class="table-actions"
-            style="margin-bottom: 10px; text-align: right"
-          >
-            <el-button type="primary" @click="exportAllVppDevices">
-              {{ $t("ieee.exportAll") }}
-            </el-button>
+          <!-- 搜索区域 -->
+          <div class="vpp-search-bar">
+            <el-form :inline="true" :model="vppSearchForm" class="vpp-form">
+              <el-form-item :label="$t('ieee.deviceSn')">
+                <el-input
+                  v-model="vppSearchForm.esyDeviceSn"
+                  :placeholder="$t('ieee.deviceSn')"
+                  clearable
+                  style="width: 150px"
+                />
+              </el-form-item>
+
+              <el-form-item :label="$t('ieee.username')">
+                <el-input
+                  v-model="vppSearchForm.bindUsername"
+                  :placeholder="$t('ieee.username')"
+                  clearable
+                  style="width: 150px"
+                />
+              </el-form-item>
+
+              <el-form-item :label="$t('ieee.contacts')">
+                <el-input
+                  v-model="vppSearchForm.contacts"
+                  :placeholder="$t('ieee.contacts')"
+                  clearable
+                  style="width: 150px"
+                />
+              </el-form-item>
+
+              <el-form-item :label="'Evergen ID'">
+                <el-input
+                  v-model="vppSearchForm.vppDeviceId"
+                  placeholder="Evergen ID"
+                  clearable
+                  style="width: 150px"
+                />
+              </el-form-item>
+
+              <el-form-item :label="$t('ieee.status')">
+                <el-select
+                  v-model="vppSearchForm.onlineStatus"
+                  clearable
+                  :placeholder="$t('ieee.status')"
+                  style="width: 130px"
+                >
+                  <el-option :label="$t('ieee.online')" :value="1" />
+                  <el-option :label="$t('ieee.offline')" :value="0" />
+                </el-select>
+              </el-form-item>
+
+              <el-form-item :label="$t('ieee.evergenStatus')">
+                <el-select
+                  v-model="vppSearchForm.vppOnline"
+                  clearable
+                  :placeholder="$t('ieee.evergenStatus')"
+                  style="width: 130px"
+                >
+                  <el-option :label="$t('ieee.online')" :value="1" />
+                  <el-option :label="$t('ieee.offline')" :value="0" />
+                </el-select>
+              </el-form-item>
+
+              <el-form-item>
+                <el-button type="primary" @click="searchVppList">
+                  {{ $t("common.search") }}
+                </el-button>
+                <el-button @click="resetVppSearch">
+                  {{ $t("common.reset") }}
+                </el-button>
+                <el-button type="primary" @click="exportAllVppDevices">
+                  {{ $t("ieee.exportAll") }}
+                </el-button>
+              </el-form-item>
+            </el-form>
           </div>
 
           <el-table
@@ -355,6 +423,14 @@ export default {
         pageSize: 10,
         total: 0,
       },
+      vppSearchForm: {
+        bindUsername: "",
+        contacts: "",
+        esyDeviceSn: "",
+        vppDeviceId: "",
+        onlineStatus: "",
+        vppOnline: "",
+      },
     };
   },
 
@@ -371,11 +447,28 @@ export default {
       }
     },
 
+    searchVppList() {
+      this.vppPagination.currentPage = 1;
+      this.fetchVppList();
+    },
+    resetVppSearch() {
+      this.vppSearchForm = {
+        bindUsername: "",
+        contacts: "",
+        esyDeviceSn: "",
+        vppDeviceId: "",
+        onlineStatus: "",
+        vppOnline: "",
+      };
+      this.searchVppList();
+    },
+
     fetchVppList() {
       this.loadingVpp = true;
       qryVppList({
         current: this.vppPagination.currentPage,
         size: this.vppPagination.pageSize,
+        ...this.vppSearchForm,
       })
         .then((res) => {
           this.vppList = res.records || [];
@@ -586,6 +679,22 @@ export default {
   i {
     font-size: 20px;
     margin-right: 5px;
+  }
+}
+.vpp-search-bar {
+  margin-bottom: 24px;
+
+  .vpp-form {
+    .el-form-item {
+      margin-bottom: 12px;
+    }
+
+    .vpp-form-btns {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
   }
 }
 </style>
