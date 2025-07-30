@@ -1,5 +1,9 @@
 export default {
   common: {
+    byMonth: "按月",
+    byYear: "按年",
+    byTotal: "按总数",
+
     versionCopy: "版本号已复制",
     valueEmpty: "数据为空",
     antiBackflowRange: "请输入0到150之间的数值",
@@ -2401,6 +2405,7 @@ export default {
     HM_0X04_72: "能流图电池功率",
     HM_0X04_73: "能流图电网功率",
     HM_0X04_74: "能流图负载总功率",
+    HM_0X04_125: "能流图线段标志（APP）",
 
     loadInformation: "负载信息",
     phaseBLoadVoltage: "B相负载电压",
@@ -4817,6 +4822,7 @@ export default {
     HM_0X04_72: "能流图电池功率",
     HM_0X04_73: "能流图电网功率",
     HM_0X04_74: "能流图负载总功率",
+    HM_0X04_125: "能流图线段标志（APP）",
 
     loadInformation: "负载信息",
     loadVoltageA: "负载电压",

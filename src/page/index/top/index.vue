@@ -118,20 +118,6 @@ export default {
         cancelButtonText: this.$t("common.cancel"),
         type: "warning",
       }).then(() => {
-        this.$router.options.routes = [];
-        // 关键：重置 matcher
-        this.$router.matcher = new this.$router.constructor({
-          routes: [],
-        }).matcher;
-
-        // ✅ 清除动态路由注册标志
-        if (this.$router.$avueRouter) {
-          this.$router.$avueRouter.routerNameSet.clear();
-          this.$router.$avueRouter.routerPathSet.clear();
-          this.$router.$avueRouter.routesAdded = false;
-        }
-
-        // 调用登出逻辑 + 跳转登录页
         this.$store.dispatch("LogOut").then(() => {
           this.$router.push({ path: "/login" });
         });

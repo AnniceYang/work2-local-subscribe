@@ -2477,6 +2477,8 @@
                   <el-option label="Stealth" value="3" />
                   <el-option label="Pace" value="4" />
                   <el-option label="LeSY" value="5" />
+                  <el-option label="EAST" value="6" />
+                  <el-option label="Pylon CAN" value="7" />
                 </el-select>
                 <el-button
                   v-if="
@@ -4579,12 +4581,18 @@
             <el-descriptions-item
               :label="$t('deviceManage.electricityMeterCT')"
               v-if="systemSetIsDisplay('otherSetObj', 'electricityMeterCt')"
+              :key="
+                'electricityMeterCt-' + systemSet.otherSetObj.countryCodeVal
+              "
             >
               <div style="display: flex">
                 <el-select
                   v-model="systemSet.otherSetObj.electricityMeterCtVal"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
+                  :key="
+                    'electricityMeterCt-' + systemSet.otherSetObj.countryCodeVal
+                  "
                 >
                   <el-option label="NULL" value="0" />
                   <el-option
@@ -4613,12 +4621,14 @@
             <el-descriptions-item
               :label="$t('deviceManage.ACCoupling')"
               v-if="systemSetIsDisplay('otherSetObj', 'acCoupling')"
+              :key="'acCoupling-' + systemSet.otherSetObj.countryCodeVal"
             >
               <div style="display: flex">
                 <el-select
                   v-model="systemSet.otherSetObj.acCouplingVal"
                   :placeholder="$t('common.selectPrompt')"
                   style="width: 100%"
+                  :key="'acCoupling-' + systemSet.otherSetObj.countryCodeVal"
                 >
                   <el-option :label="$t('deviceManage.prohibit')" value="1" />
                   <el-option :label="$t('deviceManage.enable')" value="2" />

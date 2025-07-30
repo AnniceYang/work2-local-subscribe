@@ -1,5 +1,9 @@
 export default {
   common: {
+    byMonth: "Per Mese",
+    byYear: "Per Anno",
+    byTotal: "Totale",
+
     versionCopy: "Numero di versione copiato",
     valueEmpty: "Valore assente",
     antiBackflowRange: "Inserisci un valore compreso tra 0 e 150",
@@ -2416,6 +2420,7 @@ export default {
     HM_0X04_72: "Flusso Energetico Batteria Potenza",
     HM_0X04_73: "Flusso Energetico Rete Potenza",
     HM_0X04_74: "Flusso Energetico Carico Potenza Totale",
+    HM_0X04_125: "Flag Linea Flusso Energetico (APP)",
 
     loadInformation: "Informazioni sul carico",
     phaseBLoadVoltage: "Tensione del carico fase B",
@@ -3760,6 +3765,7 @@ export default {
     HM_0X04_72: "Flusso Energetico Batteria Potenza",
     HM_0X04_73: "Flusso Energetico Rete Potenza",
     HM_0X04_74: "Flusso Energetico Carico Potenza Totale",
+    HM_0X04_125: "Flag Linea Flusso Energetico (APP)",
 
     invertedReactivePowerB: "Potenza reattiva invertita B",
     invertedReactivePowerC: "Potenza reattiva invertita C",

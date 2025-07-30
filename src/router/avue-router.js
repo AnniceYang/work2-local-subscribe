@@ -21,12 +21,8 @@ RouterPlugin.install = function (router, store) {
   this.$router.$avueRouter = {
     // 全局配置
     $website: this.$store.getters.website,
-
-    // 用 Set 代替数组，方便高效判重
-    routerNameSet: new Set(),
-    routerPathSet: new Set(),
-    routesAdded: false, // ✅ 初始化标志
-
+    routerList: [],
+    group: "",
     safe: this,
     // 设置标题
     setTitle: function (title) {
@@ -69,65 +65,61 @@ RouterPlugin.install = function (router, store) {
     },
     // 动态路由
     formatRoutes: function (aMenu = [], first) {
-      if (!Array.isArray(aMenu) || aMenu.length === 0) return;
-
-      // 如果已经添加过路由了，直接跳过
-      if (first && this.routesAdded) {
-        console.warn("[avue-router] 已动态添加过路由，跳过重复注册");
-        return;
-      }
-
       const aRouter = [];
       const propsConfig = this.$website.menu.props;
       const propsDefault = {
+        // label: propsConfig.label || 'label',
         label:
           store.getters.language === "en-US"
             ? "nameEn"
             : store.getters.language === "it"
             ? "nameItaly"
             : "label",
+
         path: propsConfig.path || "path",
         icon: propsConfig.icon || "icon",
         children: propsConfig.children || "children",
         meta: propsConfig.meta || "meta",
       };
-
       if (aMenu.length === 0) return;
-
-      // 初始化两组记录集合
-
-      if (!this.routerNameSet) this.routerNameSet = new Set();
-      if (!this.routerPathSet) this.routerPathSet = new Set();
-
       for (let i = 0; i < aMenu.length; i++) {
         const oMenu = aMenu[i];
+        if (this.routerList.includes(oMenu[propsDefault.path])) return;
+        const path = (() => {
+          if (!oMenu[propsDefault.path]) {
+            return;
+          } else if (first) {
+            return oMenu[propsDefault.path].replace("/index", "");
+          } else {
+            return oMenu[propsDefault.path];
+          }
+        })();
+
+        //特殊处理组件
+        const component = "views" + oMenu.path;
 
         const name = oMenu[propsDefault.label];
-        const path =
-          first && oMenu[propsDefault.path]
-            ? oMenu[propsDefault.path].replace("/index", "")
-            : oMenu[propsDefault.path];
 
-        // 路径和名称分别去重
-        if (this.routerPathSet.has(path) || this.routerNameSet.has(name)) {
-          continue; // 有重复，跳过
-        }
-
-        const component = "views" + oMenu.path;
         const icon = oMenu[propsDefault.icon];
+
         const children = oMenu[propsDefault.children];
+
         const meta = {
           keepAlive: Number(oMenu["keepAlive"]) === 1,
         };
-        const isChild = children && children.length !== 0;
-
+        const isChild = children.length !== 0;
         const oRouter = {
           path: path,
           component(resolve) {
+            // 判断是否为首路由
             if (first) {
               require(["../page/index"], resolve);
+
+              // 判断是否为多层路由
             } else if (isChild && !first) {
               require(["../page/index/layout"], resolve);
+
+              // 判断是否为最终的页面视图
             } else {
               require([`../${component}.vue`], resolve);
             }
@@ -139,6 +131,7 @@ RouterPlugin.install = function (router, store) {
             if (!isChild && first && !isURL(path)) return `${path}/index`;
             else return "";
           })(),
+          // 处理是否为一级路由
           children: !isChild
             ? (() => {
                 if (first) {
@@ -157,19 +150,16 @@ RouterPlugin.install = function (router, store) {
                 }
                 return [];
               })()
-            : this.formatRoutes(children, false),
+            : (() => {
+                return this.formatRoutes(children, false);
+              })(),
         };
-
         aRouter.push(oRouter);
-
-        // 记录去重
-        this.routerPathSet.add(path);
-        this.routerNameSet.add(name);
       }
-
       if (first) {
-        if (aRouter.length > 0) {
+        if (!this.routerList.includes(aRouter[0][propsDefault.path])) {
           this.safe.$router.addRoutes(aRouter);
+          this.routerList.push(aRouter[0][propsDefault.path]);
         }
       } else {
         return aRouter;

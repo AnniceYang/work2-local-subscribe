@@ -1,5 +1,9 @@
 export default {
   common: {
+    byMonth: "By Month",
+    byYear: "By Year",
+    byTotal: "By Total",
+
     versionCopy: "Version no copied",
     valueEmpty: "No value",
     antiBackflowRange: "Please enter a value between 0 and 150",
@@ -2416,6 +2420,7 @@ export default {
     HM_0X04_72: "Energy Flow-Batt Power",
     HM_0X04_73: "Energy Flow-Grid Power",
     HM_0X04_74: "Energy Flow-Load Total Power",
+    HM_0X04_125: "Energy Flow Line Flag (APP)",
 
     loadInformation: "Load information",
     phaseBLoadVoltage: "PhaseB load voltage",
@@ -3742,6 +3747,7 @@ export default {
     HM_0X04_72: "Energy Flow-Batt Power",
     HM_0X04_73: "Energy Flow-Grid Power",
     HM_0X04_74: "Energy Flow-Load Total Power",
+    HM_0X04_125: "Energy Flow Line Flag (APP)",
 
     invertedReactivePowerB: "B-phase inverter reactive power",
     invertedReactivePowerC: "C-phase inverter reactive power",
