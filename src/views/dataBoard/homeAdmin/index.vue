@@ -53,7 +53,7 @@
                   format="yyyy"
                   value-format="yyyy"
                   :clearable="false"
-                  :placeholder="$t('dataBoard.selectYear')"
+                  :placeholder="$t('common.selectPrompt')"
                   style="width: 120px; margin-right: 12px"
                 />
 

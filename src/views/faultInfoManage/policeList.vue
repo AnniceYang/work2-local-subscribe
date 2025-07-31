@@ -3,7 +3,7 @@
     <div class="header-search">
       <div class="lside">
         <el-form :inline="true">
-          <el-form-item :label="$t('faultInfo.snCode')">
+          <el-form-item :label="$t('deviceManage.snCode')">
             <el-input
               v-model="listQuery.sn"
               :placeholder="$t('common.inputPrompt')"
@@ -323,7 +323,7 @@ export default {
         sn: [
           {
             required: true,
-            message: this.$t("common.requiredField"),
+            message: this.$t("faultInfo.requiredField"),
             trigger: "blur",
           },
         ],

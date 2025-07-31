@@ -288,6 +288,7 @@
               :label="$t('ieee.username')"
               prop="bindUsername"
               align="center"
+              width="100"
             />
             <el-table-column
               :label="$t('ieee.contacts')"
@@ -298,11 +299,13 @@
               :label="$t('ieee.onTime')"
               prop="onTime"
               align="center"
+              width="120"
             />
             <el-table-column
               :label="$t('ieee.offTime')"
               prop="offTime"
               align="center"
+              width="120"
             />
             <el-table-column :label="$t('ieee.status')" align="center">
               <template slot-scope="scope">
@@ -347,6 +350,7 @@
               :label="$t('ieee.patternFourCount')"
               prop="patternFourCount"
               align="center"
+              width="100"
             />
             <el-table-column
               :label="$t('ieee.patternSixCount')"
@@ -590,10 +594,33 @@ export default {
   text-align: center;
 }
 
+/* 针对Evergen页面的表头，避免英文单词随意断开 */
+.custom-table ::v-deep .el-table th .cell {
+  white-space: normal !important; /* 允许换行 */
+  word-break: keep-all !important; /* 保持单词不自动拆开 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px; /* 控制最大宽度，触发换行 */
+  line-height: 1.4;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+/* 表格部分增加适当宽度 */
+.custom-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  max-width: 100%;
+}
+
 .app-container {
   display: flex;
   justify-content: center;
 }
+
+/* 搜索表单样式保持不变 */
 .search-form {
   margin-bottom: 20px;
 
@@ -608,11 +635,11 @@ export default {
     align-items: center;
 
     .el-form-item__label {
-      width: auto; // 或保持你原来的宽度
-      min-width: 100px; // 保持最小宽度，避免太窄
-      max-width: 160px; // 限制最大宽度
-      white-space: nowrap; // 不换行
-      padding-right: 20px; // 加大右边距，让输入框离标签远点
+      width: auto; /* 保持最小宽度，避免太窄 */
+      min-width: 100px; /* 保持最小宽度 */
+      max-width: 160px; /* 限制最大宽度 */
+      white-space: nowrap; /* 不换行 */
+      padding-right: 20px; /* 增大右边距 */
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -623,10 +650,11 @@ export default {
 
     .el-input,
     .el-select {
-      width: 100%; // 占满内容区域
+      width: 100%; /* 占满内容区域 */
     }
   }
 }
+
 .el-button {
   height: 32px;
   padding: 8px 15px;
@@ -681,6 +709,7 @@ export default {
     margin-right: 5px;
   }
 }
+
 .vpp-search-bar {
   margin-bottom: 24px;
 
