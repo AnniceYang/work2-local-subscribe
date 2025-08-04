@@ -445,29 +445,40 @@
       </el-descriptions>
 
       <el-descriptions
+        class="fixed-desc"
         :title="$t('deviceManage.userInformation')"
         style="margin-top: 20px"
+        :column="3"
+        border
       >
-        <el-descriptions-item :label="$t('deviceManage.userName')"
-          >{{ deviceInfo.bindUserName }}
-
-          <span style="margin-left: 15px"></span>
-          <el-button
-            v-if="isAdmin || isInstaller"
-            class="unbind"
-            type="danger"
-            icon="el-icon-delete"
-            @click="showUnbindModal('user')"
-            >{{ $t("common.unbind") }}</el-button
-          >
+        <el-descriptions-item :label="$t('deviceManage.userName')">
+          <template v-if="deviceInfo.bindUserName">
+            {{ deviceInfo.bindUserName }}
+            <el-button
+              v-if="isAdmin || isInstaller"
+              type="danger"
+              size="mini"
+              icon="el-icon-delete"
+              style="margin-left: 10px"
+              @click="showUnbindModal('user')"
+            >
+              {{ $t("common.unbind") }}
+            </el-button>
+          </template>
+          <template v-else>
+            <span>{{ $t("common.nobind") }}</span>
+          </template>
         </el-descriptions-item>
 
         <el-descriptions-item :label="$t('deviceManage.deviceName')">{{
           deviceInfo.bindName
         }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('deviceManage.bindingTime')">{{
-          deviceInfo.bindTime | parseTime
-        }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('deviceManage.bindingTime')">
+          <template v-if="deviceInfo.bindTime">
+            {{ deviceInfo.bindTime | parseTime }}
+          </template>
+          <template v-else>-</template>
+        </el-descriptions-item>
       </el-descriptions>
 
       <div
@@ -475,30 +486,148 @@
         style="display: flex; align-items: center"
       >
         <el-descriptions
+          class="fixed-desc"
           :title="$t('deviceManage.installerInformation')"
           style="margin-top: 20px"
+          :column="3"
+          border
         >
-          <el-descriptions-item :label="$t('deviceManage.installerName')"
-            >{{ deviceInfo.installUserName }}
-            <span style="margin-left: 15px"></span>
-            <el-button
-              v-if="isAdmin || isInstaller"
-              class="unbind"
-              type="danger"
-              icon="el-icon-delete"
-              @click="showUnbindModal('agent')"
-              >{{ $t("common.unbind") }}</el-button
-            >
+          <el-descriptions-item :label="$t('deviceManage.installerName')">
+            <template v-if="deviceInfo.installUserName">
+              {{ deviceInfo.installUserName }}
+              <el-button
+                v-if="isAdmin || isInstaller"
+                type="danger"
+                size="mini"
+                icon="el-icon-delete"
+                style="margin-left: 10px"
+                @click="showUnbindModal('agent')"
+              >
+                {{ $t("common.unbind") }}
+              </el-button>
+            </template>
+            <template v-else>
+              <span>{{ $t("common.nobind") }}</span>
+            </template>
           </el-descriptions-item>
 
           <el-descriptions-item :label="$t('deviceManage.deviceName')">{{
             deviceInfo.installName
           }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('deviceManage.installationTime')">{{
-            deviceInfo.installTime | parseTime
-          }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('deviceManage.installationTime')">
+            <template v-if="deviceInfo.installTime">
+              {{ deviceInfo.installTime | parseTime }}
+            </template>
+            <template v-else>-</template>
+          </el-descriptions-item>
         </el-descriptions>
       </div>
+
+      <!-- 关联经销商信息 -->
+      <el-descriptions
+        class="fixed-desc"
+        :title="$t('common.distributorInformation')"
+        style="margin-top: 20px"
+        :column="2"
+        border
+      >
+        <!-- 一级经销商 -->
+        <el-descriptions-item :label="$t('common.primaryDistributor')">
+          <template v-if="primaryDistributor">
+            {{ primaryDistributor.name }}
+            <el-button
+              v-if="isAdmin || isInstaller"
+              type="danger"
+              size="mini"
+              icon="el-icon-delete"
+              style="margin-left: 10px"
+              @click="unbindDistributor('primary')"
+              >{{ $t("common.unbind") }}</el-button
+            >
+          </template>
+          <template v-else>
+            <span>{{ $t("common.nobind") }}</span>
+            <el-button
+              v-if="isAdmin || isInstaller"
+              type="text"
+              icon="el-icon-plus"
+              style="margin-left: 10px"
+              @click="openAddDialog('primary')"
+              >{{ $t("common.add") }}</el-button
+            >
+          </template>
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="$t('deviceManage.bindingTime')">
+          <template v-if="primaryDistributor && primaryDistributor.bindTime">
+            {{ primaryDistributor.bindTime | parseTime }}
+          </template>
+          <template v-else>-</template>
+        </el-descriptions-item>
+
+        <!-- 二级经销商 -->
+        <el-descriptions-item :label="$t('common.secondaryDistributor')">
+          <template v-if="secondaryDistributor">
+            {{ secondaryDistributor.name }}
+            <el-button
+              v-if="isAdmin || isInstaller"
+              type="danger"
+              size="mini"
+              icon="el-icon-delete"
+              style="margin-left: 10px"
+              @click="unbindDistributor('secondary')"
+              >{{ $t("common.unbind") }}</el-button
+            >
+          </template>
+          <template v-else>
+            <span>{{ $t("common.nobind") }}</span>
+            <el-button
+              v-if="isAdmin || isInstaller"
+              type="text"
+              icon="el-icon-plus"
+              style="margin-left: 10px"
+              @click="openAddDialog('secondary')"
+              >{{ $t("common.add") }}</el-button
+            >
+          </template>
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="$t('deviceManage.bindingTime')">
+          <template
+            v-if="secondaryDistributor && secondaryDistributor.bindTime"
+          >
+            {{ secondaryDistributor.bindTime | parseTime }}
+          </template>
+          <template v-else>-</template>
+        </el-descriptions-item>
+      </el-descriptions>
+
+      <el-dialog
+        :title="
+          dialogType === 'primary'
+            ? $t('common.addPrimary')
+            : $t('common.addSecondary')
+        "
+        :visible.sync="addDialogVisible"
+        width="400px"
+      >
+        <el-form label-width="120px" class="custom-dialog">
+          <el-form-item :label="$t('common.distributorAccount')">
+            <el-input
+              v-model="distributorAccount"
+              :placeholder="$t('common.inputDistributorAccount')"
+            ></el-input>
+          </el-form-item>
+        </el-form>
+        <div slot="footer" class="dialog-footer">
+          <el-button @click="addDialogVisible = false">{{
+            $t("common.cancel")
+          }}</el-button>
+          <el-button type="primary" @click="confirmAddDistributor">{{
+            $t("common.confirm")
+          }}</el-button>
+        </div>
+      </el-dialog>
 
       <div style="margin-top: 20px">
         <el-form :inline="true">
@@ -728,7 +857,6 @@ import {
   getConfigData,
   qryDeviceBind,
   bugRecord,
-  editFeedback,
 } from "@/api/device";
 import ElectricityData from "./electricityData.vue";
 import IncomeData from "./incomeData.vue";
@@ -741,18 +869,6 @@ import axios from "axios";
 import { mapState, mapActions } from "vuex";
 
 import { baseMqtt } from "@/config/env";
-
-import protobuf from "protobufjs";
-
-import { parsePage3Array } from "@/util/mqttDataParser";
-
-let MessageProto = null;
-
-// 加载 proto 文件（只加载一次）
-protobuf.load("/proto/chuNeng.proto").then((root) => {
-  MessageProto = root.lookupType("Message");
-  console.log("chuNeng.proto 加载完成");
-});
 
 const mqtt = require("mqtt/dist/mqtt.js");
 export default {
@@ -1043,8 +1159,20 @@ export default {
       currentGif: "",
       loading: false,
       flowUpdateInterval: null,
+
+      primaryDistributor: {
+        name: "一级经销商 A",
+        bindTime: new Date(),
+      },
+      secondaryDistributor: null,
+
+      // 弹窗
+      addDialogVisible: false,
+      distributorAccount: "",
+      dialogType: "", // 'primary' 或 'secondary'
     };
   },
+
   methods: {
     //设备详情弹窗
     showDetailModal() {
@@ -1077,6 +1205,59 @@ export default {
         .catch((error) => {
           console.error("Failed to fetch device details: ", error);
         });
+    },
+
+    openAddDialog(type) {
+      this.dialogType = type;
+      this.distributorAccount = "";
+      this.addDialogVisible = true;
+    },
+    confirmAddDistributor() {
+      if (!this.distributorAccount) {
+        this.$message.warning($t("common.inputDistributorAccount"));
+        return;
+      }
+      // 模拟调用接口
+      const distributorTypeText =
+        this.dialogType === "primary"
+          ? this.$t("common.primaryDistributor")
+          : this.$t("common.secondaryDistributor");
+
+      this.$message.success(
+        this.$t("common.bindSuccessMsg", {
+          distributorType: distributorTypeText,
+          account: this.distributorAccount,
+        })
+      );
+      // 刷新数据，实际应从接口返回数据
+      if (this.dialogType === "primary") {
+        this.primaryDistributor = {
+          name: this.distributorAccount,
+          bindTime: new Date(),
+        };
+      } else {
+        this.secondaryDistributor = {
+          name: this.distributorAccount,
+          bindTime: new Date(),
+        };
+      }
+      this.addDialogVisible = false;
+    },
+    unbindDistributor(type) {
+      this.$confirm(
+        this.$t("common.confirmUnbind"),
+        this.$t("common.confirmTitle"),
+        {
+          type: "warning",
+        }
+      ).then(() => {
+        if (type === "primary") {
+          this.primaryDistributor = null;
+        } else {
+          this.secondaryDistributor = null;
+        }
+        this.$message.success(this.$t("common.unbindSuccess"));
+      });
     },
 
     //点击显示解绑确认弹窗的逻辑
@@ -1259,37 +1440,15 @@ export default {
 
       return statusDisplay;
     },
-    fetchEnergyFlowSwitch() {
-      return editFeedback({ deviceId: this.deviceInfo.id })
-        .then((res) => {
-          // 假设接口返回开关在 res.data.energyFlowSwitch
-          this.deviceInfo.energyFlowSwitch =
-            res.energyFlowSwitch !== undefined ? res.energyFlowSwitch : 1;
-        })
-        .catch((err) => {
-          console.error("获取能流图优化开关失败", err);
-          this.deviceInfo.energyFlowSwitch = 1; // 失败默认开
-        });
-    },
 
     showEnergyFlow() {
-      if (this.deviceInfo.onlineStatus !== 1) {
+      if (this.deviceInfo.onlineStatus === 1) {
+        this.loading = true;
+        this.showFlowDialog = true; // 显示对话框
+        this.initEnergyFlow(); // 初始化能流图
+      } else {
         this.$message.warning(this.$t("energyFlow.faultMessage"));
-        return;
       }
-
-      this.loading = true;
-      this.showFlowDialog = true;
-
-      // 先拿开关，再开始监听
-      this.fetchEnergyFlowSwitch()
-        .then(() => {
-          this.initEnergyFlow();
-        })
-        .catch(() => {
-          this.loading = false;
-          this.$message.error("获取优化开关失败");
-        });
     },
 
     startFlowUpdate() {
@@ -1336,9 +1495,6 @@ export default {
     },
 
     //初始化能流图数据监听
-    // === 以下为前端直连 MQTT 数据处理逻辑，不经后端解析 ===
-    // 来源：设备端推送 MQTT 消息，/SERVICE/${this.deviceInfo.deviceSn}/NEWS
-
     initEnergyFlow() {
       if (this.deviceInfo.onlineStatus === 1) {
         this.mqttClient = mqtt.connect(baseMqtt, {
@@ -1355,18 +1511,14 @@ export default {
           this.subscribeEnergyFlowInfo(); //初次订阅
           console.log("mqtt连接成功", res);
         });
+
         this.mqttClient.on("message", (topic, message) => {
-          console.log(`[MQTT 消息] 来自 ${topic}`);
+          const messageInfo = JSON.parse(message.toString());
 
-          if (topic.includes("/SERVICE/")) {
-            // === 设备直发：二进制处理逻辑 ===
-            this.handleDirectBinaryMessage(message);
-            return;
-          }
+          if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
+            const valData = JSON.parse(messageInfo.val);
 
-          if (topic.includes("/APP/")) {
-            // === 后端转发：JSON 处理逻辑 ===
-            this.handleLegacyJsonMessage(message);
+            this.updateEnergyFlow(valData);
           }
         });
       } else {
@@ -1382,114 +1534,21 @@ export default {
         return;
       }
 
-      const legacyTopic = `/APP/${this.deviceInfo.id}/NEWS`;
-      const directTopic = `/SERVICE/${this.deviceInfo.sn}/NEWS`;
-
       let subscriptionTimeout = setTimeout(() => {
-        console.error("订阅主题超时");
+        console.log("订阅主题超时");
       }, 3000);
 
-      // 订阅后端转发的老 topic
-      this.mqttClient.subscribe(legacyTopic, (err) => {
-        if (!err) {
-          console.log(`[MQTT订阅] 成功订阅后端转发: ${legacyTopic}`);
-        } else {
-          console.error(`[MQTT订阅] 失败: ${legacyTopic}`, err);
-        }
-      });
-
-      // 新增订阅设备直发的 topic
-      this.mqttClient.subscribe(directTopic, (err) => {
-        clearTimeout(subscriptionTimeout);
-        if (!err) {
-          console.log(` [MQTT订阅] 成功订阅通讯棒直发: ${directTopic}`);
-        } else {
-          console.error(`[MQTT订阅] 失败: ${directTopic}`, err);
-        }
-      });
-
-      // 注意：不移除 this.startFlowUpdate()，可选执行
-      this.startFlowUpdate();
-    },
-
-    // ✅ 处理设备直发的二进制消息
-    handleDirectBinaryMessage(message) {
-      if (!MessageProto) {
-        console.warn("🚧 proto 文件未加载完成，跳过解析");
-        return;
-      }
-
-      try {
-        const decoded = MessageProto.decode(new Uint8Array(message));
-        const object = MessageProto.toObject(decoded, {
-          longs: Number,
-          enums: String,
-          bytes: String,
-          defaults: true,
-          arrays: true,
-          objects: true,
-        });
-
-        console.log("✅ [二进制解析结果]", object);
-
-        if (
-          object.uploadDataType === 3 &&
-          Array.isArray(object.uploadDataVal)
-        ) {
-          // 传入energyFlowSwitch，parsePage3Array内部根据开关决定是否优化
-          const valData = parsePage3Array(object.uploadDataVal, {
-            id: this.deviceInfo.id,
-            sn: this.deviceInfo.sn,
-            energyFlowSwitch: this.deviceInfo.energyFlowSwitch,
-          });
-
-          if (valData) {
-            this.updateEnergyFlow(valData);
-            console.log("✅ [解析后能流数据]:", valData);
+      this.mqttClient.subscribe(
+        `/APP/${this.deviceInfo.id}/NEWS`,
+        (err, granted) => {
+          if (!err) {
+            clearTimeout(subscriptionTimeout);
+            console.log("===订阅主题 订阅成功===");
+            // 仅在需要时获取数据
+            this.startFlowUpdate(); // 可选：根据你的逻辑决定是否需要调用
           }
-        } else {
-          console.warn("⚠️ 非能流数据：uploadDataType ≠ 3");
         }
-      } catch (e) {
-        console.error("❌ 二进制消息解析失败:", e);
-      }
-    },
-
-    // ✅ 处理后端转发的 JSON 消息
-    handleLegacyJsonMessage(message) {
-      let messageInfo;
-      try {
-        messageInfo = JSON.parse(message.toString());
-      } catch (e) {
-        console.error("❌ 非 JSON 消息解析失败:", message.toString());
-        return;
-      }
-
-      if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
-        try {
-          const parsedVal = JSON.parse(messageInfo.val);
-          const valData = Array.isArray(parsedVal)
-            ? {
-                pvPower: parsedVal[0],
-                gridPower: parsedVal[1],
-                batteryPower: parsedVal[2],
-                loadPower: parsedVal[3],
-                batterySoc: parsedVal[4],
-                code: parsedVal[5],
-                deviceSn: parsedVal[6],
-                flowOne: parsedVal[7],
-              }
-            : parsedVal;
-
-          console.log("✅ [JSON转发解析后能流数据]:", valData);
-
-          this.updateEnergyFlow(valData);
-        } catch (err) {
-          console.error("❌ val 字段 JSON 解析失败：", messageInfo.val);
-        }
-      } else {
-        console.warn("⚠️ 忽略无效 JSON 消息:", messageInfo);
-      }
+      );
     },
 
     updateEnergyFlow(data) {
@@ -1943,6 +2002,43 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+/* 防止英文 label 断词 */
+.custom-dialog ::v-deep .el-form-item__label {
+  white-space: normal !important; /* 允许多行显示 */
+  word-break: keep-all !important; /* 不在英文单词中间断开 */
+  word-wrap: break-word !important; /* 长单词超出才整体换行 */
+  line-height: 20px; /* 多行时行高好看 */
+}
+.custom-dialog ::v-deep .el-form-item {
+  align-items: flex-start;
+}
+
+/deep/ .fixed-desc .el-descriptions__table {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+/deep/ .fixed-desc .el-descriptions-item__label {
+  width: 100px !important; /* 灰色label更窄 */
+  max-width: 120px !important;
+  padding: 8px 10px !important; /* 内边距紧凑一点 */
+  white-space: normal !important;
+  word-break: break-word !important;
+  word-wrap: break-word !important;
+  vertical-align: top;
+}
+
+/deep/ .fixed-desc .el-descriptions-item__content {
+  padding: 8px 10px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  word-wrap: break-word !important;
+  vertical-align: top;
+}
+
+/deep/ .fixed-desc .el-descriptions-item {
+  min-width: 200px; /* 每列尽量紧凑一些 */
+}
 .flow-item {
   position: absolute;
   font-size: 18px; /* 默认字体放大 */

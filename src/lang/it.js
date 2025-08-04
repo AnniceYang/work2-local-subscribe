@@ -1,5 +1,19 @@
 export default {
   common: {
+    distributorInformation: "Info Distributore",
+    primaryDistributor: "Distributore Primario",
+    nobind: "Non collegato",
+    secondaryDistributor: "Distributore Secondario",
+    addPrimary: "Aggiungi Primario",
+    addSecondary: "Aggiungi Secondario",
+    distributorAccount: "Account Distributore",
+    inputDistributorAccount: "Inserisci account distributore",
+    confirmUnbind: "Confermare la disconnessione?",
+    confirmTitle: "Avviso",
+    unbindSuccess: "Disconnesso con successo",
+    failedUpdateDeviceInfo: "Aggiornamento info fallito",
+    bindSuccessMsg: "Associato {distributorType}: {account}",
+
     byMonth: "Per Mese",
     byYear: "Per Anno",
     byTotal: "Totale",

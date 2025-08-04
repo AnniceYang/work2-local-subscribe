@@ -1,5 +1,19 @@
 export default {
   common: {
+    distributorInformation: "经销商信息",
+    primaryDistributor: "一级经销商",
+    nobind: "暂无绑定",
+    secondaryDistributor: "二级经销商",
+    addPrimary: "添加一级经销商",
+    addSecondary: "添加二级经销商",
+    distributorAccount: "经销商账号",
+    inputDistributorAccount: "请输入经销商账号",
+    confirmUnbind: "确认解绑吗？",
+    confirmTitle: "提示",
+    unbindSuccess: "解绑成功",
+    failedUpdateDeviceInfo: "更新设备信息失败",
+    bindSuccessMsg: "已关联{distributorType}：{account}",
+
     byMonth: "按月",
     byYear: "按年",
     byTotal: "按总数",

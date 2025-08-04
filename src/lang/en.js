@@ -1,5 +1,19 @@
 export default {
   common: {
+    distributorInformation: "Distributor Info",
+    primaryDistributor: "Primary Distributor",
+    nobind: "Not bound",
+    secondaryDistributor: "Secondary Distributor",
+    addPrimary: "Add Primary Distributor",
+    addSecondary: "Add Secondary Distributor",
+    distributorAccount: "Distributor Account",
+    inputDistributorAccount: "Please enter distributor account",
+    confirmUnbind: "Confirm to unbind?",
+    confirmTitle: "Notice",
+    unbindSuccess: "Unbound successfully",
+    failedUpdateDeviceInfo: "Failed to update device info",
+    bindSuccessMsg: "Linked {distributorType}: {account}",
+
     byMonth: "By Month",
     byYear: "By Year",
     byTotal: "By Total",
