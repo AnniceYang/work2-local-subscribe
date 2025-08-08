@@ -95,13 +95,13 @@
                   @click="handleResetPwd(scope.row.userId)"
                   >{{ $t("common.resetPassword") }}</el-button
                 >
-                <el-button
+                <!-- <el-button
                   type="text"
                   v-if="permissions.sys_user_del"
                   style="color: red"
                   @click="deleteHandle(scope.row.userId)"
                   >{{ $t("common.delete") }}</el-button
-                >
+                > -->
               </div>
             </template>
           </el-table-column>
