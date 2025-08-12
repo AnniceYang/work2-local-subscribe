@@ -168,6 +168,25 @@ export default {
     // validatePhone: 'Please enter the correct phone number'
   },
 
+  version: {
+    title: "Version Management",
+    addBtn: "Add Backend Version",
+    currentWebVersion: "Current Web Version",
+    type: "Version Type",
+    version: "Version Number",
+    updateby: "Updated By",
+    updateTime: "Update Time",
+    remark: "Remark",
+    action: "Action",
+    addTitle: "Add Version",
+    editTitle: "Edit Version",
+    selectType: "Please select version type",
+    web: "Web",
+    backend: "Backend",
+    errorMissingId: "Missing ID, unable to update",
+    errorMissingVersions: "Please fill in backend and web versions",
+  },
+
   referralCode: {
     customerList: "Customer List Using Referral Code",
     number: "No.",
@@ -2206,6 +2225,18 @@ export default {
     timeAtleastOne: "Set at least one time",
     limitExport: "Feed-in Restriction Setting",
     outputLimit: "Feed-in Restriction",
+
+    applyUserAccount: "Apply for User Account",
+    account: "Account",
+    accountPlaceholder: "Enter user account",
+    password: "Password",
+    passwordPlaceholder: "Enter password",
+    verificationCode: "Verification Code",
+    verificationCodePlaceholder: "Enter verification code",
+    getVerificationCode: "Get Code",
+    secondsRetry: "seconds retry",
+    verificationSent: "Verification code sent",
+    submitSuccess: "Submitted successfully",
 
     clearProfits: "Clear Profit",
     clearProfitConfirmation:

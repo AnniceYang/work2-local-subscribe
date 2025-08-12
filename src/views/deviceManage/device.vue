@@ -340,7 +340,11 @@
 
               <!-- WiFi信号强度显示在下一行 -->
               <span
-                v-if="item.key === 'wifiConnectivity'"
+                v-if="
+                  item.key === 'wifiConnectivity' &&
+                  typeof item.status === 'number' &&
+                  item.status !== 0
+                "
                 style="display: block; margin-top: 4px"
               >
                 {{ getWifiSignalStrength(item.status) }}
@@ -351,7 +355,11 @@
 
             <span v-else-if="item.status !== null">
               <span v-if="item.key === 'wifiConnectivity'" class="wifi-signal">
-                <i :class="getStatusIcon(item.onlineStatus)"></i>
+                <i
+                  :class="
+                    getStatusIcon(item.onlineStatus, item.key, item.status)
+                  "
+                ></i>
               </span>
               <span v-else-if="item.key === 'pvConnection'">
                 <span v-if="item.status === 2" class="large-text">N/A</span>
@@ -569,117 +577,95 @@
         </el-table>
       </div>
 
+      <!-- 用户设置主对话框 -->
       <el-dialog
         :title="$t('deviceManage.userSettings')"
         :visible.sync="isDialogVisible"
-        width="500px"
+        width="800px"
         class="centered-dialog"
       >
-        <el-row class="dialog-content" :gutter="20">
-          <!-- 左列按钮：原有 -->
-          <el-col :span="12">
-            <el-row :gutter="10" direction="column">
-              <el-col>
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="handleCellSet"
-                >
-                  {{ $t("deviceManage.batterySettings") }}
-                </el-button>
+        <div class="dialog-content">
+          <!-- 每一行按钮 -->
+          <el-row
+            v-for="(row, rowIndex) in buttonRows"
+            :key="rowIndex"
+            :gutter="20"
+            style="margin-bottom: 16px"
+          >
+            <el-col
+              v-for="(btn, colIndex) in row"
+              :key="colIndex"
+              :span="8"
+              class="button-cell"
+            >
+              <el-button
+                v-if="btn"
+                class="dialog-button"
+                type="primary"
+                @click="btn.onClick"
+              >
+                {{ $t(btn.label) }}
+              </el-button>
+            </el-col>
+          </el-row>
+        </div>
+      </el-dialog>
+
+      <!-- 申请用户端账号弹窗 -->
+      <el-dialog
+        :title="$t('deviceManage.applyUserAccount')"
+        :visible.sync="isAccountDialogVisible"
+        width="400px"
+      >
+        <el-form label-width="80px">
+          <el-form-item :label="$t('deviceManage.account')">
+            <el-input
+              v-model="accountForm.username"
+              :placeholder="$t('deviceManage.accountPlaceholder')"
+            />
+          </el-form-item>
+
+          <!-- 密码输入框 -->
+          <el-form-item :label="$t('deviceManage.password')">
+            <el-input
+              type="password"
+              v-model="accountForm.password"
+              :placeholder="$t('deviceManage.passwordPlaceholder')"
+            />
+          </el-form-item>
+
+          <!-- 验证码输入框 + 获取按钮 -->
+          <el-form-item :label="$t('deviceManage.verificationCode')">
+            <el-row :gutter="10">
+              <el-col :span="14">
+                <el-input
+                  v-model="accountForm.code"
+                  :placeholder="$t('deviceManage.verificationCodePlaceholder')"
+                />
               </el-col>
-              <el-col v-if="isAdmin">
+              <el-col :span="10">
                 <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="handleGeneratorSettings"
+                  :disabled="codeSending"
+                  @click="sendVerificationCode"
                 >
-                  {{ $t("deviceManage.generatorSettings") }}
-                </el-button>
-              </el-col>
-              <el-col>
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="handlePriceSettings"
-                >
-                  {{ $t("deviceManage.priceSettings") }}
-                </el-button>
-              </el-col>
-              <el-col v-if="isAdmin">
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="openClearProfitDialog"
-                >
-                  {{ $t("deviceManage.clearProfits") }}
+                  {{
+                    codeSending
+                      ? countDown + $t("deviceManage.secondsRetry")
+                      : $t("deviceManage.getVerificationCode")
+                  }}
                 </el-button>
               </el-col>
             </el-row>
-          </el-col>
-
-          <!-- 右列按钮 -->
-          <el-col :span="12">
-            <el-row :gutter="10" direction="column">
-              <el-col v-if="selectedRow.countryCode === '3'">
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="handleGridSettings"
-                >
-                  {{ $t("deviceManage.gridSettingsAus") }}
-                </el-button>
-              </el-col>
-              <el-col v-if="isAdmin">
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="openUserRenameDialog"
-                >
-                  {{ $t("deviceManage.renameDeviceUser") }}
-                </el-button>
-              </el-col>
-
-              <el-col v-if="isAdmin">
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="openInstallerRenameDialog"
-                >
-                  {{ $t("deviceManage.renameDeviceInstaller") }}
-                </el-button>
-              </el-col>
-              <!-- <el-col v-if="isAdmin">
-                <el-button
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="openOtaScheduleDialog"
-                >
-                  {{ $t("deviceManage.otaSchedule") }}
-                </el-button>
-              </el-col> -->
-              <el-col>
-                <el-button
-                  v-if="isAdmin"
-                  class="dialog-button"
-                  type="primary"
-                  block
-                  @click="openLimitExportDialog"
-                >
-                  {{ $t("deviceManage.limitExport") }}
-                </el-button>
-              </el-col>
-            </el-row>
-          </el-col>
-        </el-row>
+          </el-form-item>
+        </el-form>
+        <div slot="footer">
+          <el-button @click="isAccountDialogVisible = false">{{
+            $t("common.cancel")
+          }}</el-button>
+          <el-button type="primary" @click="submitUserAccount">{{
+            $t("common.confirm")
+          }}</el-button>
+        </div>
       </el-dialog>
 
       <!-- 用户修改设备名 -->
@@ -1005,6 +991,75 @@ export default {
     return {
       isDialogVisible: false, // 主弹窗
       isClearProfitDialogVisible: false, // 清除收益确认框
+      isAccountDialogVisible: false,
+
+      codeSending: false,
+      countDown: 60,
+
+      accountForm: {
+        username: "",
+        password: "",
+        code: "",
+      },
+
+      // 按钮分组，每个按钮可以配置 roles
+      // roles 为空数组表示所有人可见
+      // 例如 ["1"] 表示仅管理员可见，["1","2"] 表示管理员+安装商可见
+      cols: 3,
+      buttonGroups: [
+        [
+          {
+            label: "deviceManage.batterySettings",
+            roles: [],
+            onClick: () => this.handleCellSet(),
+          },
+          {
+            label: "deviceManage.generatorSettings",
+            roles: ["1", "3"],
+            onClick: () => this.handleGeneratorSettings(),
+          },
+          {
+            label: "deviceManage.priceSettings",
+            roles: [],
+            onClick: () => this.handlePriceSettings(),
+          },
+        ],
+        [
+          {
+            label: "deviceManage.clearProfits",
+            roles: ["1"],
+            onClick: () => this.openClearProfitDialog(),
+          },
+          {
+            label: "deviceManage.gridSettingsAus",
+            roles: [],
+            extraCondition: () => this.selectedRow.countryCode === "3",
+            onClick: () => this.handleGridSettings(),
+          },
+          {
+            label: "deviceManage.renameDeviceUser",
+            roles: ["1"],
+            onClick: () => this.openUserRenameDialog(),
+          },
+        ],
+        [
+          {
+            label: "deviceManage.renameDeviceInstaller",
+            roles: ["1"],
+            onClick: () => this.openInstallerRenameDialog(),
+          },
+          {
+            label: "deviceManage.limitExport",
+            roles: [],
+            onClick: () => this.openLimitExportDialog(),
+          },
+          {
+            label: "deviceManage.applyUserAccount",
+            roles: ["1"],
+            onClick: () => this.openApplyAccountDialog(),
+          },
+        ],
+      ],
 
       // 修改设备名称
       userRenameDialogVisible: false,
@@ -1151,6 +1206,21 @@ export default {
       return allSuccess ? "msg1" : "msg2";
     },
 
+    buttonRows() {
+      const visibleButtons = this.buttonGroups
+        .flat()
+        .filter(
+          (btn) => this.checkRole(btn.roles) && this.checkExtraCondition(btn)
+        );
+
+      // 每行 3 列分组
+      const rows = [];
+      for (let i = 0; i < visibleButtons.length; i += 3) {
+        rows.push(visibleButtons.slice(i, i + 3));
+      }
+      return rows;
+    },
+
     isAdmin() {
       return this.$store.state.user.roles.includes("1");
     },
@@ -1194,6 +1264,37 @@ export default {
     this.getData();
   },
   methods: {
+    // 通用角色校验
+    checkRole(roles) {
+      // roles 为空表示所有人可见
+      if (!roles || roles.length === 0) return true;
+      const userRoles = this.$store.state.user.roles;
+      return roles.some((r) => userRoles.includes(r));
+    },
+    // 额外条件检查：有 extraCondition 才执行，没有则直接通过
+    checkExtraCondition(btn) {
+      return btn.extraCondition ? btn.extraCondition() : true;
+    },
+    openApplyAccountDialog() {
+      this.isAccountDialogVisible = true;
+    },
+    sendVerificationCode() {
+      this.codeSending = true;
+      this.countDown = 60;
+      const timer = setInterval(() => {
+        this.countDown--;
+        if (this.countDown <= 0) {
+          clearInterval(timer);
+          this.codeSending = false;
+        }
+      }, 1000);
+      this.$message.success(this.$t("deviceManage.verificationSent"));
+    },
+    submitUserAccount() {
+      this.isAccountDialogVisible = false;
+      this.$message.success(this.$t("deviceManage.submitSuccess"));
+    },
+
     //设备重命名
     openUserRenameDialog() {
       this.getData().then(() => {
@@ -1592,19 +1693,37 @@ export default {
     },
 
     getWifiSignalStrength(signal) {
+      if (
+        signal === null ||
+        signal === undefined ||
+        signal === 0 ||
+        typeof signal !== "number"
+      ) {
+        return ""; // 不显示
+      }
+
       let strengthLabel = this.$t("common.unknown"); // Default to unknown
 
       if (signal >= -40 && signal <= -30) {
         strengthLabel = `${this.$t("common.strong")} (${signal} dBm)`;
       } else if (signal >= -85 && signal < -40) {
         strengthLabel = `${this.$t("common.medium")} (${signal} dBm)`;
-      } else if (signal < -90) {
+      } else if (signal >= -100 && signal < -85) {
+        strengthLabel = `${this.$t("common.weak")} (${signal} dBm)`;
+      } else {
         strengthLabel = `${this.$t("common.weak")} (${signal} dBm)`;
       }
 
       return strengthLabel;
     },
-    getStatusIcon(status) {
+    getStatusIcon(status, key = "", signal = null) {
+      if (key === "wifiConnectivity") {
+        // 若有信号值，显示对号；否则叉号
+        return signal !== null && signal !== undefined && signal !== 0
+          ? "el-icon-check status-success large-icon"
+          : "el-icon-close status-failure large-icon";
+      }
+
       return status === 1
         ? "el-icon-check status-success large-icon"
         : "el-icon-close status-failure large-icon";
@@ -1625,17 +1744,24 @@ export default {
         .then((response) => {
           // Update each item based on the response data
           this.selfCheckItems.forEach((item) => {
-            if (item.key === "wifiConnectivity") {
-              item.status = response[item.key]; // Use value directly for wifi
-              item.onlineStatus = response.onlineStatus;
-            } else if (item.key === "pvConnection") {
-              // 处理 pvConnection 的特殊情况
-              item.status = [0, 1, 2].includes(response[item.key])
+            const value =
+              response[item.key] !== undefined && response[item.key] !== null
                 ? response[item.key]
-                : -1; // 其他未知状态设为 -1
+                : null;
+
+            if (item.key === "wifiConnectivity") {
+              item.status = typeof value === "number" ? value : 0; // signal
+              item.onlineStatus =
+                response.onlineStatus !== undefined &&
+                response.onlineStatus !== null
+                  ? response.onlineStatus
+                  : 0;
+            } else if (item.key === "pvConnection") {
+              item.status = [0, 1, 2].includes(value) ? value : -1;
             } else {
-              item.status = response[item.key] === 1 ? 1 : 0; // Set 1 for success, 0 for failure
+              item.status = value === 1 ? 1 : 0;
             }
+
             item.loading = false;
           });
         })
@@ -1888,6 +2014,23 @@ export default {
 ::v-deep .el-table th .cell {
   white-space: normal !important;
   word-break: keep-all !important;
+}
+
+.dialog-button {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  white-space: normal;
+  text-align: center;
+
+  /* 关键：防止拆英文单词 */
+  word-break: keep-all;
+}
+
+.button-cell {
+  display: flex;
+  justify-content: flex-start; /* 按钮靠左对齐 */
 }
 
 .limit-export-form {

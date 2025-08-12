@@ -166,6 +166,25 @@ export default {
     savefailed: "Salvataggio Fallito",
   },
 
+  version: {
+    title: "Gestione Versioni",
+    addBtn: "Aggiungi Versione Backend",
+    currentWebVersion: "Versione Web Corrente",
+    type: "Tipo di Versione",
+    version: "Numero Versione",
+    updateby: "Aggiornato da",
+    updateTime: "Data di Aggiornamento",
+    remark: "Nota",
+    action: "Azione",
+    addTitle: "Aggiungi Versione",
+    editTitle: "Modifica Versione",
+    selectType: "Seleziona il tipo di versione",
+    web: "Web",
+    backend: "Backend",
+    errorMissingId: "ID mancante, impossibile aggiornare",
+    errorMissingVersions: "Per favore inserisci le versioni backend e web",
+  },
+
   referralCode: {
     customerList: "Lista Clienti con Codice di Riferimento",
     number: "Numero",
@@ -2204,6 +2223,18 @@ export default {
     timeAtleastOne: "Imposta almeno un orario",
     limitExport: "Impostazione Limite Immissione",
     outputLimit: "Limite Immissione",
+
+    applyUserAccount: "Richiedi un account utente",
+    account: "Account",
+    accountPlaceholder: "Inserisci l'account utente",
+    password: "Password",
+    passwordPlaceholder: "Inserisci la password",
+    verificationCode: "Codice di verifica",
+    verificationCodePlaceholder: "Inserisci il codice di verifica",
+    getVerificationCode: "Ottieni codice",
+    secondsRetry: "secondi per riprovare",
+    verificationSent: "Codice di verifica inviato",
+    submitSuccess: "Inviato con successo",
 
     clearProfits: "Azzera Profitti",
     clearProfitConfirmation:
