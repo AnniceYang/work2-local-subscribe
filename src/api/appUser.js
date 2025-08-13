@@ -1,5 +1,32 @@
 import request from "@/router/axios";
 
+// 版本查询
+export function qryVersion(query) {
+  return request({
+    url: "/admin/config/version/page",
+    method: "get",
+    params: query,
+  });
+}
+
+// 修改版本号信息
+export function modifyVersion(data) {
+  return request({
+    url: "/admin/config/version/edit",
+    method: "post",
+    data,
+  });
+}
+
+// 新增版本号信息
+export function saveVersion(data) {
+  return request({
+    url: "/admin/config/version/save",
+    method: "post",
+    data,
+  });
+}
+
 // 用户列表 查询
 export function qryAppUser(query) {
   return request({
