@@ -18,6 +18,15 @@ export function modifyVersion(data) {
   });
 }
 
+// 通过id删除版本号信息
+export function delVersion(params) {
+  return request({
+    url: "/admin/config/version/del",
+    method: "post",
+    params,
+  });
+}
+
 // 新增版本号信息
 export function saveVersion(data) {
   return request({

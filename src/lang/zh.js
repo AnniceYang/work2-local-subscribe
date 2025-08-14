@@ -173,11 +173,15 @@ export default {
     action: "操作",
     addTitle: "新增版本",
     editTitle: "编辑版本",
+    deleteTitle: "删除版本",
     selectType: "请选择版本类型",
     web: "Web",
     backend: "后台",
     errorMissingId: "缺少ID，无法更新",
     errorMissingVersions: "请填写后端版本和前端版本",
+
+    // === 新增多语言删除提示 ===
+    confirmDelete: "确认删除版本【{backend} / {web}】吗？",
   },
   referralCode: {
     customerList: "使用推荐码客户列表",

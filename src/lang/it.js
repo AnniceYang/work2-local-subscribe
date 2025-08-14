@@ -168,21 +168,24 @@ export default {
 
   version: {
     title: "Gestione Versioni",
-    addBtn: "Aggiungi Versione Backend",
-    currentWebVersion: "Versione Web Corrente",
-    type: "Tipo di Versione",
-    version: "Numero Versione",
+    addBtn: "Aggiungi versione backend",
+    currentWebVersion: "Versione Web corrente",
+    type: "Tipo di versione",
+    version: "Numero di versione",
     updateby: "Aggiornato da",
-    updateTime: "Data di Aggiornamento",
+    updateTime: "Data aggiornamento",
     remark: "Nota",
     action: "Azione",
-    addTitle: "Aggiungi Versione",
-    editTitle: "Modifica Versione",
-    selectType: "Seleziona il tipo di versione",
+    addTitle: "Aggiungi versione",
+    editTitle: "Modifica versione",
+    deleteTitle: "Elimina versione",
+    selectType: "Seleziona tipo di versione",
     web: "Web",
     backend: "Backend",
     errorMissingId: "ID mancante, impossibile aggiornare",
-    errorMissingVersions: "Per favore inserisci le versioni backend e web",
+    errorMissingVersions: "Inserisci le versioni backend e web",
+
+    confirmDelete: "Sei sicuro di eliminare la versione [{backend} / {web}]?",
   },
 
   referralCode: {

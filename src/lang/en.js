@@ -180,11 +180,14 @@ export default {
     action: "Action",
     addTitle: "Add Version",
     editTitle: "Edit Version",
+    deleteTitle: "Delete Version",
     selectType: "Please select version type",
     web: "Web",
     backend: "Backend",
     errorMissingId: "Missing ID, unable to update",
     errorMissingVersions: "Please fill in backend and web versions",
+
+    confirmDelete: "Are you sure to delete version [{backend} / {web}]?",
   },
 
   referralCode: {

@@ -649,35 +649,44 @@
             </el-select>
           </el-form-item>
 
+          <!-- 年模式：两个年份选择器，用 key 强制刷新 -->
           <el-form-item
             v-if="listQuery.type === 2"
+            :key="'year-row-' + yearPickerKey"
             :label="$t('deviceManage.timeFrame')"
           >
             <el-date-picker
+              ref="startYearRef"
+              :key="'start-' + yearPickerKey"
               v-model="startYear"
               type="year"
               :start-placeholder="$t('common.startingTime')"
               size="mini"
               format="yyyy"
               value-format="yyyy"
-              @change="changeYearRange('start', startYear)"
               :append-to-body="false"
+              popper-class="fixed-picker-popper"
+              @change="changeYearRange('start', startYear)"
               style="width: 100px; margin-right: 5px"
             />
             <span style="margin: 0 5px">{{ $t("deviceManage.to") }}</span>
             <el-date-picker
+              ref="endYearRef"
+              :key="'end-' + yearPickerKey"
               v-model="endYear"
               type="year"
               :end-placeholder="$t('common.endTime')"
               size="mini"
               format="yyyy"
               value-format="yyyy"
-              @change="changeYearRange('end', endYear)"
               :append-to-body="false"
+              popper-class="fixed-picker-popper"
+              @change="changeYearRange('end', endYear)"
               style="width: 100px; margin-right: 5px"
             />
           </el-form-item>
 
+          <!-- 日/月模式：也加固定弹层，避免飘 -->
           <el-form-item v-else :label="$t('deviceManage.timeFrame')">
             <el-date-picker
               v-model="timeList"
@@ -686,10 +695,12 @@
               :range-separator="$t('deviceManage.to')"
               :start-placeholder="$t('common.startingTime')"
               :end-placeholder="$t('common.endTime')"
+              :append-to-body="false"
+              popper-class="fixed-picker-popper"
               @change="changeTime"
-            >
-            </el-date-picker>
+            />
           </el-form-item>
+
           <el-form-item>
             <el-button type="primary" @click="getData()">{{
               $t("common.search")
@@ -857,6 +868,7 @@ import {
   getConfigData,
   qryDeviceBind,
   bugRecord,
+  editFeedback,
 } from "@/api/device";
 import ElectricityData from "./electricityData.vue";
 import IncomeData from "./incomeData.vue";
@@ -869,6 +881,18 @@ import axios from "axios";
 import { mapState, mapActions } from "vuex";
 
 import { baseMqtt } from "@/config/env";
+
+import protobuf from "protobufjs";
+
+import { parsePage3Array } from "@/util/mqttDataParser";
+
+let MessageProto = null;
+
+// 加载 proto 文件（只加载一次）
+protobuf.load("/proto/chuNeng.proto").then((root) => {
+  MessageProto = root.lookupType("Message");
+  console.log("chuNeng.proto 加载完成");
+});
 
 const mqtt = require("mqtt/dist/mqtt.js");
 export default {
@@ -894,6 +918,7 @@ export default {
   },
 
   data() {
+    const currentYear = new Date().getFullYear();
     return {
       exportModalVisible: false,
       exportOptions: {
@@ -947,14 +972,15 @@ export default {
       },
       money: 0,
       listQuery: {
-        type: 0,
+        type: 0, // 默认日
         startTime: "",
         endTime: "",
       },
       time: "",
       time2: "",
-      startYear: null,
-      endYear: null,
+      startYear: String(currentYear - 2),
+      endYear: String(currentYear),
+      yearPickerKey: 0,
       timeList: [],
       datePickerType: "daterange",
       paramsList: [
@@ -1409,9 +1435,9 @@ export default {
         yDataBuyElec: [],
         yDataBatteryTotalSoc: [],
       };
-      // Clear any stored or cached data if needed (e.g., localStorage, sessionStorage)
-      localStorage.clear(); // Or selectively clear certain keys if necessary
-      sessionStorage.clear(); // Clear session data if applicable
+
+      localStorage.clear();
+      sessionStorage.clear();
     },
 
     getDeviceStatusWithupgradeProgress() {
@@ -1441,14 +1467,37 @@ export default {
       return statusDisplay;
     },
 
+    fetchEnergyFlowSwitch() {
+      return editFeedback({ deviceId: this.deviceInfo.id })
+        .then((res) => {
+          // 假设接口返回开关在 res.data.energyFlowSwitch
+          this.deviceInfo.energyFlowSwitch =
+            res.energyFlowSwitch !== undefined ? res.energyFlowSwitch : 1;
+        })
+        .catch((err) => {
+          console.error("获取能流图优化开关失败", err);
+          this.deviceInfo.energyFlowSwitch = 1; // 失败默认开
+        });
+    },
+
     showEnergyFlow() {
-      if (this.deviceInfo.onlineStatus === 1) {
-        this.loading = true;
-        this.showFlowDialog = true; // 显示对话框
-        this.initEnergyFlow(); // 初始化能流图
-      } else {
+      if (this.deviceInfo.onlineStatus !== 1) {
         this.$message.warning(this.$t("energyFlow.faultMessage"));
+        return;
       }
+
+      this.loading = true;
+      this.showFlowDialog = true;
+
+      // 先拿开关，再开始监听
+      this.fetchEnergyFlowSwitch()
+        .then(() => {
+          this.initEnergyFlow();
+        })
+        .catch(() => {
+          this.loading = false;
+          this.$message.error("获取优化开关失败");
+        });
     },
 
     startFlowUpdate() {
@@ -1495,6 +1544,9 @@ export default {
     },
 
     //初始化能流图数据监听
+    // === 以下为前端直连 MQTT 数据处理逻辑，不经后端解析 ===
+    // 来源：设备端推送 MQTT 消息，/SERVICE/${this.deviceInfo.deviceSn}/NEWS
+
     initEnergyFlow() {
       if (this.deviceInfo.onlineStatus === 1) {
         this.mqttClient = mqtt.connect(baseMqtt, {
@@ -1511,14 +1563,18 @@ export default {
           this.subscribeEnergyFlowInfo(); //初次订阅
           console.log("mqtt连接成功", res);
         });
-
         this.mqttClient.on("message", (topic, message) => {
-          const messageInfo = JSON.parse(message.toString());
+          console.log(`[MQTT 消息] 来自 ${topic}`);
 
-          if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
-            const valData = JSON.parse(messageInfo.val);
+          if (topic.includes("/SERVICE/")) {
+            // === 设备直发：二进制处理逻辑 ===
+            this.handleDirectBinaryMessage(message);
+            return;
+          }
 
-            this.updateEnergyFlow(valData);
+          if (topic.includes("/APP/")) {
+            // === 后端转发：JSON 处理逻辑 ===
+            this.handleLegacyJsonMessage(message);
           }
         });
       } else {
@@ -1534,21 +1590,114 @@ export default {
         return;
       }
 
+      const legacyTopic = `/APP/${this.deviceInfo.id}/NEWS`;
+      const directTopic = `/SERVICE/${this.deviceInfo.sn}/NEWS`;
+
       let subscriptionTimeout = setTimeout(() => {
-        console.log("订阅主题超时");
+        console.error("订阅主题超时");
       }, 3000);
 
-      this.mqttClient.subscribe(
-        `/APP/${this.deviceInfo.id}/NEWS`,
-        (err, granted) => {
-          if (!err) {
-            clearTimeout(subscriptionTimeout);
-            console.log("===订阅主题 订阅成功===");
-            // 仅在需要时获取数据
-            this.startFlowUpdate(); // 可选：根据你的逻辑决定是否需要调用
-          }
+      // 订阅后端转发的老 topic
+      this.mqttClient.subscribe(legacyTopic, (err) => {
+        if (!err) {
+          console.log(`[MQTT订阅] 成功订阅后端转发: ${legacyTopic}`);
+        } else {
+          console.error(`[MQTT订阅] 失败: ${legacyTopic}`, err);
         }
-      );
+      });
+
+      // 新增订阅设备直发的 topic
+      this.mqttClient.subscribe(directTopic, (err) => {
+        clearTimeout(subscriptionTimeout);
+        if (!err) {
+          console.log(` [MQTT订阅] 成功订阅通讯棒直发: ${directTopic}`);
+        } else {
+          console.error(`[MQTT订阅] 失败: ${directTopic}`, err);
+        }
+      });
+
+      // 注意：不移除 this.startFlowUpdate()，可选执行
+      this.startFlowUpdate();
+    },
+
+    // ✅ 处理设备直发的二进制消息
+    handleDirectBinaryMessage(message) {
+      if (!MessageProto) {
+        console.warn("🚧 proto 文件未加载完成，跳过解析");
+        return;
+      }
+
+      try {
+        const decoded = MessageProto.decode(new Uint8Array(message));
+        const object = MessageProto.toObject(decoded, {
+          longs: Number,
+          enums: String,
+          bytes: String,
+          defaults: true,
+          arrays: true,
+          objects: true,
+        });
+
+        console.log("✅ [二进制解析结果]", object);
+
+        if (
+          object.uploadDataType === 3 &&
+          Array.isArray(object.uploadDataVal)
+        ) {
+          // 传入energyFlowSwitch，parsePage3Array内部根据开关决定是否优化
+          const valData = parsePage3Array(object.uploadDataVal, {
+            id: this.deviceInfo.id,
+            sn: this.deviceInfo.sn,
+            energyFlowSwitch: this.deviceInfo.energyFlowSwitch,
+          });
+
+          if (valData) {
+            this.updateEnergyFlow(valData);
+            console.log("✅ [解析后能流数据]:", valData);
+          }
+        } else {
+          console.warn("⚠️ 非能流数据：uploadDataType ≠ 3");
+        }
+      } catch (e) {
+        console.error("❌ 二进制消息解析失败:", e);
+      }
+    },
+
+    // ✅ 处理后端转发的 JSON 消息
+    handleLegacyJsonMessage(message) {
+      let messageInfo;
+      try {
+        messageInfo = JSON.parse(message.toString());
+      } catch (e) {
+        console.error("❌ 非 JSON 消息解析失败:", message.toString());
+        return;
+      }
+
+      if (messageInfo.msgOperation === 1 && messageInfo.valType === 0) {
+        try {
+          const parsedVal = JSON.parse(messageInfo.val);
+          const valData = Array.isArray(parsedVal)
+            ? {
+                pvPower: parsedVal[0],
+                gridPower: parsedVal[1],
+                batteryPower: parsedVal[2],
+                loadPower: parsedVal[3],
+                batterySoc: parsedVal[4],
+                code: parsedVal[5],
+                deviceSn: parsedVal[6],
+                flowOne: parsedVal[7],
+              }
+            : parsedVal;
+
+          console.log("✅ [JSON转发解析后能流数据]:", valData);
+
+          this.updateEnergyFlow(valData);
+        } catch (err) {
+          console.error("❌ val 字段 JSON 解析失败：", messageInfo.val);
+        }
+      } else {
+        console.warn("⚠️ 忽略无效 JSON 消息:", messageInfo);
+      }
     },
 
     updateEnergyFlow(data) {
@@ -1671,6 +1820,15 @@ export default {
         this.datePickerType = "monthrange";
       } else if (this.listQuery.type === 2) {
         this.datePickerType = "year";
+        const currentYear = new Date().getFullYear();
+        if (!this.startYear || !this.endYear) {
+          this.startYear = String(currentYear - 2);
+          this.endYear = String(currentYear);
+        }
+        // 强制刷新年份选择器，防止打不开
+        this.$nextTick(() => {
+          this.yearPickerKey++;
+        });
       }
     },
 
@@ -1742,18 +1900,34 @@ export default {
       }
     },
     handleReset() {
-      this.listQuery = {
+      const start = moment(
+        moment().subtract(6, "days").format("YYYY-MM-DD") + " 00:00:00"
+      ).unix();
+      const end =
+        moment(moment().format("YYYY-MM-DD") + " 23:59:59").unix() + 1;
+
+      Object.assign(this.listQuery, {
         type: 0,
-        startTime: moment(
-          moment().subtract(6, "days").format("YYYY-MM-DD") + " 00:00:00"
-        ).unix(),
-        endTime: moment(moment().format("YYYY-MM-DD") + " 23:59:59").unix() + 1,
-      };
+        startTime: start,
+        endTime: end,
+        startDate: moment(start * 1000).format("YYYY-MM-DD"),
+        endDate: moment((end - 1) * 1000).format("YYYY-MM-DD"),
+      });
+
       this.timeList = [
         this.listQuery.startTime * 1000,
         this.listQuery.endTime * 1000 - 1000,
       ];
       this.datePickerType = "daterange";
+
+      // 同时把年份恢复到“当前年-2 ~ 当前年”，并刷新 key，防止样式错位后遗症
+      const currentYear = new Date().getFullYear();
+      this.startYear = String(currentYear - 2);
+      this.endYear = String(currentYear);
+      this.$nextTick(() => {
+        this.yearPickerKey++;
+      });
+
       this.getData();
     },
 
@@ -2002,6 +2176,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+/* 修复年份选择器定位偶发到左上角 */
+::v-deep(.fixed-picker-popper) {
+  position: absolute !important;
+  z-index: 3000 !important;
+}
+
 /* 防止英文 label 断词 */
 .custom-dialog ::v-deep .el-form-item__label {
   white-space: normal !important; /* 允许多行显示 */
