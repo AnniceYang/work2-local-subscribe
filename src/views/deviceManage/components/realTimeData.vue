@@ -18605,6 +18605,12 @@ export default {
           const messageInfo = JSON.parse(message.toString());
           const parsedVal = JSON.parse(messageInfo.val);
 
+          // 安装自检兼容逻辑（原先 activeIndex === "0"）
+          if (this.activeIndex === "0") {
+            this.$refs.selfTest.initMqttData(messageInfo);
+            return;
+          }
+
           // Check if we need to log for specific pages
           if (this.activeIndex === "11" && messageInfo.valType === 11) {
             console.log("page11 messageInfo:", parsedVal);
@@ -18616,7 +18622,7 @@ export default {
 
           // Handle data updates when conditions are met
           if (
-            ["0", "10", "11", "13", "15"].includes(this.activeIndex) &&
+            ["10", "11", "13", "15"].includes(this.activeIndex) &&
             messageInfo.valType === Number(this.activeIndex)
           ) {
             this.loading = false;
@@ -18753,40 +18759,6 @@ export default {
       console.log(Array.isArray(res), "res是数组吗");
 
       const subListKeys = Object.keys(this.subList);
-
-      if (res.pageType && res.subList) {
-        res.subList.forEach((item) => {
-          const ObjKey = `${item.subName}Obj`;
-          if (subListKeys.includes(ObjKey)) {
-            item.voList.forEach((vo) => {
-              this.$set(this.subList[ObjKey], vo.key + "Val", vo.val);
-              this.$set(this.subList[ObjKey], vo.key + "isShow", vo.isShow);
-              this.$set(this.subList[ObjKey], vo.key + "canSet", vo.canSet);
-              this.$set(
-                this.subList[ObjKey],
-                vo.key + "installerIsShow",
-                vo.installerIsShow
-              );
-              this.$set(
-                this.subList[ObjKey],
-                vo.key + "installerCanSet",
-                vo.installerCanSet
-              );
-              this.$set(
-                this.subList[ObjKey],
-                vo.key + "consumerIsShow",
-                vo.consumerIsShow
-              );
-              this.$set(
-                this.subList[ObjKey],
-                vo.key + "consumerCanSet",
-                vo.consumerCanSet
-              );
-              this.$set(this.subList[ObjKey], vo.key + "unit", vo.unit);
-            });
-          }
-        });
-      }
 
       if (!Array.isArray(res)) {
         return;
@@ -18934,6 +18906,40 @@ export default {
           );
         }
       });
+
+      if (res.pageType && res.subList) {
+        res.subList.forEach((item) => {
+          const ObjKey = `${item.subName}Obj`;
+          if (subListKeys.includes(ObjKey)) {
+            item.voList.forEach((vo) => {
+              this.$set(this.subList[ObjKey], vo.key + "Val", vo.val);
+              this.$set(this.subList[ObjKey], vo.key + "isShow", vo.isShow);
+              this.$set(this.subList[ObjKey], vo.key + "canSet", vo.canSet);
+              this.$set(
+                this.subList[ObjKey],
+                vo.key + "installerIsShow",
+                vo.installerIsShow
+              );
+              this.$set(
+                this.subList[ObjKey],
+                vo.key + "installerCanSet",
+                vo.installerCanSet
+              );
+              this.$set(
+                this.subList[ObjKey],
+                vo.key + "consumerIsShow",
+                vo.consumerIsShow
+              );
+              this.$set(
+                this.subList[ObjKey],
+                vo.key + "consumerCanSet",
+                vo.consumerCanSet
+              );
+              this.$set(this.subList[ObjKey], vo.key + "unit", vo.unit);
+            });
+          }
+        });
+      }
     },
     getData() {
       this.loading = true;

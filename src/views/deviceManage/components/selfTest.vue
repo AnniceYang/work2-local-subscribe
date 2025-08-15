@@ -135,19 +135,9 @@
               <el-button type="primary" @click="handleReset()">{{
                 $t("common.reset")
               }}</el-button>
-              <el-button type="primary" @click="handleExportPDF">{{
-                $t("common.export")
-              }}</el-button>
             </el-form-item>
           </el-form>
-          <el-table
-            :data="listData"
-            style="width: 100%"
-            @selection-change="handleSelectionChange"
-            @select="handleSelect"
-            @select-all="handleSelectAll"
-          >
-            <el-table-column type="selection" width="55" />
+          <el-table :data="listData" style="width: 100%">
             <el-table-column :label="$t('deviceManage.selfInspection')">
               <template slot-scope="scope">
                 {{ scope.row.type | selfTestTypeFilter }}
@@ -206,14 +196,7 @@ import {
   getConfigData,
   qrySelfCheckNew,
   qrySelfCheckRecord,
-  qrySelfCheckPDF,
-  qrySelfCheckRecordPDF,
 } from "@/api/device";
-
-import { baseUrl } from "@/config/env";
-import jsPDF from "jspdf";
-import "jspdf-autotable";
-
 export default {
   data() {
     return {
@@ -231,7 +214,6 @@ export default {
       },
       listData: [],
       total: 0,
-      selectedRecords: [], //Store selected records
     };
   },
   methods: {
@@ -288,69 +270,6 @@ export default {
       };
       this.getData();
     },
-
-    //Handle selection change
-    handleSelectionChange(val) {
-      //check if the new selection exceeds the limit
-      if (val.length > 8) {
-        this.$message.error("You can only select up to 8 records.");
-        return;
-      }
-      this.selectedRecords = val;
-    },
-
-    handleSelect(selection, row) {
-      //Add the selected row to the selectedRecords array if it's not already in there
-      if (!this.selectedRecords.includes(row)) {
-        if (this.selectedRecords.length < 8) {
-          this.selectedRecords.push(row);
-        } else {
-          this.$message.error("You can only select up to 8 records.");
-          //Deselect the row
-          const index = this.listData.indexOf(row);
-          if (index !== -1) {
-            this.$refs.table.toggleRowSelection(this.listData[index], false);
-          }
-        }
-      }
-    },
-
-    handleSelectAll(selection) {
-      if (selection.length > 8) {
-        this.$message.error("You can only select up to 8 records.");
-        return;
-      }
-      this.selectedRecords = selection;
-    },
-
-    // 处理导出 PDF 的函数
-    handleExportPDF() {
-      if (this.selectedRecords.length === 0) {
-        this.$message.error("Please select records to export.");
-        return;
-      }
-
-      // 提取选中的记录ID
-      const selectedRecordIds = this.selectedRecords.map((record) => record.id);
-
-      // 调用导出函数
-      qrySelfCheckRecordPDF(selectedRecordIds)
-        .then(() => {
-          const exportUrl = `${baseUrl}/admin/lsydevicecheckrecord/export/pdf/${selectedRecordIds.join(
-            ","
-          )}`;
-
-          // 使用 window.open 打开 PDF 文件链接
-          window.open(exportUrl, "_blank");
-
-          this.$message.success("Export success!");
-        })
-        .catch((error) => {
-          console.error("Export failed:", error);
-          this.$message.error("Export failed");
-        });
-    },
-
     initMqttData(messageInfo) {
       if (messageInfo.msgOperation === 5 && messageInfo.valType === 12) {
         // 只渲染除最后三个外的

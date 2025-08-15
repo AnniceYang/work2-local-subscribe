@@ -1053,11 +1053,11 @@ export default {
             roles: [],
             onClick: () => this.openLimitExportDialog(),
           },
-          {
-            label: "deviceManage.applyUserAccount",
-            roles: ["1"],
-            onClick: () => this.openApplyAccountDialog(),
-          },
+          // {
+          //   label: "deviceManage.applyUserAccount",
+          //   roles: ["1"],
+          //   onClick: () => this.openApplyAccountDialog(),
+          // },
         ],
       ],
 
