@@ -22,6 +22,8 @@ import { isResetPasswords } from "@/config/env";
 import { checkVersionOnce } from "@/util/version-checker";
 
 import { MessageBox, Message } from "element-ui";
+import i18n from "@/lang"; // 引入i18n实例
+
 NProgress.configure({ showSpinner: false });
 
 router.beforeEach((to, from, next) => {
@@ -38,7 +40,10 @@ router.beforeEach((to, from, next) => {
       next({ path: "/" });
     } else {
       const value = to.query.src || to.fullPath;
-      const label = to.query.name || to.name;
+      // ⚡ 修改这里：优先用meta.titleKey翻译
+      const label =
+        to.query.name ||
+        (to.meta.titleKey ? i18n.t(to.meta.titleKey) : to.name);
       if (
         meta.isTab !== false &&
         !validatenull(value) &&
@@ -133,6 +138,9 @@ router.beforeEach((to, from, next) => {
 
 router.afterEach(() => {
   NProgress.done();
-  const title = store.getters.tag.label;
+  // ⚡ 修改这里：浏览器标签title支持多语言
+  const title = router.currentRoute.meta.titleKey
+    ? i18n.t(router.currentRoute.meta.titleKey)
+    : store.getters.tag.label;
   router.$avueRouter.setTitle(title);
 });
