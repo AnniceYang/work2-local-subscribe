@@ -753,6 +753,14 @@
                 v-if="CCIsDisplay('42', 'TP_0X04_1047')"
                 >{{ voListMap["42"]["TP_0X04_1047"].val }}</el-descriptions-item
               >
+
+              <el-descriptions-item
+                :label="$t('threePhase.TP_0X04_1049')"
+                v-if="CCIsDisplay('42', 'TP_0X04_1049')"
+              >
+                {{ TP_0X04_1049Filter[voListMap["42"]["TP_0X04_1049"].val] }}
+              </el-descriptions-item>
+
               <el-descriptions-item
                 :label="$t('threePhase.TP_0X04_1050')"
                 v-if="CCIsDisplay('42', 'TP_0X04_1050')"
@@ -4729,6 +4737,29 @@
                     v-if="CCIsSetting('47', 'TP_0X03_12')"
                     @click="
                       handleSave1('TP_0X03_12', settingList['TP_0X03_12Val'])
+                    "
+                    >{{ $t("common.save") }}</el-button
+                  >
+                </div>
+              </el-descriptions-item>
+
+              <el-descriptions-item :label="$t('threePhase.TP_0X03_13')">
+                <div style="display: flex">
+                  <el-select
+                    v-model="settingList['TP_0X03_13Val']"
+                    :placeholder="$t('common.selectPrompt')"
+                    v-if="CCIsDisplay('47', 'TP_0X03_13')"
+                    style="width: 100%"
+                  >
+                    <el-option :label="$t('threePhase.forward')" value="0" />
+                    <el-option :label="$t('threePhase.reverse')" value="1" />
+                  </el-select>
+                  <el-button
+                    type="text"
+                    style="margin-left: 5px"
+                    v-if="CCIsSetting('47', 'TP_0X03_13')"
+                    @click="
+                      handleSave1('TP_0X03_13', settingList['TP_0X03_13Val'])
                     "
                     >{{ $t("common.save") }}</el-button
                   >
@@ -21432,6 +21463,12 @@ export default {
         6: this.$t("deviceManage.purePVMode"),
         7: this.$t("deviceManage.forcedOffGridMode"),
       },
+
+      TP_0X04_1049Filter: [
+        this.$t("threePhase.parallerStatus0"),
+        this.$t("threePhase.parallerStatus1"),
+        this.$t("threePhase.parallerStatus2"),
+      ],
       systemStateFilter: [
         this.$t("deviceManage.nothing"),
         this.$t("deviceManage.systemState1"),

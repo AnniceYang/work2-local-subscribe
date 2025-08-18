@@ -760,6 +760,13 @@ export default {
     TP_0X04_1043_1044: "PV Daily Generation",
     TP_0X04_1045_1046: "PV Total Generation",
     TP_0X04_1047: "DSP2 VER",
+
+    // v3.1
+    TP_0X04_1049: "Parallel machine status",
+    parallerStatus0: "Stand-alone",
+    parallerStatus1: "Parallel Master",
+    parallerStatus2: "Parallel Slave",
+
     TP_0X04_1050: "System Run Satus",
     TP_0X04_1051: "Generator status",
     TP_0X04_1052: "Battery status",
@@ -1483,7 +1490,8 @@ export default {
     TP_0X03_72: "System Run Mode",
 
     TP_0X03_42: "BMS cold mode",
-    TP_0X03_12: "CT Direction Set",
+    TP_0X03_12: "Grid CT Direction Set",
+    TP_0X03_13: "Stockpiling CT Direction Set",
     forward: "Forward",
     reverse: "Reverse",
 
@@ -4543,6 +4551,13 @@ export default {
     TP_0X04_1043_1044: "PV Daily Generation",
     TP_0X04_1045_1046: "PV Total Generation",
     TP_0X04_1047: "DSP2 VER",
+
+    // v3.1
+    TP_0X04_1049: "Parallel machine status",
+    parallerStatus0: "Stand-alone",
+    parallerStatus1: "Parallel Master",
+    parallerStatus2: "Parallel Slave",
+
     TP_0X04_1050: "System Run Satus",
     TP_0X04_1051: "Generator status",
     TP_0X04_1052: "Battery status",
@@ -5133,7 +5148,10 @@ export default {
     TP_0X03_72: "System Run Mode",
 
     TP_0X03_42: "BMS cold mode",
-    TP_0X03_12: "CT Direction Set",
+    TP_0X03_12: "Grid CT Direction Set",
+    TP_0X03_13: "Stockpiling CT Direction Set",
+    forward: "Forward",
+    reverse: "Reverse",
 
     //page48 Main Control User
     TP_0X03_1024: "Country Code",

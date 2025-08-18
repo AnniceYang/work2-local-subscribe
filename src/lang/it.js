@@ -752,6 +752,13 @@ export default {
     TP_0X04_1043_1044: "Produzione giornaliera PV",
     TP_0X04_1045_1046: "Produzione totale PV",
     TP_0X04_1047: "DSP2 VER",
+
+    // v3.1 aggiunto
+    TP_0X04_1049: "Stato Parallelo",
+    parallerStatus0: "Autonomo",
+    parallerStatus1: "Master in parallelo",
+    parallerStatus2: "Slave in parallelo",
+
     TP_0X04_1050: "Stato sistema",
     TP_0X04_1051: "Stato generatore",
     TP_0X04_1052: "Stato batteria",
@@ -1478,7 +1485,8 @@ export default {
     TP_0X03_72: "Modalità Operativa",
 
     TP_0X03_42: "Modalità fredda BMS",
-    TP_0X03_12: "Impostazione Direzione CT",
+    TP_0X03_12: "Impostazione direzione CT rete",
+    TP_0X03_13: "Impostazione direzione CT accumulo",
     forward: "Avanti",
     reverse: "Indietro",
 
@@ -4530,6 +4538,13 @@ export default {
     TP_0X04_1043_1044: "Produzione giornaliera PV",
     TP_0X04_1045_1046: "Produzione totale PV",
     TP_0X04_1047: "DSP2 VER",
+
+    // v3.1 aggiunto
+    TP_0X04_1049: "Stato Parallelo",
+    parallerStatus0: "Autonomo",
+    parallerStatus1: "Master in parallelo",
+    parallerStatus2: "Slave in parallelo",
+
     TP_0X04_1050: "Stato sistema",
     TP_0X04_1051: "Stato generatore",
     TP_0X04_1052: "Stato batteria",
@@ -5101,7 +5116,10 @@ export default {
     TP_0X03_72: "Modalità Operativa",
 
     TP_0X03_42: "Modalità fredda BMS",
-    TP_0X03_12: "Impostazione Direzione CT",
+    TP_0X03_12: "Impostazione direzione CT rete",
+    TP_0X03_13: "Impostazione direzione CT accumulo",
+    forward: "Avanti",
+    reverse: "Indietro",
 
     TP_0X03_1024: "Codice Paese",
     TP_0X03_1025: "Auto Esecuzione",

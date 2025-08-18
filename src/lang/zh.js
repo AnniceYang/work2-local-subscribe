@@ -741,6 +741,12 @@ export default {
     TP_0X04_1043_1044: "PV日发电量",
     TP_0X04_1045_1046: "PV总发电量",
     TP_0X04_1047: "DSP2版本",
+
+    TP_0X04_1049: "并机状态",
+    parallerStatus0: "单机",
+    parallerStatus1: "并机主机",
+    parallerStatus2: "并机从机",
+
     TP_0X04_1050: "系统运行状态",
     TP_0X04_1051: "发电机状态",
     TP_0X04_1052: "电池状态",
@@ -1466,8 +1472,9 @@ export default {
 
     TP_0X03_42: "BMS寒冷模式",
 
-    //V2.4
-    TP_0X03_12: "CT方向设置",
+    //V3.1
+    TP_0X03_12: "电网CT方向设置",
+    TP_0X03_13: "增储CT方向设置",
     forward: "正向",
     reverse: "反向",
 
@@ -3814,6 +3821,12 @@ export default {
     TP_0X04_1043_1044: "PV日发电量",
     TP_0X04_1045_1046: "PV总发电量",
     TP_0X04_1047: "DSP2版本",
+
+    TP_0X04_1049: "并机状态",
+    parallerStatus0: "单机",
+    parallerStatus1: "并机主机",
+    parallerStatus2: "并机从机",
+
     TP_0X04_1050: "系统运行状态",
     TP_0X04_1051: "发电机状态",
     TP_0X04_1052: "电池状态",
@@ -4383,7 +4396,12 @@ export default {
     TP_0X03_72: "系统当前运行模式",
 
     TP_0X03_42: "BMS寒冷模式",
-    TP_0X03_12: "CT方向设置",
+
+    //V3.1
+    TP_0X03_12: "电网CT方向设置",
+    TP_0X03_13: "增储CT方向设置",
+    forward: "正向",
+    reverse: "反向",
 
     //page48 主控用户
     TP_0X03_1024: "国家码",
