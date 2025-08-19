@@ -1,5 +1,8 @@
 export default {
   common: {
+    deleteFailed: "Delete failed",
+    loadFailed: "Load failed",
+
     distributorInformation: "Distributor Info",
     primaryDistributor: "Primary Distributor",
     nobind: "Not bound",

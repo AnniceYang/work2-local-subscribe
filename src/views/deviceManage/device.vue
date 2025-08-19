@@ -1056,6 +1056,7 @@ export default {
           {
             label: "deviceManage.applyUserAccount",
             roles: ["1"],
+            extraCondition: () => this.selectedRow.countryCode === "3",
             onClick: () => this.openApplyAccountDialog(),
           },
         ],

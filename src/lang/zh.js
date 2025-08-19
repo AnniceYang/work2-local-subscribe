@@ -1,5 +1,8 @@
 export default {
   common: {
+    deleteFailed: "删除失败",
+    loadFailed: "加载失败",
+
     distributorInformation: "经销商信息",
     primaryDistributor: "一级经销商",
     nobind: "暂无绑定",

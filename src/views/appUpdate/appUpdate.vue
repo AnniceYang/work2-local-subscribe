@@ -7,7 +7,7 @@
           <el-form :inline="true" :model="searchQuery" class="inline-form">
             <el-form-item :label="$t('appUpdate.version')">
               <el-input
-                v-model="searchQuery.version"
+                v-model="searchQuery.versionCode"
                 :placeholder="$t('appUpdate.searchVersion')"
                 clearable
               />
@@ -18,8 +18,8 @@
                 :placeholder="$t('common.selectPrompt')"
                 clearable
               >
-                <el-option label="iOS" value="iOS" />
-                <el-option label="Android" value="Android" />
+                <el-option :label="'iOS'" :value="1" />
+                <el-option :label="'Android'" :value="2" />
               </el-select>
             </el-form-item>
             <el-form-item :label="$t('appUpdate.appType')">
@@ -28,8 +28,8 @@
                 :placeholder="$t('common.selectPrompt')"
                 clearable
               >
-                <el-option label="Esysunhome" value="esysunhome" />
-                <el-option label="Esy Setup" value="esysetup" />
+                <el-option :label="'ESY SETUP'" :value="1" />
+                <el-option :label="'ESYSUNHOME'" :value="2" />
               </el-select>
             </el-form-item>
             <el-form-item>
@@ -56,19 +56,27 @@
 
     <!-- 表格 -->
     <el-card>
-      <el-table :data="pagedList" border stripe>
+      <el-table :data="appUpdateList" border stripe>
         <el-table-column
           prop="appType"
           :label="$t('appUpdate.appType')"
           min-width="120"
-        />
+        >
+          <template slot-scope="scope">
+            {{ scope.row.appType === 1 ? "ESY SETUP" : "ESYSUNHOME" }}
+          </template>
+        </el-table-column>
         <el-table-column
           prop="platform"
           :label="$t('appUpdate.platform')"
           width="100"
-        />
+        >
+          <template slot-scope="scope">
+            {{ scope.row.platform === 1 ? "iOS" : "Android" }}
+          </template>
+        </el-table-column>
         <el-table-column
-          prop="version"
+          prop="versionCode"
           :label="$t('appUpdate.version')"
           width="120"
         />
@@ -78,11 +86,9 @@
           width="120"
         >
           <template slot-scope="scope">
-            <el-tag
-              :type="scope.row.upgradeType === 'force' ? 'danger' : 'success'"
-            >
+            <el-tag :type="scope.row.upgradeType === 1 ? 'danger' : 'success'">
               {{
-                scope.row.upgradeType === "force"
+                scope.row.upgradeType === 1
                   ? $t("appUpdate.forceUpgrade")
                   : $t("appUpdate.optionalUpgrade")
               }}
@@ -90,31 +96,15 @@
           </template>
         </el-table-column>
         <el-table-column
-          prop="description"
-          :label="$t('appUpdate.description')"
-          min-width="200"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="packageUrl"
-          :label="$t('appUpdate.package')"
-          min-width="180"
-        >
-          <template slot-scope="scope">
-            <a
-              v-if="scope.row.packageUrl"
-              :href="scope.row.packageUrl"
-              target="_blank"
-              >查看</a
-            >
-            <span v-else>-</span>
-          </template>
-        </el-table-column>
-        <el-table-column
           prop="createTime"
           :label="$t('common.createTime')"
           width="180"
-        />
+        >
+          <template slot-scope="scope">
+            {{ formatTime(scope.row.createTime) }}
+          </template>
+        </el-table-column>
+
         <el-table-column
           :label="$t('common.operate')"
           width="140"
@@ -149,9 +139,9 @@
           @size-change="sizeChangeHandle"
           @current-change="currentChangeHandle"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 50]"
           :page-size="pageSize"
-          :total="filteredList.length"
+          :page-sizes="[10, 20, 50, 100]"
+          :total="total"
           background
           layout="total, sizes, prev, pager, next, jumper"
         />
@@ -174,8 +164,8 @@
             v-model="formData.appType"
             :placeholder="$t('common.selectPrompt')"
           >
-            <el-option label="Esysunhome" value="esysunhome" />
-            <el-option label="Esy Setup" value="esysetup" />
+            <el-option label="ESY SETUP" :value="1" />
+            <el-option label="ESYSUNHOME" :value="2" />
           </el-select>
         </el-form-item>
 
@@ -184,51 +174,22 @@
             v-model="formData.platform"
             :placeholder="$t('common.selectPrompt')"
           >
-            <el-option label="iOS" value="iOS" />
-            <el-option label="Android" value="Android" />
+            <el-option label="iOS" :value="1" />
+            <el-option label="Android" :value="2" />
           </el-select>
         </el-form-item>
 
         <el-form-item :label="$t('appUpdate.version')">
-          <el-input v-model="formData.version" />
+          <el-input v-model="formData.versionCode" />
         </el-form-item>
 
         <el-form-item :label="$t('appUpdate.upgradeType')">
           <el-radio-group v-model="formData.upgradeType">
-            <el-radio label="optional">{{
+            <el-radio :label="0">{{
               $t("appUpdate.optionalUpgrade")
             }}</el-radio>
-            <el-radio label="force">{{
-              $t("appUpdate.forceUpgrade")
-            }}</el-radio>
+            <el-radio :label="1">{{ $t("appUpdate.forceUpgrade") }}</el-radio>
           </el-radio-group>
-        </el-form-item>
-
-        <el-form-item :label="$t('appUpdate.description')">
-          <el-input type="textarea" v-model="formData.description" rows="3" />
-        </el-form-item>
-
-        <!-- 上传包逻辑 -->
-        <el-form-item :label="$t('appUpdate.package')">
-          <template v-if="formData.platform === 'Android'">
-            <el-upload
-              class="upload-demo"
-              action="http://your-upload-api"
-              :on-success="(res) => (formData.packageUrl = res.url)"
-              :before-upload="beforeUpload"
-              :show-file-list="false"
-            >
-              <el-button size="small" type="primary">{{
-                $t("appUpdate.uploadPackage")
-              }}</el-button>
-              <span v-if="formData.packageUrl" class="ml-2">{{
-                formData.packageUrl
-              }}</span>
-            </el-upload>
-          </template>
-          <template v-else>
-            <el-input v-model="formData.packageUrl" placeholder="http://..." />
-          </template>
         </el-form-item>
       </el-form>
 
@@ -245,73 +206,78 @@
 </template>
 
 <script>
+import {
+  qryAppVersion,
+  modifyAppVersion,
+  saveAppVersion,
+  delAppVersion,
+} from "@/api/appUser";
+
 export default {
   name: "AppUpdate",
   data() {
     return {
-      searchQuery: { version: "", platform: "", appType: "" },
+      searchQuery: { versionCode: "", platform: "", appType: "" },
       dialogVisible: false,
       isEdit: false,
       pageSize: 10,
       currentPage: 1,
+      total: 0,
       formData: {
         id: null,
         appType: "",
         platform: "",
-        version: "",
-        upgradeType: "optional",
-        description: "",
-        packageUrl: "",
+        versionCode: "",
+        upgradeType: 0,
       },
-      appUpdateList: [
-        {
-          id: 1,
-          appType: "esysunhome",
-          platform: "Android",
-          version: "1.0.0",
-          upgradeType: "force",
-          description: "修复已知问题并提升性能",
-          packageUrl: "http://example.com/app.apk",
-          createTime: "2025-08-16 10:00:00",
-        },
-        {
-          id: 2,
-          appType: "esysetup",
-          platform: "iOS",
-          version: "1.0.5",
-          upgradeType: "optional",
-          description: "优化UI体验",
-          packageUrl: "http://example.com/app.ipa",
-          createTime: "2025-08-15 14:30:00",
-        },
-      ],
+
+      appUpdateList: [],
+      loading: false,
     };
   },
-  computed: {
-    filteredList() {
-      return this.appUpdateList.filter((item) => {
-        return (
-          (!this.searchQuery.version ||
-            item.version.includes(this.searchQuery.version)) &&
-          (!this.searchQuery.platform ||
-            item.platform === this.searchQuery.platform) &&
-          (!this.searchQuery.appType ||
-            item.appType === this.searchQuery.appType)
-        );
-      });
-    },
-    pagedList() {
-      const start = (this.currentPage - 1) * this.pageSize;
-      return this.filteredList.slice(start, start + this.pageSize);
-    },
+
+  mounted() {
+    this.getList();
   },
   methods: {
+    getList() {
+      this.loading = true;
+
+      const params = {
+        current: this.currentPage,
+        size: this.pageSize,
+      };
+
+      const data = {
+        versionCode: this.searchQuery.versionCode || "",
+        platform: this.searchQuery.platform || "",
+        appType: this.searchQuery.appType || "",
+        upgradeType: this.searchQuery.upgradeType || "",
+      };
+
+      qryAppVersion(params, data)
+        .then((res) => {
+          this.appUpdateList = res.records || [];
+          this.total = Number(res.total) || 0;
+          this.pageSize = Number(res.size) || 10;
+          this.currentPage = Number(res.current) || 1;
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.loadFailed"));
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
     handleSearch() {
       this.currentPage = 1;
+      this.getList();
     },
     resetSearch() {
-      this.searchQuery = { version: "", platform: "", appType: "" };
+      this.searchQuery = { versionCode: "", platform: "", appType: "" };
       this.currentPage = 1;
+      this.getList();
     },
     openAddModal() {
       this.isEdit = false;
@@ -319,10 +285,8 @@ export default {
         id: null,
         appType: "",
         platform: "",
-        version: "",
-        upgradeType: "optional",
-        description: "",
-        packageUrl: "",
+        versionCode: "",
+        upgradeType: 0,
       };
       this.dialogVisible = true;
     },
@@ -332,24 +296,24 @@ export default {
       this.dialogVisible = true;
     },
     handleSave() {
-      if (this.isEdit) {
-        const index = this.appUpdateList.findIndex(
-          (item) => item.id === this.formData.id
-        );
-        if (index !== -1) {
-          this.appUpdateList.splice(index, 1, {
-            ...this.formData,
-            createTime: this.appUpdateList[index].createTime,
-          });
-        }
-      } else {
-        this.appUpdateList.push({
-          ...this.formData,
-          id: Date.now(),
-          createTime: new Date().toLocaleString(),
+      const api = this.isEdit ? modifyAppVersion : saveAppVersion;
+      api(this.formData)
+        .then((res) => {
+          if (res) {
+            this.$message.success(
+              this.isEdit
+                ? this.$t("common.savesuccessfully")
+                : this.$t("common.addedSuccessfully")
+            );
+            this.dialogVisible = false;
+            this.getList();
+          } else {
+            this.$message.error(this.$t("common.savefailed"));
+          }
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.savefailed"));
         });
-      }
-      this.dialogVisible = false;
     },
     handleDelete(id) {
       this.$confirm(
@@ -360,23 +324,37 @@ export default {
           cancelButtonText: this.$t("common.cancel"),
           type: "warning",
         }
-      ).then(() => {
-        this.appUpdateList = this.appUpdateList.filter(
-          (item) => item.id !== id
-        );
-      });
+      )
+        .then(() => {
+          return delAppVersion({ id });
+        })
+        .then((res) => {
+          if (res) {
+            this.$message.success(this.$t("common.successfullyDeleted"));
+            this.getList();
+          } else {
+            this.$message.error(this.$t("common.deleteFailed"));
+          }
+        });
     },
+
+    formatTime(timestamp) {
+      if (!timestamp) return "";
+      const date = new Date(Number(timestamp) * 1000); // 秒转毫秒
+      const yyyy = date.getFullYear();
+      const mm = String(date.getMonth() + 1).padStart(2, "0");
+      const dd = String(date.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    },
+
     currentChangeHandle(page) {
       this.currentPage = page;
+      this.getList();
     },
     sizeChangeHandle(size) {
       this.pageSize = size;
       this.currentPage = 1;
-    },
-    beforeUpload(file) {
-      const isApk = file.name.endsWith(".apk");
-      if (!isApk) this.$message.error("只能上传 .apk 文件");
-      return isApk;
+      this.getList();
     },
   },
 };
@@ -433,9 +411,5 @@ export default {
 /* 弹窗表单美化 */
 .dialog-form .el-form-item {
   margin-bottom: 18px;
-}
-
-.ml-2 {
-  margin-left: 8px;
 }
 </style>

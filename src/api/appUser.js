@@ -1,5 +1,42 @@
 import request from "@/router/axios";
 
+// app升级管理查询（分页参数走 params，搜索条件走 data）
+export function qryAppVersion(params, data = {}) {
+  return request({
+    url: "/admin/app/upgrade/page",
+    method: "post",
+    params, // 分页参数
+    data, // 搜索条件，即使空也传 {}
+  });
+}
+
+// 修改App升级管理信息
+export function modifyAppVersion(data) {
+  return request({
+    url: "/admin/app/upgrade/edit",
+    method: "post",
+    data,
+  });
+}
+
+// 通过id删除app升级管理信息
+export function delAppVersion(data) {
+  return request({
+    url: "/admin/app/upgrade/del",
+    method: "post",
+    data,
+  });
+}
+
+// 新增App管理信息
+export function saveAppVersion(data) {
+  return request({
+    url: "/admin/app/upgrade/save",
+    method: "post",
+    data,
+  });
+}
+
 // 版本查询
 export function qryVersion(query) {
   return request({
