@@ -1,7 +1,19 @@
 export default {
   common: {
+    applyAccountNotAustralia:
+      "No installer bound or the installer is not in Australia. Unable to apply for a user account.",
+    applyAccountAlreadyBound:
+      "This device is already bound to a user account and cannot be applied again.",
+    applyAccountNotAllowed:
+      "Unable to apply for a user account under the current conditions.",
+    requestError: "Request error",
+
     deleteFailed: "Delete failed",
     loadFailed: "Load failed",
+
+    emailRequired: "Please enter email",
+    emailInvalid: "Please enter a valid email address",
+    codeRequired: "Please enter verification code",
 
     distributorInformation: "Distributor Info",
     primaryDistributor: "Primary Distributor",
@@ -171,6 +183,17 @@ export default {
     // validatePhone: 'Please enter the correct phone number'
   },
 
+  applyDealer: {
+    deviceId: "Device ID",
+    sn: "SN",
+    installUserId: "Installer ID",
+    installUserName: "Installer Name",
+    dealerUserId: "Sub-dealer ID",
+    dealerUserName: "Sub-dealer Name",
+    distributorUserId: "Distributor ID",
+    distributorUserName: "Distributor Name",
+  },
+
   appUpdate: {
     title: "App Update Management",
     searchVersion: "Search by Version",
@@ -206,6 +229,13 @@ export default {
     actionsTooltip: "Click to perform actions",
     viewDetails: "View Details",
     confirm: "Confirm",
+  },
+
+  selfCheck: {
+    noResponse: "No response from device",
+    sentWaiting:
+      "Command sent, waiting for device response (if the device has responded, please check the latest record)",
+    sendFailed: "Failed to send command",
   },
 
   version: {
@@ -255,8 +285,8 @@ export default {
     ieee: "IEEE2030.5",
     vpp: "VPP",
     onoffLine: "Online/Offline Status",
-    onTime: "Onboarding Time",
-    offTime: "Offboarding Time",
+    online: "Online",
+    offline: "Offline",
     lastorderTime: "Last Command Time",
     ieeeTitle: "IEEE Device Management Center",
     deviceSn: "SN Code",
@@ -279,8 +309,8 @@ export default {
     exportAll: "Export All",
     username: "Username",
     contacts: "Contact",
-    onTime: "Online Time",
-    offTime: "Offline Time",
+    onTime: "Onboarding Time",
+    offTime: "Offboarding Time",
     status: "Dongle Status",
     evergenStatus: "Evergen Status",
     patternOneCount: "Normal Mode Count",
@@ -288,6 +318,7 @@ export default {
     patternFourCount: "Emergency Mode Count",
     patternSixCount: "PV-Only Mode Count",
   },
+
   generator: {
     onOff: "Enable Generator",
     on: "On",
@@ -434,7 +465,6 @@ export default {
     contactInformation: "Contact information",
     picture: "Picture",
   },
-
   versionManage: {
     type: "Type",
     appType: "App type",
@@ -2280,15 +2310,31 @@ export default {
 
     applyUserAccount: "Apply for User Account",
     account: "Account",
-    accountPlaceholder: "Enter user account",
+    accountPlaceholder: "Please enter user email",
     password: "Password",
-    passwordPlaceholder: "Enter password",
+    passwordPlaceholder: "Please enter password",
     verificationCode: "Verification Code",
-    verificationCodePlaceholder: "Enter verification code",
-    getVerificationCode: "Get Code",
-    secondsRetry: "seconds retry",
+    verificationCodePlaceholder: "Please enter verification code",
+    getVerificationCode: "Get Verification Code",
+    secondsRetry: " seconds to retry",
     verificationSent: "Verification code sent",
     submitSuccess: "Submitted successfully",
+
+    // Backend response messages
+    sendCodeResult: {
+      0: "Verification code sent successfully",
+      1: "The device is not bound to an installer account",
+      2: "The device is already bound to a user account",
+      3: "Invalid email format",
+      4: "The account is already registered",
+    },
+    applyAccountResult: {
+      0: "Account application successful",
+      1: "The device is not bound to an installer account",
+      2: "The device is already bound to a user account",
+      3: "Invalid email format",
+      4: "The account is already registered",
+    },
 
     clearProfits: "Clear Profit",
     clearProfitConfirmation:
@@ -5153,8 +5199,6 @@ export default {
     TP_0X03_42: "BMS cold mode",
     TP_0X03_12: "Grid CT Direction Set",
     TP_0X03_13: "Stockpiling CT Direction Set",
-    forward: "Forward",
-    reverse: "Reverse",
 
     //page48 Main Control User
     TP_0X03_1024: "Country Code",

@@ -1,7 +1,16 @@
 export default {
   common: {
+    applyAccountNotAustralia: "未绑定安装商或安装商不是澳洲，无法申请用户账号",
+    applyAccountAlreadyBound: "该设备已绑定用户账号，无法再次申请",
+    applyAccountNotAllowed: "当前条件下无法申请用户账号",
+    requestError: "请求错误",
+
     deleteFailed: "删除失败",
     loadFailed: "加载失败",
+
+    emailRequired: "请输入邮箱",
+    emailInvalid: "请输入正确的邮箱地址",
+    codeRequired: "请输入验证码",
 
     distributorInformation: "经销商信息",
     primaryDistributor: "一级经销商",
@@ -164,6 +173,16 @@ export default {
     savesuccessfully: "保存成功",
     savefailed: "保存失败",
   },
+  applyDealer: {
+    deviceId: "设备ID",
+    sn: "SN",
+    installUserId: "安装商-账号ID",
+    installUserName: "安装商-账号名称",
+    dealerUserId: "二级分销商-账号ID",
+    dealerUserName: "二级分销商-账号名称",
+    distributorUserId: "一级分销商-账号ID",
+    distributorUserName: "一级分销商-账号名称",
+  },
 
   appUpdate: {
     title: "应用更新管理",
@@ -202,6 +221,12 @@ export default {
     confirm: "确认",
   },
 
+  selfCheck: {
+    noResponse: "通讯无响应",
+    sentWaiting: "下发已发送，等待设备响应（若设备已响应，请查看最新记录）",
+    sendFailed: "下发请求失败",
+  },
+
   version: {
     title: "版本管理",
     addBtn: "新增后台版本",
@@ -224,6 +249,7 @@ export default {
     // === 新增多语言删除提示 ===
     confirmDelete: "确认删除版本【{backend} / {web}】吗？",
   },
+
   referralCode: {
     customerList: "使用推荐码客户列表",
     number: "序号",
@@ -745,6 +771,7 @@ export default {
     TP_0X04_1045_1046: "PV总发电量",
     TP_0X04_1047: "DSP2版本",
 
+    //v3.1新增
     TP_0X04_1049: "并机状态",
     parallerStatus0: "单机",
     parallerStatus1: "并机主机",
@@ -2266,7 +2293,7 @@ export default {
 
     applyUserAccount: "申请用户端账号",
     account: "账号",
-    accountPlaceholder: "请输入用户端账号",
+    accountPlaceholder: "请输入用户邮箱",
     password: "密码",
     passwordPlaceholder: "请输入密码",
     verificationCode: "验证码",
@@ -2275,6 +2302,22 @@ export default {
     secondsRetry: "秒后重试",
     verificationSent: "验证码已发送",
     submitSuccess: "提交成功",
+
+    // 后台返回码提示
+    sendCodeResult: {
+      0: "验证码发送成功",
+      1: "设备未绑定安装商账号",
+      2: "设备已绑定用户端账号",
+      3: "邮箱格式不正确",
+      4: "账号已被注册",
+    },
+    applyAccountResult: {
+      0: "账号申请成功",
+      1: "设备未绑定安装商账号",
+      2: "设备已绑定用户端账号",
+      3: "邮箱格式不正确",
+      4: "账号已被注册",
+    },
 
     clearProfits: "收益清零",
     clearProfitConfirmation:
@@ -4399,12 +4442,9 @@ export default {
     TP_0X03_72: "系统当前运行模式",
 
     TP_0X03_42: "BMS寒冷模式",
-
     //V3.1
     TP_0X03_12: "电网CT方向设置",
     TP_0X03_13: "增储CT方向设置",
-    forward: "正向",
-    reverse: "反向",
 
     //page48 主控用户
     TP_0X03_1024: "国家码",

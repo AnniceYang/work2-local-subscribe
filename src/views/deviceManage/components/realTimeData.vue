@@ -18605,24 +18605,25 @@ export default {
           const messageInfo = JSON.parse(message.toString());
           const parsedVal = JSON.parse(messageInfo.val);
 
+          // console.log("messageInfo是", messageInfo);
+          // console.log("messageInfo.val里面是", parsedVal);
+
           // 安装自检兼容逻辑（原先 activeIndex === "0"）
           if (this.activeIndex === "0") {
             this.$refs.selfTest.initMqttData(messageInfo);
             return;
-          }
-
-          // Check if we need to log for specific pages
+          } // Check if we need to log for specific pages
           if (this.activeIndex === "11" && messageInfo.valType === 11) {
             console.log("page11 messageInfo:", parsedVal);
+          } else if (this.activeIndex === "13" && messageInfo.valType === 13) {
+            console.log("page13 messageInfo:", parsedVal);
           } else if (this.activeIndex === "15" && messageInfo.valType === 15) {
             console.log("page15 messageInfo:", parsedVal);
-          } else if (this.activeIndex === "10" && messageInfo.valType === 10) {
-            console.log("page10 messageInfo:", parsedVal);
           }
 
           // Handle data updates when conditions are met
           if (
-            ["10", "11", "13", "15"].includes(this.activeIndex) &&
+            ["11", "13", "15"].includes(this.activeIndex) &&
             messageInfo.valType === Number(this.activeIndex)
           ) {
             this.loading = false;
@@ -18756,157 +18757,150 @@ export default {
     // 数据处理转换
     paramsChange(res) {
       console.log(res, "res------");
-      console.log(Array.isArray(res), "res是数组吗");
 
       const subListKeys = Object.keys(this.subList);
 
-      if (!Array.isArray(res)) {
-        return;
+      // 👉 情况1：res 是数组
+      if (Array.isArray(res)) {
+        res.forEach((item) => {
+          if (item.key === "operationInformation" && this.activeIndex === "7") {
+            this.operationInformation.isShow = item.isShow === 1;
+            item.dataList &&
+              item.dataList.forEach((i) => {
+                this.operationInformation[`${i.key}`] = i.isShow === 1;
+                i.dataList.forEach((j) => {
+                  this.$set(
+                    this.operationInformation[`${i.key}Obj`],
+                    `${j.key}isShow`,
+                    j.isShow
+                  );
+                  this.$set(
+                    this.operationInformation[`${i.key}Obj`],
+                    `${j.key}installerIsShow`,
+                    j.installerIsShow
+                  );
+                  this.$set(
+                    this.operationInformation[`${i.key}Obj`],
+                    `${j.key}consumerIsShow`,
+                    j.consumerIsShow
+                  );
+                  this.$set(
+                    this.operationInformation[`${i.key}Obj`],
+                    `${j.key}Val`,
+                    j.val
+                  );
+                });
+              });
+          } else if (item.key === "systemSet" && this.activeIndex === "8") {
+            this.systemSet.isShow = item.isShow === 1;
+            item.dataList &&
+              item.dataList.forEach((i) => {
+                this.systemSet[`${i.key}`] = i.isShow === 1;
+                i.dataList.forEach((j) => {
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}isShow`,
+                    j.isShow
+                  );
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}canSet`,
+                    j.canSet
+                  );
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}installerIsShow`,
+                    j.installerIsShow
+                  );
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}installerCanSet`,
+                    j.installerCanSet
+                  );
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}consumerIsShow`,
+                    j.consumerIsShow
+                  );
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}consumerCanSet`,
+                    j.consumerCanSet
+                  );
+                  this.$set(
+                    this.systemSet[`${i.key}Obj`],
+                    `${j.key}Val`,
+                    j.val
+                  );
+                });
+              });
+          } else if (
+            item.key === "batteryParameter" &&
+            this.activeIndex === "9"
+          ) {
+            this.batteryParameter.isShow = item.isShow === 1;
+            item.dataList &&
+              item.dataList.forEach((i) => {
+                this.batteryParameter[`${i.key}`] = i.isShow === 1;
+                i.dataList.forEach((j) => {
+                  this.$set(
+                    this.batteryParameter[`${i.key}Obj`],
+                    `${j.key}isShow`,
+                    j.isShow
+                  );
+                  this.$set(
+                    this.batteryParameter[`${i.key}Obj`],
+                    `${j.key}installerIsShow`,
+                    j.installerIsShow
+                  );
+                  this.$set(
+                    this.batteryParameter[`${i.key}Obj`],
+                    `${j.key}consumerIsShow`,
+                    j.consumerIsShow
+                  );
+                  this.$set(
+                    this.batteryParameter[`${i.key}Obj`],
+                    `${j.key}Val`,
+                    j.val
+                  );
+                });
+              });
+          } else if (
+            item.key === "threePhaseMeterParameter" &&
+            this.activeIndex === "13"
+          ) {
+            this.threePhaseMeterParameter.isShow = item.isShow === 1;
+            item.dataList &&
+              item.dataList.forEach((i) => {
+                this.threePhaseMeterParameter[`${i.key}`] = i.isShow === 1;
+                i.dataList.forEach((j) => {
+                  this.$set(
+                    this.threePhaseMeterParameter[`${i.key}Obj`],
+                    `${j.key}isShow`,
+                    j.isShow
+                  );
+                  this.$set(
+                    this.threePhaseMeterParameter[`${i.key}Obj`],
+                    `${j.key}installerIsShow`,
+                    j.installerIsShow
+                  );
+                  this.$set(
+                    this.threePhaseMeterParameter[`${i.key}Obj`],
+                    `${j.key}consumerIsShow`,
+                    j.consumerIsShow
+                  );
+                  this.$set(
+                    this.threePhaseMeterParameter[`${i.key}Obj`],
+                    `${j.key}Val`,
+                    j.val
+                  );
+                });
+              });
+          }
+        });
       }
-      res.forEach((item) => {
-        if (item.key === "operationInformation" && this.activeIndex === "7") {
-          this.operationInformation.isShow = item.isShow === 1;
-          item.dataList &&
-            item.dataList.forEach((i) => {
-              this.operationInformation[`${i.key}`] = i.isShow === 1;
-              i.dataList.forEach((j) => {
-                this.$set(
-                  this.operationInformation[`${i.key}Obj`],
-                  `${j.key}isShow`,
-                  j.isShow
-                );
-                this.$set(
-                  this.operationInformation[`${i.key}Obj`],
-                  `${j.key}installerIsShow`,
-                  j.installerIsShow
-                );
-                this.$set(
-                  this.operationInformation[`${i.key}Obj`],
-                  `${j.key}consumerIsShow`,
-                  j.consumerIsShow
-                );
-                this.$set(
-                  this.operationInformation[`${i.key}Obj`],
-                  `${j.key}Val`,
-                  j.val
-                );
-              });
-            });
-          console.log("this.operationInformation", this.operationInformation);
-        } else if (item.key === "systemSet" && this.activeIndex === "8") {
-          this.systemSet.isShow = item.isShow === 1;
-          item.dataList &&
-            item.dataList.forEach((i) => {
-              this.systemSet[`${i.key}`] = i.isShow === 1;
-              i.dataList.forEach((j) => {
-                // this.$set(this.systemSet[`${i.key}Obj`], `${j.key}`, j.isShow === 1)
-                // this.$set(this.systemSet[`${i.key}Obj`], `${j.key}Val`, j.val)
-                this.$set(
-                  this.systemSet[`${i.key}Obj`],
-                  `${j.key}isShow`,
-                  j.isShow
-                );
-                this.$set(
-                  this.systemSet[`${i.key}Obj`],
-                  `${j.key}canSet`,
-                  j.canSet
-                );
-                this.$set(
-                  this.systemSet[`${i.key}Obj`],
-                  `${j.key}installerIsShow`,
-                  j.installerIsShow
-                );
-                this.$set(
-                  this.systemSet[`${i.key}Obj`],
-                  `${j.key}installerCanSet`,
-                  j.installerCanSet
-                );
-                this.$set(
-                  this.systemSet[`${i.key}Obj`],
-                  `${j.key}consumerIsShow`,
-                  j.consumerIsShow
-                );
-                this.$set(
-                  this.systemSet[`${i.key}Obj`],
-                  `${j.key}consumerCanSet`,
-                  j.consumerCanSet
-                );
-                this.$set(this.systemSet[`${i.key}Obj`], `${j.key}Val`, j.val);
-              });
-            });
-          // console.log('this.systemSet', this.systemSet)
-        } else if (
-          item.key === "batteryParameter" &&
-          this.activeIndex === "9"
-        ) {
-          this.batteryParameter.isShow = item.isShow === 1;
-          item.dataList &&
-            item.dataList.forEach((i) => {
-              this.batteryParameter[`${i.key}`] = i.isShow === 1;
-              i.dataList.forEach((j) => {
-                // this.$set(this.batteryParameter[`${i.key}Obj`], `${j.key}`, j.isShow === 1)
-                this.$set(
-                  this.batteryParameter[`${i.key}Obj`],
-                  `${j.key}isShow`,
-                  j.isShow
-                );
-                this.$set(
-                  this.batteryParameter[`${i.key}Obj`],
-                  `${j.key}installerIsShow`,
-                  j.installerIsShow
-                );
-                this.$set(
-                  this.batteryParameter[`${i.key}Obj`],
-                  `${j.key}consumerIsShow`,
-                  j.consumerIsShow
-                );
-                this.$set(
-                  this.batteryParameter[`${i.key}Obj`],
-                  `${j.key}Val`,
-                  j.val
-                );
-              });
-            });
-          // console.log('this.batteryParameter', this.batteryParameter)
-        } else if (
-          item.key === "threePhaseMeterParameter" &&
-          this.activeIndex === "13"
-        ) {
-          this.threePhaseMeterParameter.isShow = item.isShow === 1;
-          item.dataList &&
-            item.dataList.forEach((i) => {
-              this.threePhaseMeterParameter[`${i.key}`] = i.isShow === 1;
-              i.dataList.forEach((j) => {
-                // this.$set(this.threePhaseMeterParameter[`${i.key}Obj`], `${j.key}`, j.isShow === 1)
-                this.$set(
-                  this.threePhaseMeterParameter[`${i.key}Obj`],
-                  `${j.key}isShow`,
-                  j.isShow
-                );
-                this.$set(
-                  this.threePhaseMeterParameter[`${i.key}Obj`],
-                  `${j.key}installerIsShow`,
-                  j.installerIsShow
-                );
-                this.$set(
-                  this.threePhaseMeterParameter[`${i.key}Obj`],
-                  `${j.key}consumerIsShow`,
-                  j.consumerIsShow
-                );
-                this.$set(
-                  this.threePhaseMeterParameter[`${i.key}Obj`],
-                  `${j.key}Val`,
-                  j.val
-                );
-              });
-            });
-          console.log(
-            "this.threePhaseMeterParameter",
-            this.threePhaseMeterParameter
-          );
-        }
-      });
 
+      // 👉 情况2：res 是对象
       if (res.pageType && res.subList) {
         res.subList.forEach((item) => {
           const ObjKey = `${item.subName}Obj`;
@@ -18941,6 +18935,7 @@ export default {
         });
       }
     },
+
     getData() {
       this.loading = true;
       getConfigData({

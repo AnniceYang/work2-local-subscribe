@@ -1,7 +1,19 @@
 export default {
   common: {
+    applyAccountNotAustralia:
+      "Nessun installatore associato o l’installatore non è in Australia. Impossibile richiedere un account utente.",
+    applyAccountAlreadyBound:
+      "Questo dispositivo è già associato a un account utente e non può essere richiesto nuovamente.",
+    applyAccountNotAllowed:
+      "Impossibile richiedere un account utente nelle condizioni attuali.",
+    requestError: "Errore di richiesta",
+
     deleteFailed: "Eliminazione non riuscita",
     loadFailed: "Caricamento fallito",
+
+    emailRequired: "Inserisci l'email",
+    emailInvalid: "Inserisci un indirizzo email valido",
+    codeRequired: "Inserisci il codice di verifica",
 
     distributorInformation: "Info Distributore",
     primaryDistributor: "Distributore Primario",
@@ -169,6 +181,17 @@ export default {
     savefailed: "Salvataggio Fallito",
   },
 
+  applyDealer: {
+    deviceId: "ID dispositivo",
+    sn: "SN",
+    installUserId: "ID installatore",
+    installUserName: "Nome installatore",
+    dealerUserId: "ID sub-rivenditore",
+    dealerUserName: "Nome sub-rivenditore",
+    distributorUserId: "ID distributore",
+    distributorUserName: "Nome distributore",
+  },
+
   appUpdate: {
     title: "Gestione Aggiornamenti App",
     searchVersion: "Cerca per Versione",
@@ -204,6 +227,13 @@ export default {
     actionsTooltip: "Clicca per eseguire azioni",
     viewDetails: "Visualizza Dettagli",
     confirm: "Conferma",
+  },
+
+  selfCheck: {
+    noResponse: "Nessuna risposta dal dispositivo",
+    sentWaiting:
+      "Comando inviato, in attesa della risposta del dispositivo (se il dispositivo ha risposto, controlla l'ultimo registro)",
+    sendFailed: "Invio del comando non riuscito",
   },
 
   version: {
@@ -247,7 +277,6 @@ export default {
     cashOut1: "Pagato",
     cashOutWarning: "Confermi la modifica dello stato del pagamento?",
   },
-
   ieee: {
     index: "#",
     remoteManageCenter: "Centro di Gestione Remota",
@@ -2275,17 +2304,33 @@ export default {
     limitExport: "Impostazione Limite Immissione",
     outputLimit: "Limite Immissione",
 
-    applyUserAccount: "Richiedi un account utente",
+    applyUserAccount: "Richiedi account utente",
     account: "Account",
-    accountPlaceholder: "Inserisci l'account utente",
+    accountPlaceholder: "Inserisci l'email dell'utente",
     password: "Password",
     passwordPlaceholder: "Inserisci la password",
     verificationCode: "Codice di verifica",
     verificationCodePlaceholder: "Inserisci il codice di verifica",
-    getVerificationCode: "Ottieni codice",
-    secondsRetry: "secondi per riprovare",
+    getVerificationCode: "Ottieni codice di verifica",
+    secondsRetry: " secondi per riprovare",
     verificationSent: "Codice di verifica inviato",
     submitSuccess: "Inviato con successo",
+
+    // Messaggi di risposta dal backend
+    sendCodeResult: {
+      0: "Codice di verifica inviato con successo",
+      1: "Il dispositivo non è associato a un account installatore",
+      2: "Il dispositivo è già associato a un account utente",
+      3: "Formato email non valido",
+      4: "L'account è già registrato",
+    },
+    applyAccountResult: {
+      0: "Richiesta account inviata con successo",
+      1: "Il dispositivo non è associato a un account installatore",
+      2: "Il dispositivo è già associato a un account utente",
+      3: "Formato email non valido",
+      4: "L'account è già registrato",
+    },
 
     clearProfits: "Azzera Profitti",
     clearProfitConfirmation:
@@ -5121,8 +5166,6 @@ export default {
     TP_0X03_42: "Modalità fredda BMS",
     TP_0X03_12: "Impostazione direzione CT rete",
     TP_0X03_13: "Impostazione direzione CT accumulo",
-    forward: "Avanti",
-    reverse: "Indietro",
 
     TP_0X03_1024: "Codice Paese",
     TP_0X03_1025: "Auto Esecuzione",

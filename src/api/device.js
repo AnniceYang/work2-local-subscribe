@@ -1,6 +1,33 @@
 import request from "@/router/axios";
 import axios from "axios";
 
+//获取设备绑定信息
+export function getBindInfo(params) {
+  return request({
+    url: "/admin/device/account/info",
+    method: "get",
+    params,
+  });
+}
+
+//发送验证码
+export function getVerificationCode(data) {
+  return request({
+    url: "/admin/device/account/sendCode",
+    method: "post",
+    data,
+  });
+}
+
+//发送申请账号
+export function applyUserAccount(data) {
+  return request({
+    url: "/admin/device/account/applyAccount",
+    method: "post",
+    data,
+  });
+}
+
 //获取防逆流时间段设置详情
 export function getAntiInfo(data) {
   return request({

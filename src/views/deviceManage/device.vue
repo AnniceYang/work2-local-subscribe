@@ -615,47 +615,41 @@
       <el-dialog
         :title="$t('deviceManage.applyUserAccount')"
         :visible.sync="isAccountDialogVisible"
-        width="400px"
+        width="450px"
       >
-        <el-form label-width="80px">
+        <el-form label-width="auto" class="apply-account-form">
+          <!-- 用户邮箱 -->
           <el-form-item :label="$t('deviceManage.account')">
             <el-input
               v-model="accountForm.username"
               :placeholder="$t('deviceManage.accountPlaceholder')"
-            />
-          </el-form-item>
-
-          <!-- 密码输入框 -->
-          <el-form-item :label="$t('deviceManage.password')">
-            <el-input
-              type="password"
-              v-model="accountForm.password"
-              :placeholder="$t('deviceManage.passwordPlaceholder')"
+              clearable
             />
           </el-form-item>
 
           <!-- 验证码输入框 + 获取按钮 -->
-          <el-form-item :label="$t('deviceManage.verificationCode')">
-            <el-row :gutter="10">
-              <el-col :span="14">
-                <el-input
-                  v-model="accountForm.code"
-                  :placeholder="$t('deviceManage.verificationCodePlaceholder')"
-                />
-              </el-col>
-              <el-col :span="10">
-                <el-button
-                  :disabled="codeSending"
-                  @click="sendVerificationCode"
-                >
-                  {{
-                    codeSending
-                      ? countDown + $t("deviceManage.secondsRetry")
-                      : $t("deviceManage.getVerificationCode")
-                  }}
-                </el-button>
-              </el-col>
-            </el-row>
+          <el-form-item
+            prop="code"
+            :label="$t('deviceManage.verificationCode')"
+          >
+            <div class="code-row">
+              <el-input
+                v-model="accountForm.code"
+                :placeholder="$t('deviceManage.verificationCodePlaceholder')"
+                clearable
+              />
+              <el-button
+                class="code-btn"
+                :disabled="!isEmailValid || codeSending"
+                @click="sendVerificationCode"
+              >
+                {{
+                  codeSending
+                    ? countDown + $t("deviceManage.secondsRetry")
+                    : $t("deviceManage.getVerificationCode")
+                }}
+              </el-button>
+            </div>
           </el-form-item>
         </el-form>
         <div slot="footer">
@@ -949,6 +943,9 @@ import {
   getAntiInfo,
   saveAntiTimeSetting,
   saveDefaultAnti,
+  getVerificationCode,
+  applyUserAccount,
+  getBindInfo,
 } from "@/api/device";
 import QrCode from "@/components/QrCode/index.vue";
 import DeviceForm from "./components/deviceForm.vue";
@@ -998,9 +995,12 @@ export default {
 
       accountForm: {
         username: "",
-        password: "",
+
         code: "",
       },
+
+      codeSending: false,
+      countDown: 60,
 
       // 按钮分组，每个按钮可以配置 roles
       // roles 为空数组表示所有人可见
@@ -1015,7 +1015,7 @@ export default {
           },
           {
             label: "deviceManage.generatorSettings",
-            roles: ["1", "3"],
+            roles: ["1"],
             onClick: () => this.handleGeneratorSettings(),
           },
           {
@@ -1045,18 +1045,19 @@ export default {
         [
           {
             label: "deviceManage.renameDeviceInstaller",
-            roles: ["1"],
+            roles: ["1", "2"],
             onClick: () => this.openInstallerRenameDialog(),
           },
           {
             label: "deviceManage.limitExport",
             roles: [],
+            extraCondition: () => this.selectedRow.countryCode === "3",
             onClick: () => this.openLimitExportDialog(),
           },
           {
             label: "deviceManage.applyUserAccount",
-            roles: ["1"],
-            extraCondition: () => this.selectedRow.countryCode === "3",
+            roles: ["1", "2"],
+            // extraCondition: () => this.selectedRow.countryCode === "3",
             onClick: () => this.openApplyAccountDialog(),
           },
         ],
@@ -1169,6 +1170,11 @@ export default {
       userInfo: (state) => state.user.userInfo,
     }),
 
+    isEmailValid() {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(this.accountForm.username);
+    },
+
     isLoading() {
       return this.selfCheckItems.some((item) => item.loading);
     },
@@ -1276,24 +1282,110 @@ export default {
     checkExtraCondition(btn) {
       return btn.extraCondition ? btn.extraCondition() : true;
     },
+    // 打开申请账号弹窗
     openApplyAccountDialog() {
-      this.isAccountDialogVisible = true;
+      getBindInfo({ deviceId: this.selectedRow.id })
+        .then((res) => {
+          const { applyUserEmailFlag, australiaFlag } = res;
+
+          if (applyUserEmailFlag === 1 && australiaFlag === 1) {
+            // 符合条件才允许打开弹窗
+            this.isAccountDialogVisible = true;
+          } else {
+            // 根据不同原因给出具体提示
+            if (australiaFlag === 0) {
+              this.$message.warning(this.$t("common.applyAccountNotAustralia"));
+            } else if (applyUserEmailFlag === 0) {
+              this.$message.warning(this.$t("common.applyAccountAlreadyBound"));
+            } else {
+              this.$message.warning(this.$t("common.applyAccountNotAllowed"));
+            }
+          }
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.requestError"));
+        });
     },
+
     sendVerificationCode() {
+      if (!this.accountForm.username) {
+        this.$message.error(this.$t("common.emailRequired"));
+        return;
+      }
+      if (!this.isEmailValid) {
+        this.$message.error(this.$t("common.emailInvalid"));
+        return;
+      }
+
+      getVerificationCode({
+        deviceId: this.selectedRow.id,
+        userEmail: this.accountForm.username,
+      })
+        .then((res) => {
+          // 后端返回 0/1/2/3/4
+          if (res === 0) {
+            this.$message.success(
+              this.$t(`deviceManage.sendCodeResult.${res}`)
+            );
+            this.startCountDown();
+          } else {
+            this.$message.warning(
+              this.$t(`deviceManage.sendCodeResult.${res}`)
+            );
+          }
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.requestError"));
+        });
+    },
+    // 提交申请账号
+    submitUserAccount() {
+      if (!this.accountForm.username) {
+        this.$message.error(this.$t("common.emailRequired"));
+        return;
+      }
+      if (!this.isEmailValid) {
+        this.$message.error(this.$t("common.emailInvalid"));
+        return;
+      }
+      if (!this.accountForm.code) {
+        this.$message.error(this.$t("common.codeRequired"));
+        return;
+      }
+
+      applyUserAccount({
+        deviceId: this.selectedRow.id,
+        userEmail: this.accountForm.username,
+        userEmailCode: this.accountForm.code,
+      })
+        .then((res) => {
+          if (res === 0) {
+            this.$message.success(
+              this.$t(`deviceManage.applyAccountResult.${res}`)
+            );
+            this.isAccountDialogVisible = false;
+          } else {
+            this.$message.warning(
+              this.$t(`deviceManage.applyAccountResult.${res}`)
+            );
+          }
+        })
+        .catch(() => {
+          this.$message.error(this.$t("common.requestError"));
+        });
+    },
+
+    // 倒计时逻辑（保持不变）
+    startCountDown() {
       this.codeSending = true;
       this.countDown = 60;
       const timer = setInterval(() => {
         this.countDown--;
         if (this.countDown <= 0) {
-          clearInterval(timer);
           this.codeSending = false;
+          clearInterval(timer);
         }
       }, 1000);
-      this.$message.success(this.$t("deviceManage.verificationSent"));
-    },
-    submitUserAccount() {
-      this.isAccountDialogVisible = false;
-      this.$message.success(this.$t("deviceManage.submitSuccess"));
     },
 
     //设备重命名
@@ -2191,5 +2283,17 @@ export default {
 
 .dialog-button {
   margin-bottom: 15px; /* 设置按钮之间的间距 */
+}
+
+.apply-account-form .code-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.apply-account-form .code-btn {
+  white-space: nowrap;
+  padding: 0 12px;
+  height: 32px;
+  line-height: 30px;
 }
 </style>
