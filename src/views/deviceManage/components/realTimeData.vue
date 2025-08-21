@@ -18551,7 +18551,7 @@ export default {
       if (this.deviceInfo.onlineStatus === 1) {
         this.handleMqttInit();
       } else {
-        this.$message.info("设备不在线");
+        this.$message.info(this.$t("common.deviceOffline"));
         console.log("这个设备不在线");
       }
     },

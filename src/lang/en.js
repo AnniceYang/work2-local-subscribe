@@ -1,5 +1,6 @@
 export default {
   common: {
+    deviceOffline: "The device is offline",
     applyAccountNotAustralia:
       "No installer bound or the installer is not in Australia. Unable to apply for a user account.",
     applyAccountAlreadyBound:
@@ -10,6 +11,7 @@ export default {
 
     deleteFailed: "Delete failed",
     loadFailed: "Load failed",
+    bindFailed: "Binding failed",
 
     emailRequired: "Please enter email",
     emailInvalid: "Please enter a valid email address",
@@ -27,7 +29,7 @@ export default {
     confirmTitle: "Notice",
     unbindSuccess: "Unbound successfully",
     failedUpdateDeviceInfo: "Failed to update device info",
-    bindSuccessMsg: "Linked {distributorType}: {account}",
+    bindSuccessMsg: "Linked {distributorType}: {username}",
 
     byMonth: "By Month",
     byYear: "By Year",

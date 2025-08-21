@@ -1,5 +1,6 @@
 export default {
   common: {
+    deviceOffline: "设备不在线",
     applyAccountNotAustralia: "未绑定安装商或安装商不是澳洲，无法申请用户账号",
     applyAccountAlreadyBound: "该设备已绑定用户账号，无法再次申请",
     applyAccountNotAllowed: "当前条件下无法申请用户账号",
@@ -7,6 +8,7 @@ export default {
 
     deleteFailed: "删除失败",
     loadFailed: "加载失败",
+    bindFailed: "绑定失败",
 
     emailRequired: "请输入邮箱",
     emailInvalid: "请输入正确的邮箱地址",
@@ -24,7 +26,7 @@ export default {
     confirmTitle: "提示",
     unbindSuccess: "解绑成功",
     failedUpdateDeviceInfo: "更新设备信息失败",
-    bindSuccessMsg: "已关联{distributorType}：{account}",
+    bindSuccessMsg: "已关联{distributorType}：{username}",
 
     byMonth: "按月",
     byYear: "按年",

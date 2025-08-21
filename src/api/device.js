@@ -1,6 +1,42 @@
 import request from "@/router/axios";
 import axios from "axios";
 
+//绑定一级分销商账号
+export function bindDistributorUser(data) {
+  return request({
+    url: "/admin/device/account/bindDistributorUser",
+    method: "post",
+    data,
+  });
+}
+
+//绑定二级分销商账号
+export function bindDealerUser(data) {
+  return request({
+    url: "/admin/device/account/bindDealerUser",
+    method: "post",
+    data,
+  });
+}
+
+//解绑一级分销商账号
+export function unbindDistributorUser(data) {
+  return request({
+    url: "/admin/device/account/unbindDistributorUser",
+    method: "post",
+    data,
+  });
+}
+
+//解绑二级分销商账号
+export function unbindDealerUser(data) {
+  return request({
+    url: "/admin/device/account/unbindDealerUser",
+    method: "post",
+    data,
+  });
+}
+
 //获取设备绑定信息
 export function getBindInfo(params) {
   return request({

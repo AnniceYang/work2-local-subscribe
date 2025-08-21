@@ -529,6 +529,7 @@
         :title="$t('common.distributorInformation')"
         style="margin-top: 20px"
         :column="2"
+        v-if="isAdmin"
         border
       >
         <!-- 一级经销商 -->
@@ -536,7 +537,6 @@
           <template v-if="primaryDistributor">
             {{ primaryDistributor.name }}
             <el-button
-              v-if="isAdmin || isInstaller"
               type="danger"
               size="mini"
               icon="el-icon-delete"
@@ -546,9 +546,8 @@
             >
           </template>
           <template v-else>
-            <span>{{ $t("common.nobind") }}</span>
+            <span class="text-gray-500">{{ $t("common.nobind") }}</span>
             <el-button
-              v-if="isAdmin || isInstaller"
               type="text"
               icon="el-icon-plus"
               style="margin-left: 10px"
@@ -558,19 +557,18 @@
           </template>
         </el-descriptions-item>
 
-        <el-descriptions-item :label="$t('deviceManage.bindingTime')">
+        <!-- <el-descriptions-item :label="$t('deviceManage.bindingTime')">
           <template v-if="primaryDistributor && primaryDistributor.bindTime">
             {{ primaryDistributor.bindTime | parseTime }}
           </template>
           <template v-else>-</template>
-        </el-descriptions-item>
+        </el-descriptions-item> -->
 
         <!-- 二级经销商 -->
         <el-descriptions-item :label="$t('common.secondaryDistributor')">
           <template v-if="secondaryDistributor">
             {{ secondaryDistributor.name }}
             <el-button
-              v-if="isAdmin || isInstaller"
               type="danger"
               size="mini"
               icon="el-icon-delete"
@@ -580,9 +578,8 @@
             >
           </template>
           <template v-else>
-            <span>{{ $t("common.nobind") }}</span>
+            <span class="text-gray-500">{{ $t("common.nobind") }}</span>
             <el-button
-              v-if="isAdmin || isInstaller"
               type="text"
               icon="el-icon-plus"
               style="margin-left: 10px"
@@ -592,14 +589,14 @@
           </template>
         </el-descriptions-item>
 
-        <el-descriptions-item :label="$t('deviceManage.bindingTime')">
+        <!-- <el-descriptions-item :label="$t('deviceManage.bindingTime')">
           <template
             v-if="secondaryDistributor && secondaryDistributor.bindTime"
           >
             {{ secondaryDistributor.bindTime | parseTime }}
           </template>
           <template v-else>-</template>
-        </el-descriptions-item>
+        </el-descriptions-item> -->
       </el-descriptions>
 
       <el-dialog
@@ -869,6 +866,11 @@ import {
   qryDeviceBind,
   bugRecord,
   editFeedback,
+  bindDistributorUser,
+  bindDealerUser,
+  unbindDistributorUser,
+  unbindDealerUser,
+  getBindInfo,
 } from "@/api/device";
 import ElectricityData from "./electricityData.vue";
 import IncomeData from "./incomeData.vue";
@@ -1186,10 +1188,7 @@ export default {
       loading: false,
       flowUpdateInterval: null,
 
-      primaryDistributor: {
-        name: "一级经销商 A",
-        bindTime: new Date(),
-      },
+      primaryDistributor: null,
       secondaryDistributor: null,
 
       // 弹窗
@@ -1197,6 +1196,9 @@ export default {
       distributorAccount: "",
       dialogType: "", // 'primary' 或 'secondary'
     };
+  },
+  mounted() {
+    this.fetchBindInfo();
   },
 
   methods: {
@@ -1232,6 +1234,35 @@ export default {
           console.error("Failed to fetch device details: ", error);
         });
     },
+    // 获取绑定信息
+    fetchBindInfo() {
+      getBindInfo({ deviceId: this.deviceInfo.id })
+        .then((res) => {
+          if (!res) {
+            this.primaryDistributor = null;
+            this.secondaryDistributor = null;
+            return;
+          }
+
+          this.primaryDistributor = res.distributorUserId
+            ? {
+                id: res.distributorUserId,
+                name: res.distributorUserName,
+              }
+            : null;
+
+          this.secondaryDistributor = res.dealerUserId
+            ? {
+                id: res.dealerUserId,
+                name: res.dealerUserName,
+              }
+            : null;
+        })
+        .catch((err) => {
+          console.error(err);
+          this.$message.error(this.$t("common.loadFailed"));
+        });
+    },
 
     openAddDialog(type) {
       this.dialogType = type;
@@ -1240,49 +1271,62 @@ export default {
     },
     confirmAddDistributor() {
       if (!this.distributorAccount) {
-        this.$message.warning($t("common.inputDistributorAccount"));
+        this.$message.warning(this.$t("common.inputDistributorAccount"));
         return;
       }
-      // 模拟调用接口
-      const distributorTypeText =
-        this.dialogType === "primary"
-          ? this.$t("common.primaryDistributor")
-          : this.$t("common.secondaryDistributor");
+      const reqData = {
+        deviceId: this.deviceInfo.id,
+        username: this.distributorAccount,
+      };
 
-      this.$message.success(
-        this.$t("common.bindSuccessMsg", {
-          distributorType: distributorTypeText,
-          account: this.distributorAccount,
+      const api =
+        this.dialogType === "primary" ? bindDistributorUser : bindDealerUser;
+
+      api(reqData)
+        .then((res) => {
+          console.log("res-----是:", res);
+
+          // 成功
+          const distributorTypeText =
+            this.dialogType === "primary"
+              ? this.$t("common.primaryDistributor")
+              : this.$t("common.secondaryDistributor");
+
+          this.$message.success(
+            this.$t("common.bindSuccessMsg", {
+              distributorType: distributorTypeText,
+              username: this.distributorAccount,
+            })
+          );
+          this.addDialogVisible = false;
+          this.fetchBindInfo(); // 重新拉取绑定信息
         })
-      );
-      // 刷新数据，实际应从接口返回数据
-      if (this.dialogType === "primary") {
-        this.primaryDistributor = {
-          name: this.distributorAccount,
-          bindTime: new Date(),
-        };
-      } else {
-        this.secondaryDistributor = {
-          name: this.distributorAccount,
-          bindTime: new Date(),
-        };
-      }
-      this.addDialogVisible = false;
+        .catch((err) => {
+          console.error(err);
+        });
     },
     unbindDistributor(type) {
       this.$confirm(
         this.$t("common.confirmUnbind"),
         this.$t("common.confirmTitle"),
-        {
-          type: "warning",
-        }
+        { type: "warning" }
       ).then(() => {
-        if (type === "primary") {
-          this.primaryDistributor = null;
-        } else {
-          this.secondaryDistributor = null;
-        }
-        this.$message.success(this.$t("common.unbindSuccess"));
+        const api =
+          type === "primary" ? unbindDistributorUser : unbindDealerUser;
+
+        api({ deviceId: this.deviceInfo.id })
+          .then(() => {
+            if (type === "primary") {
+              this.primaryDistributor = null;
+            } else {
+              this.secondaryDistributor = null;
+            }
+            this.$message.success(this.$t("common.unbindSuccess"));
+          })
+          .catch((err) => {
+            console.error(err);
+            this.$message.error(this.$t("common.unbindFailed"));
+          });
       });
     },
 
@@ -1401,6 +1445,13 @@ export default {
       ];
       // 手动触发 Vue 监听
       this.$forceUpdate();
+
+      // ⭐️ 先取绑定信息（依赖 deviceId）
+      if (this.deviceInfo && this.deviceInfo.id) {
+        this.fetchBindInfo();
+      } else {
+        console.warn("未获取到设备ID，跳过绑定信息请求");
+      }
 
       //获取数据
       this.getData();
