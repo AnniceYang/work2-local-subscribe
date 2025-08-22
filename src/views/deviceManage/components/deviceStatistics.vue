@@ -481,47 +481,42 @@
         </el-descriptions-item>
       </el-descriptions>
 
-      <div
-        class="installer-container"
-        style="display: flex; align-items: center"
+      <el-descriptions
+        class="fixed-desc"
+        :title="$t('deviceManage.installerInformation')"
+        style="margin-top: 20px"
+        :column="3"
+        border
       >
-        <el-descriptions
-          class="fixed-desc"
-          :title="$t('deviceManage.installerInformation')"
-          style="margin-top: 20px"
-          :column="3"
-          border
-        >
-          <el-descriptions-item :label="$t('deviceManage.installerName')">
-            <template v-if="deviceInfo.installUserName">
-              {{ deviceInfo.installUserName }}
-              <el-button
-                v-if="isAdmin || isInstaller"
-                type="danger"
-                size="mini"
-                icon="el-icon-delete"
-                style="margin-left: 10px"
-                @click="showUnbindModal('agent')"
-              >
-                {{ $t("common.unbind") }}
-              </el-button>
-            </template>
-            <template v-else>
-              <span>{{ $t("common.nobind") }}</span>
-            </template>
-          </el-descriptions-item>
+        <el-descriptions-item :label="$t('deviceManage.installerName')">
+          <template v-if="deviceInfo.installUserName">
+            {{ deviceInfo.installUserName }}
+            <el-button
+              v-if="isAdmin || isInstaller"
+              type="danger"
+              size="mini"
+              icon="el-icon-delete"
+              style="margin-left: 10px"
+              @click="showUnbindModal('agent')"
+            >
+              {{ $t("common.unbind") }}
+            </el-button>
+          </template>
+          <template v-else>
+            <span>{{ $t("common.nobind") }}</span>
+          </template>
+        </el-descriptions-item>
 
-          <el-descriptions-item :label="$t('deviceManage.deviceName')">{{
-            deviceInfo.installName
-          }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('deviceManage.installationTime')">
-            <template v-if="deviceInfo.installTime">
-              {{ deviceInfo.installTime | parseTime }}
-            </template>
-            <template v-else>-</template>
-          </el-descriptions-item>
-        </el-descriptions>
-      </div>
+        <el-descriptions-item :label="$t('deviceManage.deviceName')">{{
+          deviceInfo.installName
+        }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('deviceManage.installationTime')">
+          <template v-if="deviceInfo.installTime">
+            {{ deviceInfo.installTime | parseTime }}
+          </template>
+          <template v-else>-</template>
+        </el-descriptions-item>
+      </el-descriptions>
 
       <!-- 关联经销商信息 -->
       <el-descriptions
